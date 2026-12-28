@@ -53,9 +53,9 @@ export async function start({ dbName, relays, net = true } = {}) {
 }
 export function connect(relays) {
   if (board) board.stop(); if (hub) hub.stop(); const list = relays || (S.set.relays && S.set.relays.length ? [...S.set.relays, ...RELAYS] : RELAYS);
-  board = new Board({ relays: S.set.net ? list : [], since: S.flags.mailSince || 0, onPosted: (id, did) => { const e = G.mail.get(id); if (e) { e.did = did; db.put('mail', id, e).catch(() => { }); } }, onChange: b => { S.boards = b.up; S.safe.boards = b.safe(); bump(); }, onMail: (tag, b) => G.addMail({ to: tag, x: mins() + 13 * 1440, b }) });
+  board = new Board({ relays: S.set.net ? list : [], since: S.flags.mailSince || 0, onPosted: (id, did) => { const e = G.mail.get(id); if (e) { e.did = did; db.put('mail', id, e).catch(() => { }); } }, onChange: b => { S.boards = b.up; S.safe.boards = b.safe(); bump(); }, onMail: (tag, b) => G.addMail({ to: tag, x: mins() + 13 * 1440, b }), onLight: b => G.addLight(b) });
   hub = new Hub({ board, sk, pk, version: VERSION, hideIp: S.set.hideIp, onLink: l => G.attach(l), linked: id => G.peers.has(id), prefer: (id, room) => S.chats[id] || (room && room.startsWith('move:')) ? 3 : room && room.startsWith('door:') ? 2 : S.people.has(id) ? (G.near(S.people.get(id).rec, G.vec) > 1.5 ? 1 : 0) : 1 }); hub.onAround = () => { S.awake = hub.awake(); bump(); };
-  board.watch(G.myTags()); hub.start(rooms(), S.moved ? [] : [D.room]); for (const [id, e] of G.mail) if (e.own && e.x > mins()) board.post(id, e.to, e.b, Math.floor(toMs(e.x) / 1000), e.did); if (!S.moved) { board.find(D.pid, s => s && mineSeen(s)); if (own.length) board.keep(D.pid, own); } if (S.set.net) board.start(); if (!lan) { lan = new Lan(l => G.attach(l)); } if (S.set.lan) lan.start(); if (hosted && !home) home = new Home(`ws://${location.host}/mesh`, l => G.attach(l)); clearInterval(connect.t); connect.t = setInterval(() => { S.awake = hub.awake(); }, 20000);
+  board.watch(G.myTags()); hub.start(rooms(), S.moved ? [] : [D.room]); for (const [id, e] of G.mail) if (e.own && e.x > mins()) board.post(id, e.to, e.b, Math.floor(toMs(e.x) / 1000), e.did); if (!S.moved) { board.find(D.pid, s => s && mineSeen(s)); if (own.length) board.keep(D.pid, own); if (S.me.name && !sealed()) board.pubLight(sk, myLight()); } if (S.set.net) board.start(); if (!lan) { lan = new Lan(l => G.attach(l)); } if (S.set.lan) lan.start(); if (hosted && !home) home = new Home(`ws://${location.host}/mesh`, l => G.attach(l)); clearInterval(connect.t); connect.t = setInterval(() => { S.awake = hub.awake(); }, 20000);
 }
 // Everyone meets in one room; people with enough answers also gather in rooms with others like them.
 function rooms() { const r = S.doors.map(d => 'door:' + d.k); if (hunting) r.unshift(hunting.X.room); if (S.moved) return hunting ? [hunting.X.room] : []; if (sealed()) return r; r.push('all'); if (S.set.room) r.push('club:' + S.set.room); if (X && X.post.n >= 25) for (let t = 0; t < 2; t++) { let k = 0; const g = E.rng(900 + t); for (let i = 0; i < 6; i++) { let s = 0; for (let j = 0; j < K; j++) s += X.post.mu[j] * E.gauss(g); k = k * 2 + (s > 0); } r.push(`kin:${t}:${k}`); } return r; }
@@ -71,7 +71,7 @@ const lit = {}; export function myLight(extra = {}) {
   if (o && o.key === key && Date.now() - o.at < 12 * 36e5) return o.b; const seq = Math.max(mins(), (S.flags.seq || 0) + 1); S.flags.seq = seq; persist('flags'); const b = pack(p, sk, seq); lit[slot] = { key, at: Date.now(), b }; return b;
 }
 let pubTimer = null, lastPub = 0;
-export function publish(quiet) { if (!S.me.name || S.moved) return; clearTimeout(pubTimer); const go = () => { lastPub = Date.now(); call('setName', S.me.name); const b = myLight(); G.setMine(b, Array.from(X.post.mu), sealed()); if (hub) hub.setRooms(rooms()); }; Date.now() - lastPub > 8000 || quiet ? go() : pubTimer = setTimeout(go, 8000); }
+export function publish(quiet) { if (!S.me.name || S.moved) return; clearTimeout(pubTimer); const go = () => { lastPub = Date.now(); call('setName', S.me.name); const b = myLight(); G.setMine(b, Array.from(X.post.mu), sealed()); if (board) board.pubLight(sk, sealed() ? null : b); if (hub) hub.setRooms(rooms()); }; Date.now() - lastPub > 8000 || quiet ? go() : pubTimer = setTimeout(go, 8000); }
 export const myQr = () => 'nekuno:' + b64u(cat(Uint8Array.of(1), lite(myLight())));
 export function setMe(p) { Object.assign(S.me, p); persist('me'); publish(); bump(); }
 
@@ -258,7 +258,7 @@ async function adopt(e, o, at, claim) {
 // The light lives on another device now, and this one starts with an empty page.
 export async function startOver() { asleep = true; if (board) board.stop(); if (hub) hub.stop(); await db.wipe(); call('keep', ''); }
 export function extinguish() {
-  const b = pack({ name: '', ans: {}, gone: true }, sk, Math.max(mins(), S.flags.seq || 0) + 1), at = clock(), gone = own.map(s => P.slip(D, s.n, at, null)); G.relay({ k: 'lt', r: [b] }); if (gone.length) G.relay({ k: 'kc', o: 1, c: gone.map(P.wire) }); G.own = []; if (board) { for (const r of board.r) if (r.up && r.kind === 'nostr') for (const s of gone) r.keep(s); board.forget(D); } clearTimeout(noteT); asleep = true;
+  const b = pack({ name: '', ans: {}, gone: true }, sk, Math.max(mins(), S.flags.seq || 0) + 1), at = clock(), gone = own.map(s => P.slip(D, s.n, at, null)); G.relay({ k: 'lt', r: [b] }); if (gone.length) G.relay({ k: 'kc', o: 1, c: gone.map(P.wire) }); G.own = []; if (board) { board.pubLight(sk, null); for (const r of board.r) if (r.up && r.kind === 'nostr') for (const s of gone) r.keep(s); board.forget(D); } clearTimeout(noteT); asleep = true;
   return new Promise(f => setTimeout(async () => { if (board) board.stop(); if (hub) hub.stop(); const pic = await db.get('kv', 'pic').catch(() => null); if (pic && pic.uri) call('dropPicture', pic.uri); call('keep', ''); await db.wipe(); f(); }, 1500));
 }
 
