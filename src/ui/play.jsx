@@ -17,6 +17,6 @@ export function Play() {
     <T t="Tonight's five" d={did >= 5 ? 'Done. New ones after midnight.' : 'The same five for everyone on Earth.'} to="night" a={<div class="row gap6">{[0, 1, 2, 3, 4].map(i => <i style={{ width: 19, height: 42, borderRadius: '10px 3px', background: i < did ? S.nights[n][i] ? 'var(--mango)' : 'var(--glow)' : 'var(--leaf)' }} />)}</div>} />
     <T t="Lights out" d="Phones on a table, falling into step." to="lights" a={<Sync />} />
     <T t="Questions from people" d="Answer strangers. Release your own." to="forge" a={<Leafs />} />
-    <T t="Give" d="Hand Nekuno to someone, with something sealed inside." to="give" a={<svg viewBox="0 0 90 80" width="90" height="80" aria-hidden="true"><rect x="14" y="26" width="62" height="48" rx="8" fill="#B9A1FF" /><path d="M39 26h12v48H39z" fill="#FFF2D8" /><path d="M45 26C28 4 14 18 30 26h30C76 18 62 4 45 26z" fill="#FF6B76" /></svg>} />
+    <T t="Give" d="Hand Nek.uno to someone, with something sealed inside." to="give" a={<svg viewBox="0 0 90 80" width="90" height="80" aria-hidden="true"><rect x="14" y="26" width="62" height="48" rx="8" fill="#B9A1FF" /><path d="M39 26h12v48H39z" fill="#FFF2D8" /><path d="M45 26C28 4 14 18 30 26h30C76 18 62 4 45 26z" fill="#FF6B76" /></svg>} />
   </div></div>;
 }

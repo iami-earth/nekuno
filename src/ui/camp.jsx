@@ -34,5 +34,5 @@ export function Take({ p, mine }) {
   const S = useS(), code = useMemo(() => K.seedCode(seedOf(p)), []);
   return <div class="page full"><Top t={`${p.name}'s light`} /><div class="col mid" style="gap:16px"><Bug v={E.infer(K.engine(), p.ans).mu} id={p.id} n={60} size={150} live /><h2>{species(E.infer(K.engine(), p.ans).mu).name}</h2>
     {mine ? <><p>These answers can go straight into your own light.</p><button class="btn" onClick={() => { for (const q in p.ans) if (!S.me.ans[q]) K.answer(+q, p.ans[q].a, p.ans[q].w, p.ans[q].acc); toast('Added to your light'); back(); }}>Keep mine</button></>
-      : <><button class="btn wide" onClick={() => go('give', { seed: seedOf(p), who: p.name })}>Give {p.name} a copy with this inside</button><p class="dim">Already has Nekuno? On the first screen: "I already have a light", then "Scan the square".</p><Qr text={code} size={250} /></>}</div></div>;
+      : <><button class="btn wide" onClick={() => go('give', { seed: seedOf(p), who: p.name })}>Give {p.name} a copy with this inside</button><p class="dim">Already has Nek.uno? On the first screen: "I already have a light", then "Scan the square".</p><Qr text={code} size={250} /></>}</div></div>;
 }

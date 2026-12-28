@@ -2,7 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef, useMemo, useReducer, useC
 import { options, createContext } from 'preact'; import qrcode from 'qrcode-generator';
 import { S, subscribe, draft } from '../core.js'; import { bug, potoo, jungle, glowStamp, rhythm } from '../art.js'; import { buzz, call, native } from '../native.js'; import * as snd from '../sound.js';
 export { useState, useEffect, useLayoutEffect, useRef, useMemo, buzz, call, native, snd };
-// What to call the thing Nekuno is running on.
+// What to call the thing Nek.uno is running on.
 export const device = native || typeof innerWidth === 'undefined' || innerWidth < 720 ? 'phone' : 'computer';
 // Numbers in style objects mean pixels.
 const PLAIN = /^(--|opacity|flex|zIndex|lineHeight|fontWeight|order)/, vn = options.vnode; options.vnode = v => { const s = v.props && v.props.style; if (s && typeof s === 'object') for (const k in s) if (typeof s[k] === 'number' && s[k] && !PLAIN.test(k)) s[k] += 'px'; if (vn) vn(v); };

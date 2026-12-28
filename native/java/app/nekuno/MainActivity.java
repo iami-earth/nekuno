@@ -34,7 +34,7 @@ public class MainActivity extends Activity {
     }
 
     private boolean build() {
-        try { web = new WebView(this); } catch (RuntimeException e) { new AlertDialog.Builder(this).setTitle("Nekuno needs Android System WebView").setMessage("Install or enable \"Android System WebView\", then open Nekuno again.").setPositiveButton("OK", (d, x) -> finish()).setCancelable(false).show(); return false; }
+        try { web = new WebView(this); } catch (RuntimeException e) { new AlertDialog.Builder(this).setTitle("Nek.uno needs Android System WebView").setMessage("Install or enable \"Android System WebView\", then open Nek.uno again.").setPositiveButton("OK", (d, x) -> finish()).setCancelable(false).show(); return false; }
         ready = false; WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setGeolocationEnabled(false); s.setSupportZoom(false); s.setTextZoom(Math.min(130, Math.max(90, s.getTextZoom())));
         web.setBackgroundColor(0xFF07211F); web.setOverScrollMode(View.OVER_SCROLL_NEVER); web.setHapticFeedbackEnabled(false); web.setOnLongClickListener(v -> { WebView.HitTestResult h = web.getHitTestResult(); return h == null || h.getType() != WebView.HitTestResult.EDIT_TEXT_TYPE; });
         web.setWebViewClient(new WebViewClient() {

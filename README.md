@@ -1,17 +1,17 @@
-# Nekuno 3.0
+# Nek.uno 3.0
 
-[![Nekuno: find people who would have answered like you](web/nekuno.jpg)](https://nek.uno/)
+[![Nek.uno: find people who would have answered like you](web/nekuno.jpg)](https://nek.uno/)
 
 **[Try live at nek.uno](https://nek.uno/)** · **[Download `Nekuno.html` (974 KB) & `Nekuno.apk` (521 KB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Zero servers, zero trackers**
 
 Find people who would have answered like you. No account, no company in the middle, no backend server, no trackers, no cost. Adults (18+) only.
 
-Fireflies find their own kind in the dark by answering each other's flash. Nekuno does the same with questions.
+Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 It ships in two forms that talk directly to each other peer to peer:
 
 * **Single-file web app (`Nekuno.html`, ~974 KB).** Everything (UI, Bayesian matching engine, WebAudio synth, procedural SVG artwork, secp256k1/ChaCha20 cryptography, Nostr/MQTT/WebRTC P2P mesh, and fonts) lives in one self-contained HTML file with zero external runtime dependencies. `dist/site/` adds a manifest and service worker so [https://nek.uno](https://nek.uno/) installs as an offline-capable PWA.
-* **Native Android app (`Nekuno.apk`, ~521 KB).** Android 8 or newer, built without Gradle bloat. Discovers nearby phones on the same Wi-Fi without internet and can serve Nekuno directly to iPhones and laptops in the same room.
+* **Native Android app (`Nekuno.apk`, ~521 KB).** Android 8 or newer, built without Gradle bloat. Discovers nearby phones on the same Wi-Fi without internet and can serve Nek.uno directly to iPhones and laptops in the same room.
 
 ## What is inside
 
@@ -37,7 +37,7 @@ Whenever your state changes, it is compressed, padded, authenticated-encrypted, 
 
 ## How the matching works (`src/engine.js`)
 
-Original OkCupid compared only questions both people had answered. Nekuno preserves mutual question weighting (your answer, acceptable answers, importance, geometric mean of both sides) and extends it:
+Original OkCupid compared only questions both people had answered. Nek.uno preserves mutual question weighting (your answer, acceptable answers, importance, geometric mean of both sides) and extends it:
 
 1. **Fills in the blanks:** Every answer updates 24 latent personality dials via a Bayesian multinomial logit model (`src/facets.js`), turning unanswered questions into calibrated probabilities.
 2. **Asks informative questions:** Selects the next question whose answer carries the highest expected information gain given what you already answered.
@@ -48,7 +48,7 @@ Original OkCupid compared only questions both people had answered. Nekuno preser
 
 Simulated rank correlation against the full 252-question ground truth (`node test/lab.mjs`, averaged across three synthetic worlds that deliberately violate the model's assumptions):
 
-| Questions answered | Original overlap formula | Nekuno Bayesian engine |
+| Questions answered | Original overlap formula | Nek.uno Bayesian engine |
 |---|---|---|
 | 10 | 0.21 | 0.46 |
 | 20 | 0.31 | 0.52 |
@@ -106,6 +106,6 @@ export APKSIG=$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar
 
 ## License & third-party credits
 
-Nekuno is released under the [MIT License](LICENSE).
+Nek.uno is released under the [MIT License](LICENSE).
 
 Third-party libraries and fonts bundled in the single-file build: Preact, `@noble/curves`, `@noble/ciphers`, `@noble/hashes`, `fflate`, `qrcode-generator` (MIT), `jsQR` (Apache 2.0), and Sansita, Sansita Swashed, and Alegreya Sans (SIL Open Font License 1.1). Full license texts are in `www/licenses.txt` and embedded inside the app.
