@@ -1,7 +1,8 @@
 # Nekuno 3.0
 
-**Live app:** [https://nek.uno](https://nek.uno/)  
-**Direct downloads:** [Latest Release (`Nekuno.html` 974 KB + `Nekuno.apk` 521 KB)](https://github.com/iami-earth/nekuno/releases/latest)
+[![Nekuno: find people who would have answered like you](web/nekuno.jpg)](https://nek.uno/)
+
+**[Try live at nek.uno](https://nek.uno/)** · **[Download `Nekuno.html` (974 KB) & `Nekuno.apk` (521 KB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Zero servers, zero trackers**
 
 Find people who would have answered like you. No account, no company in the middle, no backend server, no trackers, no cost. Adults (18+) only.
 
