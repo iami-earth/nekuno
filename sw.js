@@ -1,0 +1,6 @@
+// Keeps the page on the device, so Nek.uno opens without internet. It asks the site for a newer page first, and gives up after three seconds.
+const V = 'nekuno-1cdd745d0700', KEEP = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(KEEP)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('nekuno-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return; if (e.request.mode === 'navigate') e.respondWith(Promise.race([fetch(e.request), new Promise((_, no) => setTimeout(no, 3000))]).then(r => { if (!r.ok) throw 0; const k = r.clone(); caches.open(V).then(c => c.put('./', k)); return r; }).catch(() => caches.match('./'))); else if (/\.(png|webmanifest)$/.test(u.pathname)) e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request))); });
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : self.clients.openWindow('./'))); });
