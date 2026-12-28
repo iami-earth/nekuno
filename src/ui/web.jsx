@@ -21,7 +21,51 @@ export async function askNote() { if (native) return call('askNotify'); if (type
 export function webStart() {
   if (native) return; const s = document.documentElement.style, vv = window.visualViewport; if (vv) vv.addEventListener('resize', () => { const k = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)); s.setProperty('--kb', (k > 80 ? k : 0) + 'px'); if (k > 80) setTimeout(() => { scrollTo(0, 0); const a = document.activeElement; if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' }); }, 60); });
   const wild = () => { if (innerWidth < 720) return; let c = document.querySelector('.wild'); if (!c) { c = document.createElement('canvas'); c.className = 'wild'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c); } jungle(c, innerWidth, innerHeight, { floor: .8, moon: [.84, .2], disc: 70, seed: 5, dpr: 1 }); }; let wt; wild(); addEventListener('resize', () => { clearTimeout(wt); wt = setTimeout(wild, 250); });
-  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); if (window.isSecureContext && /^http/.test(location.protocol) && worker()) worker().register('sw.js').catch(() => { }); } catch { } addEventListener('pagehide', () => K.flush());
+  try {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+    const sw = worker(), build = (document.querySelector('meta[name="nekuno-build"]') || {}).content || '';
+    if (window.isSecureContext && /^https?:$/.test(location.protocol) && !K.hosted) {
+      let reg = null, updating = false, pending = '', lastCheck = 0;
+      const busyTyping = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable); };
+      const applyUpdate = async v => {
+        if (updating) return;
+        let prev = '', at = 0; try { prev = sessionStorage.getItem('nekuno_upd') || ''; at = +(sessionStorage.getItem('nekuno_upd_at') || 0); } catch { }
+        if ((v && prev === v) || Date.now() - at < 30000) return;
+        if (busyTyping()) { pending = v || 'sw'; toast('New Nek.uno ready. Tap to update.', 12000, () => { pending = ''; applyNow(v); }); return; }
+        await applyNow(v);
+      };
+      const applyNow = async v => {
+        if (updating) return; updating = true;
+        try { if (v) sessionStorage.setItem('nekuno_upd', v); sessionStorage.setItem('nekuno_upd_at', String(Date.now())); } catch { }
+        toast('Updating Nek.uno...', 2500);
+        try { if (reg) reg.update().catch(() => { }); await K.flush(); } catch { }
+        setTimeout(() => location.reload(), 350);
+      };
+      const checkUpdate = async (force = false) => {
+        if (updating || !navigator.onLine) return;
+        if (!force && Date.now() - lastCheck < 90000) return;
+        lastCheck = Date.now();
+        if (reg) reg.update().catch(() => { });
+        if (!build) return;
+        try {
+          const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok) return;
+          const d = await r.json();
+          if (d && d.v && d.v !== build) applyUpdate(d.v);
+        } catch { }
+      };
+      if (sw) {
+        const had = !!sw.controller;
+        sw.addEventListener('controllerchange', () => { if (had) applyUpdate('sw:' + Date.now()); });
+        sw.register('sw.js', { updateViaCache: 'none' }).then(r => { reg = r; }).catch(() => { });
+      }
+      setTimeout(() => checkUpdate(true), 4000);
+      setInterval(() => { if (document.visibilityState === 'visible') checkUpdate(); }, 600000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (pending && !busyTyping()) { const v = pending; pending = ''; applyNow(v); } else checkUpdate(); } });
+      addEventListener('online', () => checkUpdate(true));
+      addEventListener('focusout', () => { if (pending) setTimeout(() => { if (pending && !busyTyping()) { const v = pending; pending = ''; applyNow(v); } }, 800); });
+    }
+  } catch { } addEventListener('pagehide', () => K.flush());
   addEventListener('dragover', e => { if (e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files')) e.preventDefault(); });
   addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) { e.preventDefault(); openChosenFile(f); } });
   findApk();
