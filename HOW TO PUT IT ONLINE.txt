@@ -1,0 +1,33 @@
+NEKUNO, THE WEB PAGE
+
+1. Upload everything inside the folder "site" to a web address you own, with https.
+   Best is an address of its own, for example https://nek.uno/
+   A folder on an existing site works too.
+
+2. Open that address on two devices and light up on both.
+   Under Swarm they should find each other within a minute.
+
+3. Tell your friends. That's all.
+
+
+GOOD TO KNOW
+
+* Nothing runs on the server and nothing is stored there. It only hands out the page.
+  Everything a link carries sits after the # sign, and browsers never send that part.
+
+* Keep Nekuno.apk next to index.html. Android visitors are then offered the app too.
+
+* In the Android app: You, Settings, "Address of the web version". With the address there,
+  the app can send links that open on any phone, iPhones included.
+
+* Choose an address you will keep. Everyone's light lives in their own browser and belongs
+  to that address. If the address changes, people bring theirs with their two sentences
+  (You, Never lose your light).
+
+* To update, replace the files. Everyone keeps their light.
+
+* If your server sends its own Content-Security-Policy header, it must allow
+  connect-src wss: or the pages cannot find each other.
+
+* Pages find each other through public notice boards run by volunteers. If those are blocked
+  somewhere, people can add others under Settings.

@@ -1,0 +1,175 @@
+# wonder
+24 An octopus has three hearts. One of them stops when it swims. | abs.4 wil.4
+33 There is a jellyfish that, when life gets too hard, turns back into a child and starts again. | mys.4 sto.4 wil.3
+21 A day on Venus is longer than its year. | abs.6
+30 Some trees refuse to touch. In certain forests you can look up and see a thin river of sky between every crown. | wil.6 ten.3 mer-.3
+26 Every winter the wood frog freezes. Its heart stops. In spring it thaws and hops away. | wil.5 ris.2 drk.2
+38 Past the edge of the planets, a golden record is carrying whale song and the sound of a kiss to nobody in particular. | mys.4 abs.3 ten.4
+27 A common swift can stay in the air for ten months without landing. | wan.6 wil.4
+25 Wombat droppings are cubes. Science knows how. Nobody knows who noticed first. | sil.6
+18 Some sponges on the sea floor have been sitting there for thousands of years, filtering water. | dri-.7 wil.3
+36 The iron in your blood was made inside a star. | mys.5 abs.4
+22 There are more ways to shuffle a deck of cards than there are atoms on Earth. You have probably held an order nobody ever held before. | abs.7
+31 Crows remember faces. They hold a grudge for years, and they teach it to their children. | drk.5 fig.4
+19 Bananas are berries. Strawberries are not. Friendships have ended over less. | sil.5 fig.2
+28 The light you see from Andromeda left two and a half million years ago. It has been on its way to your eye ever since. | mys.4 abs.4 owl.3
+23 Some bamboos wait more than a hundred years, then flower once, all together, wherever in the world they are. | mys.4 wil.4 mer.2
+15 Your stomach replaces its lining every few days, so that you don't digest yourself. | drk.6 abs.2
+33 Elephants go quiet around the bones of other elephants. They touch them with their feet. | ten.6 wil.2
+40 In some seas, on some nights, the water lights up where you touch it. | sen.4 wan.4 wil.3
+29 Sharks are older than trees. | abs.3 drk.3 wil.2
+22 A lightning bolt is thinner than your arm and hotter than the surface of the sun. | ris.4 sto.3
+
+# late
+37 There's a version of you in the head of everyone you ever met. You'd recognise maybe three of them. | abs.5 sto.3
+41 Maybe you aren't hard to love. Maybe you've only been explained badly. | ten.5 sto.4
+34 What if the thing you keep postponing is the only thing on the list? | dri.4 sto.3
+24 Who was the last person to see you cry, and do they know they were? | ten.5 tru.3
+38 You will never know which of your sentences somebody is still carrying around. | ten.4 abs.4
+35 Loneliness is a hunger, not a diagnosis. It means some part of you still expects a table. | ten.4 crw.2 cau.2
+29 If nobody could ever find out, what would you stop doing tomorrow? | roo-.5
+36 Somewhere there's a room where people would go quiet and lean in if you talked about your thing. | abs.4 crw.2 tru.3
+27 Being understood is being caught doing something you thought was invisible. | abs.6 ten.3
+30 The younger you would have a hundred questions. Most of them would be about the dog. | sil.4 ten.4
+33 Forgiving someone and answering their message are two separate jobs. | blu.4 tru-.3
+28 Is it something you believe, or did you just hear it first? | abs.5 roo-.5
+39 Three in the morning isn't a time. It's a person who wants to discuss something you said in 2014. | owl.6 sil.3 sto.2
+26 What do you miss that you could still have back, if you asked? | ten.4 tru.4
+35 Nobody else is thinking about that thing you said. Only me. I'm a bird. I have time. | sil.5 sto.3
+30 Perhaps you don't need more discipline. Perhaps you need a better reason. | dri-.4 roo-.3
+22 Some doors closed because you finally had somewhere to be. | dri.2 sto-.4
+32 The opposite of lonely isn't busy. | crw-.4 abs.3
+31 What would you do with a year that didn't count? | wan.5 ris.4
+28 You can be proud of something and still never want to do it again. | blu.3 dri.2
+
+# dry
+38 Plans for the weekend: lying down in several different rooms. | dri-.6 sil.3 crw-.3
+33 The moth doesn't love the lamp. The moth is lost. Same. | sil.4 abs.3 drk.3
+36 My therapist says I avoid things. Anyway, look at this frog. | sil.7
+40 Adulthood is saying "after this week it calms down" until the funeral. | drk.8
+30 I would like to unsubscribe from Tuesday. | sil.4 dri-.4
+34 Nothing empties a head faster than "let's go around and say a fun fact about ourselves". | crw-.7
+29 The plural of "quick question" is "meeting". | drk.3 dri-.3
+21 Some of us peaked in the bath. | sen.4 sil.4
+32 A penguin gives a stone to say "I like you". I've sent four messages and a picture of a cloud. Where is my stone? | sil.5 mer.2
+37 I'm not ignoring you. I'm writing the perfect reply. You'll have it in nine days. | sto.3 ord-.3 crw-.2
+28 Goose: a swan that says what it thinks. | blu.7 fig.3
+31 Somewhere a smoke alarm has been chirping for two years, and everybody has made peace with it. | ord-.5 sil.3
+22 Ghosts prefer old houses because the new ones have no room for a personality. | drk.4 roo.3
+33 I bought the running shoes. The rest is up to the shoes. | dri-.5 spe.4
+26 My love language is remembering the name of your dentist. | mer.4 ord.3 ten.2
+23 The first person who ate an artichoke had clearly tried everything else. | sil.3 sen.3 ris.2
+27 You can tell how a party is going by where the cat is. | crw-.4 wil.2
+30 I don't have a five-year plan. I have a drawer. | ord-.7
+18 A grave is just a very committed nap. | drk.8
+35 If I go missing, check the bookshop. If I'm not there, check the other bookshop. | abs.5 spe.3
+
+# senses
+44 The cold side of the pillow. | sen.5
+37 A peach so ripe you have to eat it over the sink. | sen.8
+36 Floating on your back with your ears under water, hearing only yourself. | sen.3 wil.4 crw-.3
+30 Someone else washing your hair. | sen.6 tru.5
+41 The smell of rain on hot ground has a name: petrichor. | sen.4 abs.3 wil.3
+34 Bread, butter, salt. Stop there. | sen.4 spe-.3 roo.3
+25 Finding sand in your shoes in October. | wan.4 roo.2
+43 Falling asleep in the back of a car while other people talk in the front. | tru.5 nes.4
+23 Cutting a passion fruit open and finding the night sky. | sen.5 mys.3
+38 The weight of a cat that has decided you are furniture. | mer.3 dri-.3
+42 Taking off a tight thing at the end of a long day. | sen.3 dri-.1
+24 Swimming at night, when you can't see your own hands. | ris.7 wil.5
+22 A stone warm from the sun, held until it isn't. | sen.5 wil.4
+39 The first coffee, before anyone needs you. | crw-.4 owl-.5
+35 A hug from someone who doesn't let go first. | ten.5 mer.5
+33 Old books. Open one. Put your nose in it. Yes. | abs.4 roo.4 scr-.3
+31 Dancing in a kitchen with the open fridge as the only light. | sil.4 sen.4 mer.3
+19 Cold water on your wrists when it's forty degrees. | sen.3
+28 A spoonful of something your grandmother would approve of. | roo.6 nes.4
+36 The half second before a kiss. | sen.6 ris.3 mer.2
+
+# making
+37 In Japan some people mend a broken bowl with gold, so the crack becomes the best part. | ten.3 abs.3
+24 Sharpen one knife properly and the whole kitchen starts to respect you. | ord.4 abs-.4 lea.2
+26 Fix something tonight that everyone else has learned to live with. | dri.4 abs-.5
+29 The great wooden stage of Kiyomizu temple hangs over a hillside in Kyoto without a single nail. | roo.5 ord.3
+34 Make it badly first. You can't polish nothing. | dri.4 ord-.3
+27 A garden is a slow argument with a place. | wil.5 dri-.2 abs.3
+20 Write your name with the wrong hand. That's how everything felt, once. | sil.3 ten.2
+28 Somebody invented the button. Somebody else, much later, invented the buttonhole. | sil.3 abs.3
+26 Learn one song on one instrument. Then stop, if you like. | abs.2 ord-.2
+32 Cook for someone who can't pay you back. | ten.5 cau.4
+25 The best tool is the one your grandfather swore at. | roo.6 abs-.4
+23 Take one dead machine apart before you throw it away. Look inside. Say thanks. | abs-.3 ten.2 cau.2
+18 A boat you built yourself leaks differently. | ris.4 abs-.4 dri.3
+19 Darning a sock is a small act of refusal. | cau.5 roo.3 spe-.5
+21 Some people write the last line first and then build the road to it. | abs.4 ord.4
+33 Every recipe is a letter from someone who wanted you to eat well. | ten.4 roo.3 nes.3
+30 If it's stupid and it works, it's still stupid. You're still a genius. | sil.5 ord-.4
+35 Plant a tree you won't sit under. | cau.7
+20 A good knot holds a ship and comes undone with two fingers. | ord.3 abs-.3 wan.2
+28 Keep a notebook nobody is allowed to read. That includes you, until next year. | tru-.3 abs.4 scr-.2
+
+# people
+46 The friend who says "text me when you're home" and actually waits for it. | ten.5 mer.3
+36 Learn the name of the person who cleans where you work. | ten.3 cau.5
+32 Go and sit with whoever is eating alone. | ten.4 crw.5 ris.2
+39 An old couple sharing one pair of reading glasses over one menu. | ten.3 nes.5 mer.4
+41 Say the nice thing while they can still hear it. | blu.4 ten.4
+25 A table is finished when there is one chair too many. | crw.5 nes.4
+38 Some families you're given. Some you put together out of the people who stayed late. | roo-.5 crw.3
+33 Ask your oldest relative what they were like at your age. Bring cake. | roo.6
+29 Someone once ran half a street to give you back a glove. You still think about them. | ten.4 tru.3
+30 In some homes they set one extra plate, for whoever might knock. | roo.4 crw.2 ten.3
+35 You can end most fights by asking "are you hungry?" | fig-.5 ten.2 sen.2
+31 Two people can say nothing on a long bus ride and get off as friends. | crw-.4 tru.3
+27 Dance with the person nobody asked. | ten.4 crw.4 ris.3
+28 Some people are a whole village when they laugh. | crw.5 sil.3
+24 Say "I was wrong" out loud once this week. It's like stretching. | blu.3 fig-.2 dri.2
+30 The best guests do the dishes badly and stay to talk. | crw.4 ord-.3
+29 Be the one who remembers the date that nobody mentions. | ten.6 ord.3
+40 There's a kind of friend you can call to say nothing. | mer.4 ten.3
+21 Let someone teach you a thing you already know. Watch their face. | ten.4 lea-.4
+27 The neighbour's light is still on, too. | owl.4 ten.3
+
+# elsewhere
+38 A night train. Top bunk. The window open two fingers. | wan.6 ris.2
+26 In the north of Norway the summer sun doesn't set for weeks. Bedtime becomes a matter of opinion. | wan.5 owl.2
+33 Get off one stop early and walk the rest. | wan.3 ord-.3
+30 Follow a river for a day. Any river. Downstream. | wil.6 wan.4 ord-.2
+24 The most remote village on Earth is about a week by boat from the nearest city. It has a pub. | wan.5 crw-.3 sil.2
+35 Order the thing you can't pronounce. | ris.4 wan.4 sen.3
+28 Somewhere there's a street you would love and have no reason to go to. | wan.5 abs.3
+31 Buy a one-way ticket in your head. Where does it say? | wan.7
+27 A map drawn by a child is mostly dogs and danger. | sil.4 ten.3
+42 The sea, first seen from a bend in the road. Every single time. | wan.3 sen.3
+32 In Iceland they have moved a road to go around a rock, out of respect for whoever might live there. | mys.7 roo.2
+29 Sleep outside once a year. It resets something. | wil.7
+34 Airports at five in the morning. Everybody is between two lives. | wan.4 abs.3
+26 Come home by a road you've never taken. | wan.3 ris.2
+37 A hut with no signal, a stove, and someone who can be quiet. | wil.5 scr-.5 crw-.3
+30 The best souvenir is a word that doesn't exist at home. | abs.4 wan.4
+28 Once, stay somewhere long enough for the baker to know what you want. | nes.3 wan-.3 roo.2
+25 Every border was once a field. | cau.6 roo-.4
+24 Somewhere a lighthouse still has a keeper. | crw-.6 wil.3 roo.2
+27 Go and see the thing that everyone photographs. Leave the phone in your pocket. Count to a hundred. | scr-.7
+
+# sound
+26 A room full of people humming one note, until it isn't anybody's voice any more. | crw.4 mys.4
+43 The song you loved at fourteen still knows where you live. | ten.4 roo.2
+32 On cold, clear nights you can hear a train from much further away. | owl.3 abs.3
+27 Somebody, somewhere, is learning your favourite song and getting it wrong. | ten.3 sil.2
+34 Listen to a whole album. In order. Lying on the floor. | abs.3 dri-.3 scr-.2
+40 There's a whale that sings at a pitch no other whale seems to use. It has been calling for decades. | ten.5 crw-.3 mys.2
+29 Silence isn't empty. Go and check. | crw-.5 mys.3
+35 Dogs know the sound of one particular car. | ten.3 mer.2
+33 Counting out loud between the lightning and the thunder. | wil.4 sto.3
+36 Sing in the car as if the windscreen had bought a ticket. | sil.5 crw.3
+30 An orchestra tuning up is already a piece of music. | abs.4 ord-.1
+31 Potoos sing one sad falling line all night, and spend the day pretending to be a branch. I don't see the problem. | owl.6 sil.3
+35 The last note, and then the second before anybody claps. | abs.3 sen.3 ten.2
+25 The crackle on an old record is just dust, applauding. | abs.2 roo.4 scr-.3
+26 Put your ear on someone's back while they talk. | mer.5 sen.4 ten.2
+28 There are places where people whistle whole sentences across a valley. | wan.4 abs.2 wil.2
+45 Rain on a tent. | wil.5 sen.2
+19 Say your own name out loud, slowly, six times. Odd, isn't it? | abs.4 sil.2
+30 Grandmothers who hum while they cook are never out of tune. | roo.5 nes.3 ten.2
+41 The quiet after a party, with one person still there. | mer.4 ten.3 crw-.2

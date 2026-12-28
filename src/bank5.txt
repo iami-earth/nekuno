@@ -1,0 +1,84 @@
+# more
+You find a $20 note in an old coat.
+31 Ice cream for everyone | spe.8 crw.3 ten.2
+33 Back in the wallet | spe-.5 ord.2
+20 Into the jar marked "trip" | spe-.3 wan.6
+16 I know exactly when I lost it | ord.8 spe-.4
+
+A beautiful, useless object costs a week's rent.
+14 It comes home with me | spe1 sen.4
+28 I visit it every week | abs.4 spe-.3
+43 No object is worth that | spe-.9
+15 I try to make one myself | abs-.2 dri.4 wil.2
+
+Your savings account is...
+23 a source of deep peace | spe-.9 ord.5
+31 growing, slowly | spe-.4 ord.3
+27 theoretical | spe.6 ord-.6
+19 a place money visits briefly | spe.9 sil.3
+
+A nine-hour flight.
+14 I pay for the good seat | spe.9 sen.5
+41 Cheapest ticket, three connections | spe-.8 wan.3
+25 I'd rather take trains for four days | wan.4 wil.3 scr-.2
+20 Why are we leaving home? | wan-.9 nes.3
+
+A baby stares at you on the bus.
+44 We have a full conversation with our faces | nes.6 sil.6
+22 Cute. From here | nes-.4
+19 I look out of the window | nes-.7 crw-.3
+15 I want one. Or a dog. Or lunch | nes.4 sil.4 sen.2
+
+Who's beside you at eighty?
+35 One person, and far too many grandchildren | nes1 roo.5
+27 One person, and a lot of quiet | mer.8 nes-.2 crw-.3
+24 A house full of old friends | crw.7 nes-.5
+14 A parrot that swears | sil.6 drk.5 nes-.5
+
+True crime, horror, disaster documentaries.
+28 To relax | drk1
+27 Only with the lights on | drk.2 sto.4
+31 Never. I'd like to sleep | drk-.9 ten.2
+14 I'm there for the lawyers | abs.5 fig.3 drk.1
+
+Someone jokes about something awful.
+23 I laugh, then check who saw | drk.7 sto.2 blu-.2
+17 I make a worse one | drk1 sil.3
+33 Depends who it hurts | cau.6 ten.4
+27 I don't find it funny | drk-.9 sil-.3
+
+Your best ideas arrive...
+26 in the shower, at seven | owl-.6 abs.3
+31 after midnight | owl1 abs.4
+24 while walking | wil.4 abs.4
+19 five minutes after I needed them | sto.3 sil.4 ord-.3
+
+A friend suggests breakfast. At seven. On a Saturday.
+24 Perfect, I'll have run by then | owl-1 dri.4
+23 Only if I haven't slept yet | owl.9 crw.3 ris.2
+37 We are no longer friends | owl.7 sil.4
+16 I say yes, then text at 6:55 | blu-.5 ord-.3 crw.1
+
+An animal walks into your garden. You hope it's...
+27 a fox | wil.7 mys.2
+31 somebody's lost dog | ten.6 crw.2
+14 an owl, looking meaningful | mys.6 sil.4
+28 leaving | wil-.9
+
+Sirens, neighbours, a drunk man singing.
+23 My lullaby | wil-1 owl.2 crw.3
+37 I stopped hearing it years ago | wil-.6 sto-.3
+27 I'd move tomorrow | wil.9
+13 I open the window and join in | sil.7 crw.6
+
+Who should you help first?
+36 The people beside me | cau-.4 nes.4 roo.3
+27 Whoever needs it most, anywhere | cau1
+20 Myself, so I can help the rest | mer-.4 cau-.2 ord.2
+17 Animals. People had their chance | drk.4 ten.3 wil.4
+
+The group is lost. Everybody looks at you.
+33 "This way." (I have no idea) | lea.8 ris.4 sil.3
+24 "This way." (I've studied the map) | lea.6 ord.8
+26 Why me? | lea-.9 sto.3
+17 "Where would you like to end up?" | abs.5 ten.3 lea-.1

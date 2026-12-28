@@ -1,0 +1,363 @@
+# self
+When are you most yourself?
+27 1 a.m., with a thought I can't put down | owl.9 abs.5
+14 Sunrise, before anyone wants anything | owl-1 crw-.4
+34 With the few people who really know me | mer.7 tru.4
+25 Outdoors, far from a signal | wil1 scr-.7
+
+When does loneliness find you?
+30 In a crowd | crw-.4 abs.5 sto.3
+26 Sunday evenings | sto.4 mer.4 dri.2
+23 When something good happens and there's nobody to tell | mer.7 crw.3
+21 It mostly doesn't | sto-.7 mer-.4
+
+People get me wrong. They think I'm...
+28 cold | blu.3 tru-.5 crw-.4
+31 fine | blu-.7 sto.5
+22 too much | sto.5 crw.5 blu.4
+19 simple | abs.6 sil.4
+
+The voice in your head is...
+33 a critic | sto1 dri.3
+18 a coach | dri.9 ord.3
+31 a comedian | sil.9 drk.2
+18 There's supposed to be a voice? | abs-.7 sto-.6
+
+The last time you cried?
+26 This week | sto.7 ten.5
+33 This month, probably at a film | ten.6 sto.3
+30 I'd have to think | sto-.7
+11 Is this a trick question | ten-.6 tru-.4 sil.3
+
+You're supposed to be somewhere at 7:00.
+22 I'm there at 6:45, walking around the block | ord.9 sto.3
+35 7:00 | ord.6
+31 7:12, with a story | ord-.8 sil.3
+12 Time is a suggestion | ord-1 wan.3
+
+Stress makes me...
+24 clean | ord.8 sto.2
+31 eat | sen.7 sto.3
+27 vanish | mer-.7 crw-.5
+18 talk to everyone about it | crw.7 mer.4 blu.3
+
+What stays with you longer?
+45 The things I didn't do | wan.5 dri.4 ris.3
+27 The things I did | sto.6 ris-.3
+13 The things I said | blu.4 sto.6
+15 Nothing. Goldfish | sto-.8 sil.3
+
+Somebody praises your work in public.
+26 I say "thank you" like a normal person | sto-.6 dri.2
+38 I explain what's wrong with it | sto.6 blu.2 dri.3
+16 I praise someone else at once | ten.5 lea-.4
+20 I live off it for a month | dri.4 crw.4 sen.3
+
+You were wrong about something big.
+32 Great, now I know more | abs.7 fig.1 sto-.3
+33 It stings for days | sto.7 dri.3
+17 I'll admit it, dramatically | sil.5 blu.5 crw.3
+18 Was I, though? | fig.9 lea.4
+
+You'd rather be remembered as...
+20 brilliant | abs.6 dri.6
+47 kind | ten.9
+17 brave | ris.8 lea.3
+16 I'd rather be forgotten, honestly | crw-.4 dri-.7 mys-.2
+
+Your eight-year-old self meets you today.
+27 "Where's your horse?" | wil.4 sil.6
+31 They'd be proud | sto-.4 dri.3 roo.2
+27 "Why are you always tired?" | sto.4 dri.3
+15 They'd be a bit scared | drk.7 ris.3
+
+Decisions.
+23 Gut, in four seconds | ord-.6 ris.5 mys.3
+27 List, two columns, maybe a chart | ord.9 abs.3
+31 I ask five people and ignore them all | crw.4 fig.2 sil.2
+19 I wait until it decides itself | lea-.7 fig-.4 dri-.3
+
+What's harder for you?
+38 Asking for help | mer-.5 blu-.4 lea.3
+24 Saying no | fig-.9 ten.4
+19 Staying | wan.8 nes-.5
+19 Letting go | sto.5 roo.4 mer.4
+
+A whole free Saturday, no plans.
+22 I have made plans by breakfast | ord.7 dri.6 crw.2
+31 I guard the emptiness | crw-.6 dri-.5
+24 I take a random train | wan1 ord-.5
+23 I message people until something happens | crw.9 ord-.2
+
+You feel understood when somebody...
+28 finishes my sentence | mer.7 abs.2
+33 remembers something I said a year ago | ten.5 ord.2
+24 argues with me properly | fig.8 abs.6
+15 laughs at the thing nobody laughs at | drk.7 sil.4
+
+How do you handle a compliment about your looks?
+31 I enjoy it | sen.6 tru.3 sto-.4
+30 I look for the catch | tru-.8 sto.3
+25 "This old thing?" | blu-.4 sil.3
+14 I'd rather hear about my mind | abs.8
+
+You find a grey hair.
+34 Hello, wisdom | sto-.5 roo.3
+26 Pull it out, deny everything | sen.3 sil.4 sto.3
+23 Dye. Today | spe.4 sen.4 ord.2
+17 An afternoon of thinking about death | drk.7 abs.4 sto.4
+
+# values
+Lying to spare someone's feelings is...
+41 kindness | blu-.9 ten.3
+18 still lying | blu.9 roo.3
+30 fine about haircuts, never about love | blu.2 ord.2 ten.2
+11 a skill I'm proud of | drk.5 tru-.4 blu-.5
+
+Nobody is watching, and the rule is stupid.
+27 I follow it anyway | roo.9 ord.4
+49 I ignore it | roo-.7 ris.3
+12 I write to whoever made it | cau.6 fig.6 lea.3
+12 I break it slowly, for pleasure | drk.4 ris.6 sil.3
+
+Which one do you forgive last?
+25 Hypocrisy | blu.7 abs.2
+46 Cruelty | ten.8 cau.3
+10 Cowardice | ris.7 lea.4
+19 Flakiness | ord.8
+
+You see someone shoplifting food.
+58 I saw nothing | cau.4 roo-.5 fig-.2
+10 I tell the staff | roo.9 ord.4 ten-.3
+22 I offer to pay | ten.7 cau.5 spe.5
+10 I judge them, then feel bad | sto.4 roo.4
+
+Strangers are mostly...
+28 good | tru1
+36 busy | tru.1 abs.1
+16 out for themselves | tru-1 drk.3
+20 scared | ten.6 abs.4
+
+Your best friend is cheating on someone you also like.
+22 "Tell them, or I will" | fig.7 blu.8 roo.4
+36 I tell my friend what I think, then stay out | blu.4 fig-.1
+24 I know nothing. I want to know nothing | fig-.7 blu-.6
+18 I stay loyal to my friend | mer.4 crw.2 roo-.2 ten-.1
+
+Animals on a plate?
+41 Happily | sen.6 cau-.6 roo.2
+27 Yes, with some guilt | sen.2 ten.3 cau.1
+18 No | cau.9 ten.6
+14 Only what I could kill myself | wil.6 ris.3 abs.2
+
+A promise you now regret.
+33 I keep it | roo.8 ord.3
+41 I ask to be released from it | blu.6
+13 I bend it until it breaks | blu-.5 roo-.4 drk.2
+13 I should stop promising things | ord-.4 sil.3 mer-.2
+
+Forgiveness.
+24 I forgive, and I really do forget | sto-.6 ten.5 tru.4
+47 I forgive. I remember | tru-.2 abs.1
+18 Slowly, with paperwork | ord.4 fig.4 sil.3
+11 Not my strongest subject | fig.7 ten-.6 sto.4
+
+Mercy or justice?
+33 Mercy | ten.9
+23 Justice | roo.4 fig.4 ord.3
+33 Mercy for people, justice for institutions | cau.9 abs.4
+11 Revenge, if it's elegant | drk.9 fig.4
+
+What do children owe their parents?
+17 Everything | roo.9 nes.4
+44 Love, if love was given | tru.2 ten.2 roo-.1
+26 A phone call and some patience | nes.2 sil.1
+13 Nothing. Nobody asks to be born | roo-.9 mer-.4 drk.2
+
+A colleague quietly takes credit for your idea.
+29 I correct it in the room | fig.9 blu.7 lea.4
+33 I say something in private | blu.2 fig.1 ord.2
+24 I say nothing and never forget | fig-.8 sto.5
+14 Ideas are free, take it | dri-.6 spe.4 tru.4
+
+Would you break the law for something you believe in?
+18 I have | cau.8 ris.6 roo-.6
+39 If it hurt nobody | cau.3 roo-.3
+22 For my family only | nes.7 mer.4
+21 No | roo.9 ris-.5
+
+You find a wallet with $300 and an address.
+67 It goes back tonight, full | roo.4 ten.4 tru.2
+15 It goes back, and I hope for a reward | blu.3 spe-.4 dri.2
+12 It goes back. Lighter | drk.7 roo-.5 ten-.4
+6 I leave it there | mer-.4 fig-.4
+
+Fame, or one life quietly changed?
+9 Fame, let's be honest | dri.9 crw.6 blu.3
+60 One life | ten.7 cau.4
+16 Fame, then one million lives | dri.7 cau.6 lea.5
+15 Neither. Lunch | sil.7 sen.4 dri-.6
+
+What do you do with a grudge?
+23 Feed it, name it | drk.6 sto.5 fig.4
+36 Drop it, life is short | sto-.8 ten.2
+24 Have the awkward conversation | fig.8 blu.6
+17 Turn it into a joke | sil.7 drk.2
+
+How much of yourself do you show at first?
+14 Everything, immediately, sorry | tru.7 crw.5 blu.5 ord-.2
+27 A good trailer | crw.3 sil.2 blu-.2
+41 Little by little, if it's safe | tru-.6 crw-.3
+18 I'm told it takes years | tru-.9 mer-.5
+
+A machine tells you, correctly, who your best match is.
+21 I marry the machine's choice | scr.7 abs-.1 ris.3
+45 I'd meet them, curious | scr.3 tru.3 wan.2
+16 I'd fall for someone else on principle | roo-.4 fig.6 scr-.5
+18 No. That's not how love works | mys.6 roo.4 scr-.7
+
+# money
+Ten thousand dollars, a gift, no strings.
+31 Savings | spe-1 ord.4
+29 A trip I'd talk about for years | wan.8 spe.6
+22 Debts, at last | ord.4 spe.1 sto.2
+18 Half of it to someone who needs it more | ten.7 cau.7
+
+The bill arrives.
+33 Split it equally, let's go | spe.2 sto-.4
+17 To the cent, please | spe-.8 ord.6
+27 I've already paid it, in secret | spe.9 lea.4 ten.3
+23 Whoever earns more pays more | cau.7
+
+A couple's money should be...
+31 one pot | mer.8 nes.6 tru.4
+37 one shared pot, two private ones | ord.4 mer-.1
+23 separate | mer-.8 tru-.3
+9 a mystery | sil.5 ord-.7
+
+What does money really buy?
+52 Freedom | mer-.2 wan.4
+18 Comfort | sen.6 nes.4
+18 Time | abs.3 dri.3
+12 Problems | cau.5 spe-.2 drk.3
+
+Half the pay for work you love?
+31 Yes, tomorrow | dri-.1 ris.6 spe.3 cau.3
+31 When the savings are ready | ord.7 spe-.4 ris-.2
+17 No. I love rent | dri.3 sil.3 abs-.6
+21 Work isn't where I look for love | dri-.8 sen.3
+
+In a restaurant, you look at...
+23 the prices | spe-.9
+34 the strangest thing on the menu | wan.8 sen.5
+26 what I always have | wan-.9 roo.3
+17 what everyone else ordered | crw.3 sto.3 lea-.3
+
+"70% off, today only."
+18 I have three | spe.7 ord-.4 sen.2
+31 If I needed it, I'd already own it | spe-.6 ord.3
+31 They raised the price last week | tru-.8 abs.2
+20 I don't see adverts, I go outside | wil.7 scr-.6
+
+Where would you happily overspend?
+29 Food | sen1 spe.3
+34 Travel | wan.9 spe.2
+19 My home | nes.8 spe.1
+18 Gifts | ten.7 spe.7
+
+Second-hand clothes.
+40 A treasure hunt | wan.4 spe-.4 cau.3
+27 Fine, if I must | spe.1
+14 No. Someone died in that | drk.4 spe.6 sto.2
+19 My whole wardrobe is older than me | roo-.2 cau.5 spe-.5 abs.2
+
+You could stop working forever, on a small income.
+45 Goodbye | dri-.9
+18 I'd be bored by Thursday | dri1
+23 I'd finally make the thing | abs.5 dri.4 ris.2
+14 I'd grow vegetables | wil.8 dri-.3 scr-.3
+
+A friend asks to borrow a lot of money.
+19 Of course. How much? | spe.8 tru.8
+36 What I could lose without minding | tru-.1 ord.3
+27 No. Money eats friendships | tru-.6 spe-.6 blu.3
+18 No, and I'd worry about them for a month | sto.6 ten.5 spe-.3
+
+Status symbols.
+12 Yes. Beautiful ones | spe.7 dri.6 sen.4
+41 I don't understand them | cau.4 abs.3 dri-.5
+27 My status symbol is sleep | dri-.6 sil.3 owl-.3
+20 Books in the background of a video call | abs.8 scr.2
+
+# home
+The dishes.
+36 Done before the food is cold | ord1
+23 Tomorrow is also a day | ord-.7 sto-.3
+18 They're "soaking" | ord-.8 sil.4
+23 I cook, you wash. That's love | mer.4 nes.4 lea.2
+
+Where do you want to wake up at sixty?
+24 A city that never shuts up | wil-1 crw.4
+26 A village where the baker knows me | roo.6 nes.6 wil.2
+30 A house near water or trees, nobody around | wil.9 crw-.5
+20 Somewhere I can't pronounce yet | wan1 nes-.3
+
+Someone rings the doorbell unannounced.
+20 Come in! There's soup | crw.8 tru.5 nes.4
+45 I stop breathing until they leave | crw-.9 sto.3
+22 I open, visibly confused | sil.4 tru.2
+13 I check the camera | scr.7 tru-.5
+
+Cooking.
+25 To the gram | ord.9
+33 By smell, by feeling, by luck | ord-.6 sen.7
+23 For people. Never just for me | nes.6 ten.5 crw.3
+19 Cereal is dinner | sen-.5 sil.4 dri-.1
+
+Your home has too much...
+22 plants | wil.7 nes.4
+24 books | abs.9
+35 stuff | ord-.7 spe.4
+19 nothing. It's nearly empty | ord.6 mer-.3 nes-.3
+
+A pet?
+38 Dog | crw.4 roo.3 nes.3
+26 Cat | crw-.4 abs.2 mer-.3
+11 Something with too many legs | drk.8 wan.4
+25 None. I'm enough work | nes-.5 mer-.3 dri.1
+
+Sunday.
+26 A long table, people arriving | crw.7 nes.7 roo.4
+33 Bed, until it's embarrassing | dri-.6 sen.6 owl.4
+23 Mud, wind, a hill | wil.9 owl-.4
+18 I get ahead for Monday | dri.9 ord.5
+
+The background sound of your life:
+40 Music | sen.3 crw.1
+19 Silence | crw-.7 abs.2
+23 A podcast about a murder | drk.8 scr.3
+18 People, traffic, a neighbour's TV | wil-.7 crw.5
+
+You move in together. First argument?
+23 Where the sofa goes | lea.5 ord.3
+24 How cold it should be at night | sen.3 sto.1
+28 "That's not how you load it" | ord.8 fig.3
+25 We won't argue. (We will.) | fig-.6 tru.2 sil.2
+
+Christmas, New Year, big family days:
+33 My favourite time | roo.9 nes.7 crw.3
+31 Lovely, for four hours | crw-.3 sil.2
+20 I'd rather be on a beach far away | wan.7 roo-.7
+16 They make me a little sad | sto.6 abs.2
+
+A photo on your wall is most likely...
+31 people I love | nes.6 mer.5 roo.2
+26 a place I've been | wan.7
+27 something strange I like | abs.7 drk.3
+16 What wall? What photo? | ord-.2 nes-.6 sen-.3
+
+You inherit a crumbling house in the middle of nowhere.
+31 I move in and learn to fix roofs | wil.8 ris.6 nes.3
+31 Sell it | abs-.4 spe-.2 wil-.6 ord.2
+26 A commune with my friends | crw.7 cau.5 ord-.2
+12 It's haunted. Even better | drk.8 mys.4

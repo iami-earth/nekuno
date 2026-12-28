@@ -1,0 +1,2 @@
+import * as C from '../src/core.js'; import * as B from '../src/bond.js'; import * as D from '../src/decks.js'; window.C = C; window.B = B; window.D = D; window.__dev = 1;
+window.boot = async (n, relays, seed, share = .3, over = {}) => { const { synth, rng, newModel } = C.E; const m = newModel(); const s = synth(m, rng(seed), { share }); C.S.me = { ...C.S.me, name: 'User' + n, born: 1995, seek: ['friend'], ans: s.ans, kept: s.kept, ...over }; for (const q in s.ans) if (C.E.Q[q].priv) C.S.me.hidden[q] = 1; await C.start({ dbName: 'db' + n, relays }); return C.myId(); };

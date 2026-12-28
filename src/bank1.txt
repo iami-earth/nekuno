@@ -1,0 +1,368 @@
+# odd
+You find a stranger's diary on a bench.
+22 Read every page | drk.7 ris.5 tru-.4
+41 Read just enough to find the owner | ten.4 ord.4
+17 Leave it exactly where it is | mer-.4 ris-.6
+20 Hand it in, unopened | roo.7 ord.4
+
+A button gives you $50,000, but one stranger has a terrible Monday.
+38 Press it | spe.5 ten-.6 ris.3
+17 Press it, then lie awake | sto.7 ten.3
+29 Don't press it | ten.6 cau.6 roo.2
+16 First: define "terrible" | abs.9 sil.3
+
+Everyone on Earth vanishes for 24 hours. First stop?
+23 A supermarket, in my pyjamas | sil.7 sen.5
+22 Houses I've always wondered about | drk.6 ris.6 wan.3
+34 Somewhere wild and silent | wil.9 crw-.5
+21 I'd wait by the door for you all | mer.7 crw.5 sto.4
+
+You may know one thing for certain.
+12 The date I'll die | ord.5 drk.5 ris.3
+26 What people really think of me | sto.7 tru-.5
+27 Whether anything comes after | mys.7 abs.5
+35 None of it, thank you | dri-.4 abs-.6 mys-.2
+
+A tired wizard offers you one gift.
+24 Talk to animals | wil.8 ten.5
+28 Speak every language | crw.6 wan.7
+18 Read minds | tru-.7 lea.3
+30 Pause time | crw-.5 dri.4 owl.3
+
+Which tiny crime is perfectly fine?
+11 Eating a grape before paying | ris.4 roo-.4 sen.4
+43 Smuggling snacks into the cinema | sil.4 spe-.6
+31 Crossing on red at 3 a.m. | owl.5 roo-.4 ris.2
+15 None. I'm a delight | roo.8 ord.6
+
+You're in a horror film. You are...
+14 the one who says "let's split up" | lea.7 ris.7 sil.2
+27 the one who read the old book | abs.8 mys.3
+25 the first to go, doing something dumb | sil.9 ord-.4
+34 alive at the end, alone | crw-.5 tru-.5 ord.3
+
+An alien asks what humans are for.
+22 Making things | dri.7 abs.3
+35 Loving each other | ten.8 mys.3
+28 Nothing, and that's fine | mys-.7 drk.6
+15 Snacks | sil.8 sen.6
+
+An envelope: "Your whole future is inside."
+24 Open it now | ris.6 ord.3
+27 Burn it | mys-.2 roo-.3 ris.3 dri.4
+31 Keep it sealed in a drawer | sto.4 ris-.6 mys.4
+18 Read only the last line | drk.5 abs.4
+
+The lift stops between floors, with three strangers inside.
+26 I'm making jokes within a minute | sil.8 crw.6
+21 I'm in charge of the buttons now | lea.9 sto.2
+30 I'm quietly making peace with death | crw-.7 drk.6 sto.4
+23 I leave knowing everyone's life story | crw.7 ten.6 tru.5
+
+A perfect simulation, happier than real life. You...
+13 plug in tonight | scr.8 sen.4 ris.3
+24 only go if my people come | mer.8
+44 stay here, thanks | wil.5 scr-.7 roo.3
+19 wonder how I'd know I'm not in it | abs.9 mys.2
+
+Delete one thing from the world, forever.
+26 Mosquitoes | abs-.6 wil.2
+22 Small talk | crw-.6 blu.6
+31 Money | cau.8 spe.2 dri-.4
+21 Notifications | scr-.9
+
+What's under your bed?
+27 Nothing. I would know | ord1
+38 Boxes I'll sort out one day | ord-.4 spe-.2
+18 An ecosystem | ord-.9 sil.5
+17 A bag that's always packed | wan.9 ris.4 nes-.5
+
+Your home town builds a statue of you.
+13 Heroic pose, sword, horse | lea.7 sil.3 dri.4
+24 Fast asleep | sil.5 dri-.6
+33 Mid-laugh with friends | crw.8 mer.2
+30 Plant a tree instead, please | wil.6 cau.5 crw-.3
+
+Your pet starts to talk. What do you fear most?
+24 It shares my secrets | tru-.7 sto.3
+15 It's boring | abs.6 drk.4
+33 It has opinions about my life choices | sto.6 sil.3
+28 It asks why I leave it alone all day | ten1
+
+You can be one of these for a week.
+23 A cat in a rich house | sen.7 dri-.5
+35 A bird, anywhere | wil.7 wan.6 mer-.3
+25 The person I'm in love with | mer.7 abs.3 sto.3
+17 A ghost, for the gossip | drk.7 crw.2
+
+The museum guard isn't looking.
+31 I touch the statue | ris.6 sen.6 roo-.4
+38 I'd never | roo.6 ord.4
+16 I touch it and make eye contact | ris.8 sil.5 blu.4
+15 I'm the one telling you not to | lea.5 roo.6 ord.3
+
+You're invisible for one hour.
+26 Mischief | sil.7 drk.4 ris.4
+27 I'd listen to what they say about me | sto.7 tru-.4
+22 Free flight, somewhere far | wan.8 spe-.2 ris.4
+25 A nap where nobody can find me | crw-.7 dri-.4
+
+# love
+When I love someone, it mostly looks like...
+23 saying it, often | mer.6 blu.4 tru.4
+28 fixing things before they notice | ord.4 lea.3 ten.3 blu-.3
+27 touch | sen.9 mer.4
+22 remembering tiny details | ten.6 abs.2 ord.2
+
+Right after a fight, I need...
+26 to talk it out now | fig.9 mer.5
+39 an hour alone, then to talk | mer-.5 ord.2 fig.2
+15 one good joke | sil.8 fig-.3
+20 days. I cool down slowly | sto.8 fig-.5
+
+Your partner's phone lights up: "can't wait to see you ;)"
+33 I ask, right there | blu.7 fig.6
+22 I say nothing and think about it for a week | sto.8 fig-.6 blu-.4
+32 It's their friend being an idiot | tru1 sto-.5
+13 I read the rest | tru-.9 ris.3
+
+Together for years, separate bedrooms.
+19 The dream | mer-.9
+33 Some nights, sure | mer-.3 sen.1
+35 That sounds sad | mer.9 nes.3
+13 Separate houses, even better | mer-1 nes-.6
+
+Being truly known feels like...
+35 relief | tru.8 mer.4
+27 being naked in a supermarket | tru-.7 sto.6
+26 something I haven't had yet | sto.4 crw-.3 mer.4
+12 a bit overrated | mer-.8 blu.2
+
+Best first date?
+31 A long walk with no plan | ord-.7 wil.3
+23 Something we'll both be bad at | sil.7 ris.6
+27 Dinner. I watch how they treat the waiter | sen.4 roo.4 ten.3
+19 Cooking together at home | nes.6 sen.4 crw-.3
+
+When I say "I'm fine", it means...
+33 I'm fine | sto-.7 blu.6
+38 ask me one more time | blu-.7 mer.5
+14 run | sto.8 drk.4
+15 I honestly don't know yet | abs.4 sto.3
+
+An ex texts "hey" at 1 a.m.
+28 Blocked ages ago | fig.4 tru-.4 ord.2
+24 "hey" | tru.4 owl.4 ris.4
+23 Straight to the group chat | crw.6 scr.5 drk.3
+25 I'd be asleep | owl-1
+
+Love at first sight?
+24 It happened to me | mys.7 ten.3
+27 That's lust with good marketing | mys-.7 drk.5
+28 Third sight, maybe | ris-.4 ord.3
+21 With dogs, daily | sil.6 ten.5 wil.2
+
+Would you move countries for love?
+27 I'd be packing already | wan.8 ris.7 mer.5
+38 After a year of trying it long-distance | ord.6 ris-.3
+17 They can come here | roo.6 lea.5
+18 No. I love my life here | roo.6 mer-.5 wan-.6
+
+A little jealousy is...
+27 flattering | mer.5 sto.4
+31 poison | tru.6 sto-.4
+27 something I feel and hide | blu-.6 sto.5
+15 something I feel and say | blu.7 fig.4
+
+Which would you rather be?
+22 Adored, and slightly misunderstood | sen.3 crw.4 abs-.3
+52 Understood, and slightly criticised | blu.5 abs.3 tru.4
+13 Admired from a distance | dri.6 mer-.7
+13 Left in peace | crw-.8 mer-.5
+
+Do you want children?
+34 Yes | nes1 roo.4
+14 I have them | nes.9 ord.2
+28 No | nes-1 mer-.2
+24 Honestly undecided | nes-.1 abs.2
+
+Marriage is...
+28 yes, and with a proper party | roo.7 nes.6 crw.4
+24 a piece of paper I'd still like | nes.5 roo.3
+29 unnecessary: just love me | roo-.7 mer.4
+19 not for me | roo-.6 nes-.7 mer-.4
+
+Kissing in the street?
+32 Yes, traffic can wait | sen.7 ris.4
+39 A quick one | sen.1 roo.2
+17 I'd rather not | roo.6 crw-.4 sen-.6
+12 Only in the rain, for the drama | sil.5 mys.3 sen.4
+
+Who apologises first?
+33 Me, even when I'm right | fig-.6 ten.6
+20 Whoever was wrong. Let's establish that | fig.6 abs.5 blu.3
+27 Me, eventually | sto.3 fig-.1
+20 We start laughing and forget | sil.7 sto-.5
+
+A long, silent car ride with someone you love.
+45 The best sound there is | mer.3 sto-.6 crw-.4
+19 Fine, for ten minutes | crw.5
+23 Music. Loud. We sing | sil.6 crw.5 sen.3
+13 What did I do wrong? | sto.9 tru-.4
+
+You like them. How fast do you text back?
+38 Immediately, I'm not playing games | blu.6 tru.5 scr.3
+22 After a dignified pause | blu-.6 tru-.4
+23 In my head: at once. In reality: Thursday | ord-.7 scr-.3 sil.3
+17 I'd rather call | scr-.5 crw.4 roo.3
+
+The compliment that would actually reach you:
+25 "You're so funny" | sil.8 crw.2
+23 "You think about things differently" | abs.9
+36 "I feel safe with you" | ten.7 mer.4 nes.2
+16 "You look incredible" | sen.8
+
+What quietly ends love?
+28 Contempt | abs.3 fig.2 blu.2
+25 Routine | wan.7 ris.4 nes-.3
+30 Secrets | tru-.3 blu.6 mer.4
+17 Nothing, if you both keep working | roo.7 nes.4 ord.3
+
+Big romantic gestures in front of everyone?
+14 Please. Trumpets | crw.8 sen.4 sil.3
+29 Sweet, if it's small | crw-.1 ten.3
+38 I would leave my own body | crw-.8 sto.4
+19 I'd rather you did the dishes | ord.5 abs-.5 blu.3
+
+Someone you love is crying and you don't know why.
+41 I hold them and shut up | ten.7 sen.4
+27 I ask what happened | fig.3 blu.3 abs.2
+19 I make tea, soup, anything | nes.5 ten.3 abs-.4
+13 I panic, then make it worse | sto.6 sil.4
+
+How much of your past do you tell a new partner?
+27 All of it, chapter by chapter | tru.8 blu.4
+31 What matters for us | ord.3 blu.1
+20 Only if asked | tru-.6 blu-.4
+22 The funny parts first | sil.7 tru-.1
+
+They forget your birthday.
+17 I tell them the same evening | blu.8 fig.4
+27 I say it's nothing. It isn't nothing | blu-.8 sto.6
+38 Truly, who cares | sto-.7 roo-.4
+18 I'd have reminded them for weeks | sil.4 lea.5 ord.3
+
+Your partner earns three times what you do.
+44 Lovely. Dinner's on them | spe.4 tru.4 roo-.4
+22 I'd want to catch up | dri.9
+20 It would bother me a bit | sto.4 roo.5
+14 Then they decide more? No thanks | lea.7 fig.3
+
+Could you love someone your friends can't stand?
+24 Yes. I love who I love | mer.4 lea.3 roo-.3
+36 For a while. It'd wear me down | crw.4 sto.3
+27 My friends are rarely wrong | crw.5 tru.3 roo.2
+13 I'd enjoy the drama | drk.7 sil.3 fig.2
+
+# friends
+Your phone rings. An actual call.
+22 I pick up, delighted | crw.8 scr-.2
+41 I watch it ring, then text "you called?" | crw-.6 scr.6 blu-.3
+19 Who died? | sto.6 drk.4
+18 I call back when I've planned it | ord.6 crw-.2
+
+Your friend's new partner is awful.
+27 I say so, once, clearly | blu.9 fig.4
+35 I hint until they get it | blu-.7
+22 Not my business | mer-.6 blu-.2 cau-.2
+16 I befriend the awful one, for science | sil.5 abs.4 crw.4
+
+Friends, ideally:
+44 Three, for life | crw-.7 roo.4 mer.3
+21 A big loud table | crw1
+23 Different ones for different moods | wan.4 mer-.4 abs.2
+12 My partner is enough | mer.8 crw-.6 nes.4
+
+An hour into the party, you're...
+31 in the kitchen, deep in one conversation | abs.6 crw-.1
+22 dancing | crw.8 sen.6
+22 with the dog | crw-.5 ten.5 sil.3
+25 home already | crw-1 owl-.4
+
+A friend cancels at the last minute.
+43 Secret, shining joy | crw-1
+20 Hurt, but I'll say it's fine | sto.6 blu-.6
+22 I go anyway, alone | mer-.6 wan.5 ris.2
+15 I find someone else in ten minutes | crw.9 ord-.2
+
+Eight friends, one house, one week.
+23 Heaven | crw1 mer.3
+26 Heaven until day three | crw.2
+22 I'm the one with the spreadsheet | ord.9 lea.7
+29 I'd need my own cave | crw-.8 mer-.6
+
+3 a.m. A friend calls, crying, two hours away.
+46 I'm already driving | ten.7 ris.4 crw.2
+32 I stay on the phone until morning | ten.5 owl.5
+14 I'd see it at 8, sorry | owl-.7 mer-.4 ord.2
+8 I'd ask if it can wait | ten-.8 blu.5
+
+Tell me a secret and I will...
+51 take it to the grave | tru.3 roo.4 mer.2
+24 tell exactly one person | mer.4 crw.2 blu.2
+12 try, but some secrets are delicious | drk.6 sil.5 crw.3
+13 rather you didn't | mer-.6 sto.3
+
+A friend owes you $100 and has forgotten.
+23 I remind them | blu.7 spe-.4
+36 I'll never mention it. I'll never forget it | blu-.8 sto.3 spe-.4
+27 It's gone. Fine | spe.8 sto-.4
+14 I make jokes about it for ten years | sil.8 blu.2
+
+Strangers on a train.
+19 By the next stop we're friends | crw.9 tru.7
+47 Headphones are a boundary | crw-.7 scr.3
+20 I invent their whole lives in my head | abs.6 crw-.3 mys.2
+14 I'd share my food | sen.5 ten.5 tru.5
+
+At your place, are you more...
+26 the host who feeds everyone | nes.6 crw.5 sen.4
+23 the host who forgot people were coming | ord-.9 sil.3
+31 the guest, always the guest | lea-.6 crw-.2
+20 the one who ends the evening by 10 | owl-.7 lea.4 crw-.4
+
+Someone you lost touch with crosses your mind.
+26 I write to them that minute | crw.4 ris.3 tru.5 blu.3
+43 I smile and let it pass | sto-.3 fig-.2 mer-.2
+20 I look at what they're up to, silently | scr.7 crw-.2
+11 I dream about it for a week | mys.5 sto.5
+
+What do you bring to a group?
+26 The plan | ord.8 lea.8
+29 The jokes | sil.9 crw.3
+27 The listening | ten.6 lea-.4 crw-.2
+18 The bad idea everyone loves | ris.8 wan.4 sil.3
+
+How do you say goodbye at a party?
+21 A full tour, hugs for everyone | crw.7 sen.4 roo.3
+41 I evaporate | crw-.7 blu-.3
+20 I announce it, then stay two hours | crw.6 ord-.6 owl.3
+18 "Bye." Door | blu.8 sto-.3
+
+Your friends would say your worst habit is...
+27 being late | ord-.9
+20 being right | fig.7 lea.5 blu.4
+28 disappearing | mer-.7 crw-.5
+25 caring too much | ten.7 sto.5
+
+A friend becomes wildly successful.
+45 I'm the loudest at the party | ten.4 tru.5 crw.4
+26 Proud, with a small sting | dri.7 blu.2 sto.2
+14 I'd worry about losing them | sto.7 mer.5
+15 Can they get me a job? | sil.5 dri.4 blu.4
+
+You can only keep one kind of friend.
+27 The one who makes me laugh | sil.8
+36 The one who tells me the truth | blu.7 fig.2
+24 The one who shows up | roo.5 ten.3 abs-.3
+13 The one who gets me into trouble | ris.8 wan.4

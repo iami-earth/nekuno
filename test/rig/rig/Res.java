@@ -1,0 +1,1 @@
+package rig; public class Res extends android.content.res.Resources { public Res() { super(null, null, null); } public android.util.DisplayMetrics getDisplayMetrics() { android.util.DisplayMetrics d = new android.util.DisplayMetrics(); d.density = 2.75f; return d; } }

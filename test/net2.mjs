@@ -1,0 +1,28 @@
+// Many phones in one process, joined by in-memory links.
+import { Gossip } from '../src/gossip.js'; import * as C from '../src/crypto.js'; import { pack, mins } from '../src/light.js'; import { newModel, synth, rng, infer } from '../src/engine.js'; import assert from 'node:assert';
+const m = newModel(), r = rng(11), sleep = ms => new Promise(f => setTimeout(f, ms));
+const vecOf = u => Array.from(infer(m, u.ans).mu);
+const node = i => { const sk = C.newSecret(), pk = C.pub(sk), ans = synth(m, r, { share: .25 }).ans, g = new Gossip({ sk, pk, hooks: { vecOf } }); g.p = { name: 'P' + i, ans, line: 'hi ' + i }; g.setMine(pack(g.p, sk), Array.from(infer(m, ans).mu)); return g; };
+const wire = (a, b, kind = 'lan') => { const A = { kind }, B = { kind }; let open = true; const mk = (X, Y) => { X.send = d => { if (open) queueMicrotask(() => open && Y.onmessage && Y.onmessage(Uint8Array.from(d))); }; X.close = () => { if (open) { open = false; queueMicrotask(() => { X.onclose && X.onclose(); Y.onclose && Y.onclose(); }); } }; }; mk(A, B); mk(B, A); const pa = a.attach(A), pb = b.attach(B); return () => A.close(); };
+const N = Array.from({ length: 8 }, (_, i) => node(i)); const got = N.map(() => []); N.forEach((g, i) => g.on('mail', (by, o, id) => got[i].push([by, o])));
+// a line: 0-1-2-3-4-5-6 ; 7 is offline
+for (let i = 0; i < 6; i++) wire(N[i], N[i + 1]); await sleep(300);
+assert(N.slice(0, 7).every(g => g.lights.size === 6), 'everyone on the line knows everyone: ' + N.map(g => g.lights.size)); console.log('profiles crossed 6 hops:', N.map(g => g.lights.size).join(' '));
+N[0].compose(N[6].id, { t: 'msg', x: 'hello from the other end' }); await sleep(50); assert.equal(got[6].length, 1); assert.equal(got[6][0][0], N[0].id); console.log('sealed message crossed 6 hops, arrived once');
+N[0].compose(N[7].id, { t: 'msg', x: 'for someone who is asleep' }); await sleep(50); const cut = wire(N[3], N[7]); await sleep(200); assert.equal(got[7].length, 1); assert.equal(got[7][0][1].x, 'for someone who is asleep'); console.log('message waited on other phones and reached a sleeping friend through a third person'); assert.equal(got.filter((g, i) => i < 6 && g.length).length, 0);
+// questions only spread when endorsed
+const { packQuestion } = await import('../src/gossip.js'); const q = packQuestion({ t: 'Is a hot dog a sandwich?', a: ['Yes', 'No', 'Leave me alone'] }, N[2].sk, N[2].pk); N[2].addQuestion(q); N[2].endorse(q.h); await sleep(50); assert(N[1].questions.has(q.h) && N[3].questions.has(q.h)); assert(!N[0].questions.has(q.h)); N[1].endorse(q.h); await sleep(50); assert(N[0].questions.has(q.h)); console.log('question forged by one phone spread only through people who answered it');
+// live signals
+let felt = 0; N.forEach(g => g.on('live', d => { if (d.t === 'hold') felt++; })); N[3].live({ t: 'hold' }); await sleep(50); console.log('live touch felt by', felt, 'phones within 3 hops'); assert(felt >= 6);
+// delete me
+const bye = pack({ name: '', gone: true }, N[5].sk, mins() + 1); N[4].addLight(bye); await sleep(50); assert(N[0].gone.has(N[5].id) && !N[0].lights.has(N[5].id)); console.log('"put out my light" removed the profile everywhere it could reach');
+// blocking, tampering
+N[0].blocked.add(N[4].id); assert.equal(N[0].addLight(N[4].mine), null); const evil = Uint8Array.from(N[3].mine); evil[80] ^= 4; assert.equal(N[1].addLight(evil), null); console.log('blocked and forged profiles rejected; bytes out per phone', Math.round(N.reduce((s, g) => s + g.stats.out, 0) / 8));
+// doors: private circles
+const { doorId, doorTag } = await import('../src/gossip.js'); const key = crypto.getRandomValues(new Uint8Array(16)), D = { id: doorId(key), key }, tagsOf = g => { const t = crypto.getRandomValues(new Uint8Array(24)); t.set(doorTag(key, g.pk), 6); return t; };
+const mk = (i, inside, sealed) => { const g = node(i); g.version = 2; if (inside) g.setDoors([D]); g.setMine(pack({ ...g.p, name: g.p.name, tags: inside ? tagsOf(g) : crypto.getRandomValues(new Uint8Array(24)), sealed }, g.sk), new Array(24).fill(0), sealed); return g; };
+const a = mk(20, true, true), b = mk(21, true, false), c = mk(22, false, false), d2 = mk(23, true, false); wire(a, c); wire(c, b); await sleep(150); assert(!c.lights.has(a.id), 'an outsider never receives a light that is only shown inside a door'); assert(!b.lights.has(a.id)); assert(a.lights.has(b.id) && a.lights.get(b.id).doors[0] === D.id, 'members recognise each other even when an outsider carried the light'); assert(c.lights.has(b.id) && !c.lights.get(b.id).doors);
+wire(a, b); await sleep(200); assert(b.lights.has(a.id) && b.lights.get(a.id).doors[0] === D.id); wire(b, d2); await sleep(200); assert(d2.lights.has(a.id), 'members pass it on to members'); assert(!c.lights.has(a.id)); console.log('door: a hidden member is visible to members only, also through others');
+a.say(D.id, 'Meet at the fountain at six'); await sleep(80); assert.equal(d2.posts.size, 1); assert.equal(c.posts.size, 0); const late = mk(24, true, false); wire(late, d2); await sleep(250); assert.equal([...late.posts.values()][0].x, 'Meet at the fountain at six'); assert.equal([...late.posts.values()][0].id, a.id); const forged = { ...late.wireP([...late.posts.values()][0]), x: 'Meet somewhere else' }; assert.equal(late.addPost(forged), null); console.log('wall: notes reach every member, also latecomers, never outsiders; forged notes are dropped');
+const thief = mk(25, false, false); thief.version = 2; wire(thief, a); await sleep(150); assert(!thief.lights.has(a.id)); console.log('someone who connects directly without the key learns nothing about a hidden member');
+process.exit(0);

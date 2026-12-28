@@ -1,0 +1,30 @@
+{
+  "name": "nekuno",
+  "version": "3.0.0",
+  "description": "Zero-server P2P firefly matching in a single 974 KB webpage and 521 KB Android APK. No account, no company, no cost.",
+  "homepage": "https://nek.uno/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iami-earth/nekuno.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node tools/test.mjs",
+    "build:web": "node tools/web.mjs",
+    "build": "./build.sh"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^2.5.0",
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "jsqr": "^1.4.0",
+    "preact": "^11.3.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "ws": "^8.23.4"
+  }
+}

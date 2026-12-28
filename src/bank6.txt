@@ -1,0 +1,72 @@
+# secret
+!How lonely was this year?
+19 Very | sto.5 tru-.2 crw-.2
+37 It came in waves | sto.3 ten.3
+27 A little | sto-.2 mer-.1
+17 Hardly at all | sto-.5 crw.3
+
+!Do you think you're easy to love?
+22 Yes | sto-.4 tru.4
+38 On good days | sto.3 ten.2
+21 Not really | sto.5 tru-.4
+19 Easy to like. Love is harder | abs.3 tru-.3 mer-.2
+
+!Which would you rather hear tonight?
+24 "I'm proud of you" | dri.5 ten.1
+26 "I'm not going anywhere" | mer.7 sto.2
+23 "You can stop now" | dri.3 sto.4
+27 "I know exactly what you mean" | abs.5
+
+!Something heavy you carry.
+29 Grief | ten.4
+22 Shame | sto.4 tru-.3
+21 Anger | fig.5 sto.2
+28 Nothing heavy right now | sto-.6
+
+!Is there something you've never told anyone?
+27 Yes. A big one | tru-.5 sto.3
+26 Yes. A ridiculous one | sil.6
+29 One person knows everything | mer.5 tru.2
+18 No. I'm an open book | tru.6 blu.3
+
+!The last time you asked for help.
+22 This week | tru.5 lea-.2
+29 This year | tru.1
+28 I can't remember | tru-.5 lea.2
+21 I help. I don't ask | tru-.3 lea.4 ten.3
+
+!Do you still talk to someone who has died?
+18 Often | mys.4 ten.3 roo.3
+24 Sometimes, out loud | mys.3 ten.3
+20 Only in dreams | mys.1 abs.2
+38 No | mys-.5
+
+!Who turns your head?
+52 One gender, always | roo.3
+19 More than one | roo-.6 ris.1
+17 It's about the person | roo-.3 mys.3 ten.2
+12 Rarely anybody | sen-.7 crw-.3
+
+!Have you loved two people at the same time?
+17 Yes, and everyone knew | roo-.7 tru.4
+23 Yes, and nobody knew | tru-.4 ris.2
+24 Never, but I think it's possible | roo-.3 abs.3
+36 No. One fills the whole room | mer.5 roo.4
+
+!Children, the honest version.
+26 I want them, and I'm afraid it won't happen | nes.7 sto.3
+17 I have them, and some days I want my old life | nes.3 blu.4
+31 I don't want them, and I'm tired of explaining | nes-.8
+26 I'm at peace with how it is | sto-.5
+
+!Psychedelics.
+44 Never, and I don't plan to | ris-.5 roo.4
+28 Curious, and careful | mys.2 abs.3
+15 They changed something in me, for the better | mys.6 ris.5
+13 Tried it. Once was enough | ris.1 mys-.2
+
+!Money, honestly.
+33 I'm all right | sto-.4 spe.1
+31 I worry about it every week | sto.4 spe-.2
+16 I'm hiding a debt | tru-.4 spe.5
+20 I have more than I admit | tru-.3 spe-.3

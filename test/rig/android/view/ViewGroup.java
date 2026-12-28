@@ -1,0 +1,1 @@
+package android.view; public class ViewGroup extends View { public ViewGroup(android.content.Context c) { super(c); } public static class LayoutParams { public LayoutParams(int w, int h) { } } public void addView(View v, LayoutParams p) { if (v == null) throw new NullPointerException(); } public void removeView(View v) { } }

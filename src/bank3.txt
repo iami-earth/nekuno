@@ -1,0 +1,334 @@
+# night
+The best hour of the day.
+23 6 a.m., before the noise | owl-1 crw-.3
+24 Noon, in full sun | owl-.3 sen.2 sto-.3
+29 Golden hour | mys.2 sen.3 abs.1
+24 2 a.m. | owl1
+
+Your alarm.
+14 I wake before it | owl-.8 ord.6
+26 First ring | ord.7 dri.3
+46 Snooze, snooze, regret | owl.5 ord-.7
+14 What alarm? | ord-.6 owl.3 dri-.5
+
+It's 2 a.m. You are...
+47 asleep, obviously | owl-.9 ord.2
+20 having the best idea of my life | owl.9 abs.7
+23 on my phone, looking at nothing | owl.6 scr.8 sto.2
+10 out | crw.8 owl.6 ris.4
+
+Dreams.
+18 I write them down | mys.8 abs.4
+35 Vivid, then gone by coffee | abs.1
+20 The brain taking out the rubbish | mys-.9
+27 Some of them meant something | mys.8 sto.2
+
+Midnight, New Year's Eve.
+31 In a crowd, hugging strangers | crw.9 sen.3
+34 On a sofa with my favourite person | mer.6 crw-.5 nes.3
+22 Asleep on principle | owl-.7 roo-.3 crw-.4
+13 On a roof, a beach, a border | wan.8 ris.6
+
+You can't sleep because...
+26 of something I said in 2014 | sto.9
+25 I have an idea | abs.7 dri.6
+22 tomorrow has a list | ord.6 dri.4 sto.2
+27 I always sleep. Like a stone | sto-.9
+
+A power cut. The whole city goes dark.
+31 Candles, cards, finally | scr-.5 nes.4 roo.2
+27 I go outside to see the stars | wil.8 wan.3
+20 My battery's at 9%. This is the end | scr.9 sto.4
+22 We tell ghost stories | drk.6 mys.4 crw.3
+
+Your perfect bedtime.
+26 10 p.m. Don't laugh | owl-1 ord.3
+37 Around midnight | owl.1
+19 When the book ends | abs.7 owl.4
+18 When my body gives up | owl.8 ord-.5
+
+# world
+The world mostly needs...
+38 kinder people | ten.8 cau.2
+19 fairer rules | cau.9 roo-.2
+17 better technology | scr.9 abs.2
+26 fewer opinions | fig-.6 cau-.4 sil.2
+
+!Higher taxes for better public services?
+31 Yes | cau.8 spe.1
+24 Yes, if I could see where it goes | cau.3 tru-.4 ord.2
+27 No, people spend their own money better | cau-.8 lea.2
+18 Can we talk about something else? | fig-.8 blu-.3
+
+A protest for something you believe in.
+18 I'm at the front | cau.9 fig.7 ris.3
+27 I'm there, at the back, with snacks | cau.5 crw.3
+29 I support it from home | cau.1 crw-.4 scr.3
+26 I don't believe they change much | cau-.7 tru-.4
+
+Traditions are...
+33 roots | roo1
+19 cages | roo-1
+26 an excuse for cake | sil.4 sen.5
+22 fine until someone enforces them | roo-.5 cau.3 fig.2
+
+!Your partner votes for the other side.
+19 Fun. Let's argue in bed | fig.8 abs.2 tru.2
+35 Fine, if they're kind | ten.4 fig-.2 tru.2
+27 That would be the end | cau.8 fig.4
+19 I'd never find out. I don't ask | fig-.7 cau-.6
+
+The news.
+27 Every day | cau.4 ord.3 scr.2
+33 Headlines, then I need a walk | sto.4 wil.3
+26 I quit, and I sleep better | cau-.4 scr-.6 sto-.2
+14 Mostly from memes | sil.6 scr.7
+
+One person can change...
+24 the world | cau.7 dri.5 ris.2
+47 a few other people | ten.4
+14 a light bulb | sil.7 drk.3
+15 themselves, on a good day | abs.4 cau-.3
+
+The climate.
+23 It has changed how I live | cau.9 wil.4
+38 I do some things and feel guilty about the rest | sto.4 cau.3
+23 Someone will invent something | scr.7 cau-.4 sto-.3
+16 It's not something I think about | cau-.9 abs-.3
+
+!More open borders, or tighter ones?
+27 More open | cau.7 wan.4 roo-.5
+25 Tighter | roo.7 cau-.4 ord.2
+33 It's complicated, and I've read about it | abs.8
+15 Not a dinner topic for me | fig-.8
+
+You get to run a small country.
+31 Free education, trains everywhere | cau.9 ord.2
+21 Naps by law | sil.8 dri-.5
+22 I'd appoint someone competent and leave | lea-.8 abs.2
+26 Finally | lea1 dri.5
+
+If a stranger falls on the street, you...
+57 are beside them in a second | ten.6 lea.4
+22 look around to see if someone else will | lea-.6 crw-.3 sto.3
+12 already have the first-aid kit out | ord.8 ten.3
+9 laugh, then help. In that order | drk.6 sil.6
+
+Great art should...
+36 make me feel something | sto.3 ten.3 sen.3
+23 make me think | abs.9
+17 make somebody angry | fig.7 drk.4 cau.2
+24 look good above a sofa | abs-.8 nes.3
+
+# belief
+!God?
+35 Yes | mys.9 roo.7
+26 Something, not someone | mys.6 roo-.1
+27 No | mys-1 roo-.4
+12 Ask me in an emergency | mys-.1 sil.5 drk.2
+
+!After death?
+35 Something | mys.8 roo.3
+27 Nothing, and it's restful | mys-.9
+22 I become a tree | wil.8 mys.1
+16 I haunt people. I have a list | drk.8 sil.5
+
+Your horoscope.
+19 I know my rising sign | mys.9
+27 I read it, then deny it | mys.3 sil.3
+38 No | mys-.7
+16 "Typical of you to say no" | mys.6 sil.5
+
+You think of someone, and they call.
+33 We're connected | mys.8 mer.3
+32 Coincidence. I've done the maths | mys-.8 abs.4
+23 Spooky. Tell everyone | mys.3 crw.4 sil.3
+12 My phone is listening | tru-.7 scr.3
+
+How did you get where you are?
+25 Work | dri.9 mys-.2
+27 Luck | dri-.4 abs.3 ten.2
+23 People who believed in me | ten.5 crw.3 mer.3
+25 It was meant to be | mys.9
+
+A tarot reader goes pale and says "oh".
+22 I want my money back | mys-.6 spe-.4 blu.2
+33 WHAT? Tell me | sto.7 mys.4
+24 I laugh. For two days. Then less | mys.2 drk.4 sto.3
+21 I cancel my flight | mys.8 ris-.7
+
+Do you pray, meditate, or stare at the sea?
+27 I pray | mys.7 roo.8
+18 I meditate | mys.5 abs.3 ord.2
+35 The sea, please | wil.7 mys.1
+20 None of the above. I shower | mys-.6 sil.3
+
+An old house, a door slams upstairs.
+38 Wind | mys-.7 sto-.4
+25 "Hello?" (walking up) | ris.8 lea.3
+18 I'm already in the car | ris-.8 sto.4
+19 Finally, some company | drk.7 sil.4
+
+Do things happen for a reason?
+33 Yes, always | mys1
+22 We give them the reason later | abs.8 mys-.2
+26 No | mys-.9
+19 Only the bad ones, to me | sto.6 drk.5 tru-.2
+
+Faith and your future children:
+26 They'd grow up in mine | roo.9 mys.5 nes.4
+38 They'd choose for themselves | roo-.5 abs.2 tru.2
+14 I'd keep them away from it | mys-.8 roo-.6
+22 What children? | nes-1
+
+# body
+!Sex on a first date?
+29 If it's right, it's right | sen.8 ris.5 roo-.4
+33 I'd rather want it for a while | sen.1 ord.3 mer.2
+25 No | roo.7 sen-.6
+13 The date ends when we fall asleep talking | mer.6 owl.4 ten.3
+
+!In a relationship, sex is...
+33 essential. It's a language | sen1 mer.4
+41 important, among other things | sen.2
+16 lovely, and I could live without much of it | sen-.7
+10 not really my thing | sen-1 crw-.1
+
+!Talking about what you like in bed.
+31 Openly, with diagrams | blu.8 sen.6 sil.2
+34 In the dark, in whispers | blu-.5 sen.2
+18 I'd rather show than tell | sen.6 blu-.3
+17 I'd rather not | sen-.7 blu-.5
+
+A hug should last...
+19 one second, with a pat | sen-.7 mer-.5
+38 until one of us breathes out | mer.6 sen.6
+25 depends who | tru-.3 abs.1
+18 I will not be the first to let go | mer.8 sen.5 sil.3
+
+!Alcohol.
+17 Never | roo.3 sen-.5 ord.2
+46 Now and then | sen.1
+27 With food, with friends, weekly | sen.5 crw.5
+10 I had to stop, and I'm glad | sto.4 ten.2 ord.1
+
+!A joint goes around the circle.
+28 I pass it on, politely | ris-.3 roo.2
+27 Yes please | ris.4 sen.6 roo-.6
+27 Not near me | roo.8 ord.3 ris-.4
+18 I've already finished it | sil.4 sen.6 ord-.5
+
+Tattoos.
+17 I'm running out of skin | ris.6 sen.4 roo-.6
+27 One, and it has a story | mys.2 abs.2
+33 On others: beautiful | ris-.3 ten.1
+23 No, thank you | roo.8 ris-.4
+
+A nudist beach.
+18 I live here now | sen.8 ris.5 blu.4 crw.2
+27 Once, for the story | wan.5 ris.4 sil.2
+43 I will keep my towel, my hat and my dignity | sen-.6 ris-.4 roo.4
+12 Naked is fine. Sand isn't | abs.2 sil.6 ord.2
+
+Moving your body.
+27 Most days. It's my medicine | ord.5 dri.5 wil.3
+24 Only if there's music | crw.5 sen.5
+27 Long walks, no metrics | wil.6 dri-.2 scr-.3
+22 I move from chair to chair | sil.6 dri-.4 abs.1
+
+How do you feel about being touched by friends?
+32 Hug me, lean on me, nap on me | sen.7 mer.5 crw.4
+37 Hello and goodbye is enough | sen-.2 mer-.2
+18 Please announce it first | crw-.6 tru-.4 ord.3
+13 From three people on Earth, yes | tru-.7 mer.2 crw-.5
+
+You feel ill. You are...
+23 a very brave patient | sto-.6 sil.1
+31 dying, and everyone must know | sto.7 sil.4 mer.3
+28 working anyway | dri.8 ten-.1
+18 reading about rare diseases | sto.6 abs.4 scr.4
+
+Breakfast.
+27 Sacred. Sitting down. With butter | sen.7 roo.4 owl-.4
+33 Coffee is breakfast | dri.3 owl.3 sen-.1
+22 Whatever's left from last night | ord-.5 sil.2 owl.3
+18 The same bowl since childhood | roo.7 wan-.8 ord.3
+
+How spicy?
+27 I cried and ordered another | ris.7 sen.7 wan.3
+33 A warm glow | wan.1 sen.2
+27 Pepper is spicy | wan-.7 ris-.5
+13 As spicy as you. (I'd regret it.) | sil.6 lea.2 fig.2
+
+# work
+Something is 80% finished.
+31 I finish it tonight | dri.8 ord.7
+27 I've already started something else | wan.4 ord-.7 abs.3
+24 I polish it for another month | ord.5 sto.4 dri.3
+18 80% is finished | ord-.5 sto-.5 sil.2
+
+In a team, you end up...
+27 leading, somehow | lea1 dri.3
+27 fixing what's broken at midnight | owl.5 dri.4 lea-.1
+26 keeping everyone friendly | ten.7 fig-.5
+20 asking why we're doing this at all | abs.8 fig.4 roo-.3
+
+A work message, 9 p.m., Saturday.
+26 I reply | dri.7 scr.5
+35 Monday | dri-.3 mer-.2 ord.2
+26 I read it and it ruins my evening | sto.8
+13 Work doesn't have my number | dri-.7 scr-.4 blu.3
+
+Five years from now...
+26 there's a plan. Want to see it? | ord.9 dri.8
+31 I have a direction | dri.3 abs.2
+27 I can't see past Friday | ord-.8 dri-.4
+16 alive, tanned, unreachable | wil.4 scr-.7 dri-.6
+
+You'd rather be...
+29 the best in a small town | lea.4 roo.4 nes.2
+31 average, among brilliant people | abs.6 lea-.3 dri.2
+18 the boss of something tiny | lea.9 dri.3
+22 excellent at resting | dri-.9 sil.2
+
+You fail, publicly.
+27 Good story for later | sil.6 sto-.5 ris.3
+27 I replay it for months | sto1
+31 I'm back at it by Monday | dri.9 sto-.4
+15 I quietly change my name | sil.5 crw-.5 sto.2
+
+Board games.
+26 I play to win, and I'm unbearable | dri.6 fig.6 lea.4
+31 I play for the snacks | dri-.5 sen.4 crw.3
+26 I explain the rules, lovingly, for an hour | ord.7 abs.4
+17 I cheat for the story | drk.5 sil.5 roo-.5
+
+Someone else decides everything for a week: food, plans, clothes.
+33 Bliss | lea-1
+29 Bliss, for two days | lea-.1
+24 I'd be in prison by Wednesday | lea.9 fig.4
+14 Only if I can choose the someone | lea.4 tru-.3 mer.3
+
+The restaurant gets your order wrong.
+38 I eat it. It's fate | fig-.7 blu-.5 lea-.3
+35 I mention it, kindly | blu.3 ten.2 fig.1
+14 I send it back | fig.6 blu.7 lea.4
+13 Ooh, I'd never have ordered this | wan.7 sto-.3
+
+A meeting that could have been an email.
+26 I say so | blu.8 fig.4 lea.2
+31 I draw small animals | abs.4 sil.4 lea-.3
+20 I end it early. I'm that person | lea.9 ord.3
+23 It's nice to see faces | crw.8 ten.3
+
+What are you secretly competitive about?
+23 Everything | dri.8 fig.4
+27 Being right | fig.6 abs.4 blu.2
+26 Parking, queues, trivia | sil.6 dri.2 abs-.2
+24 I let people win | dri-.7 ten.4 lea-.4
+
+Rest is...
+31 something I earn | dri.9 sto.2
+37 something I need | dri-.1 sto.1
+17 something I'm brilliant at | dri-.9 sen.3
+15 something that happens to other people | dri.7 sto.5 sil.1

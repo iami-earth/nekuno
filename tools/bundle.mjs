@@ -1,0 +1,4 @@
+import { build } from 'esbuild'; import fs from 'node:fs'; const out = process.argv[2] || 'www', dev = process.argv.includes('dev');
+fs.mkdirSync(out + '/f', { recursive: true }); const o = { bundle: true, format: 'iife', target: ['chrome80'], loader: { '.json': 'json' }, jsx: 'automatic', jsxImportSource: 'preact', minify: !dev, legalComments: 'none', logLevel: 'warning', define: { 'window.__dev': dev ? 'true' : 'false' } };
+const r = await build({ ...o, entryPoints: ['src/ui/app.jsx'], outfile: out + '/app.js', metafile: true }); await build({ entryPoints: ['src/ui/style.css'], outfile: out + '/style.css', minify: !dev, target: ['chrome80'], external: ['f/*'], bundle: true, logLevel: 'warning' }); fs.copyFileSync('src/index.html', out + '/index.html'); if (out !== 'www') for (const f of fs.readdirSync('www/f')) fs.copyFileSync('www/f/' + f, out + '/f/' + f);
+console.log('app.js', (fs.statSync(out + '/app.js').size / 1024).toFixed(0) + ' KB');

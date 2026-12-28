@@ -1,0 +1,19 @@
+# Icons and the link picture for the web version, from the app's own creature. Run once; the results live in web/.
+import sys, io, os, subprocess; from playwright.sync_api import sync_playwright; from PIL import Image
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out = root + '/web'; os.makedirs('/tmp/b', exist_ok=True)
+open('/tmp/b/webicon.js','w').write(f"import {{ bug, jungle, potoo }} from '{root}/src/art.js'; import {{ bouquet }} from '{root}/src/flora.js'; import {{ FI }} from '{root}/src/facets.js'; const set = o => {{ const x = new Array(24).fill(0); for (const k in o) x[FI[k]] = o[k]; return x; }}; window.make = (o, size, n, id) => bug(set(o), {{ id: id || 'icon', n, size }}); window.jungle = jungle; window.potoo = potoo; window.bouquet = bouquet;")
+subprocess.run(['npx','esbuild','/tmp/b/webicon.js','--bundle','--outfile=/tmp/b/webicon.out.js','--log-level=warning'], cwd=root, check=True)
+V = "{sil:1.4,crw:1.1,sen:.8,abs:1.2,ten:.8,wan:.5,mer:-.3,owl:.7,tru:.6,mys:.4}"
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = b.new_page(viewport={'width':432,'height':432}, device_scale_factor=2.4); pg.set_content('<style>*{margin:0}body{overflow:hidden}</style>'); pg.add_script_tag(path='/tmp/b/webicon.out.js')
+    svg = pg.evaluate(f"make({V}, 212, 60)")
+    for x, y in [('#4A56B8','#F0476A'),('#1A1B52','#5A0D2E'),('#F5C451','#FFD166'),('#FF9C8B','#FFE9C9')]: svg = svg.replace(x, y)
+    pg.evaluate("h=>{document.body.innerHTML=h}", f'<div style="width:432px;height:432px;position:relative;background:linear-gradient(#0E4A4C,#0D3A32 60%,#07211F)"><div style="position:absolute;left:121px;top:105px;width:190px;height:190px;border-radius:50%;background:#FFE9B8;box-shadow:0 0 70px 26px rgba(255,233,184,.3)"></div><div style="position:absolute;left:110px;top:92px">{svg}</div></div>')
+    full = Image.open(io.BytesIO(pg.screenshot())).convert('RGB'); W = full.width; full.resize((512,512), Image.LANCZOS).quantize(200).save(out+'/icon-maskable.png'); c = W//6; core = full.crop((c, c, W-c, W-c)); core.resize((180,180), Image.LANCZOS).save(out+'/apple-touch-icon.png')
+    for s in (192, 512):
+        im = core.resize((s,s), Image.LANCZOS); from PIL import ImageDraw; m = Image.new('L', (s*4,s*4), 0); ImageDraw.Draw(m).rounded_rectangle((0,0,s*4-1,s*4-1), s*4*.24, fill=255); im = im.convert('RGBA'); im.putalpha(m.resize((s,s), Image.LANCZOS)); im.save(f'{out}/icon-{s}.png')
+    fonts = ''.join(f"@font-face{{font-family:'{n}';src:url(data:font/woff2;base64,{__import__('base64').b64encode(open(root+'/www/f/'+f,'rb').read()).decode()})}}" for n,f in (('Swash','swash.woff2'),('Sansita','sansita.woff2')))
+    pg = b.new_page(viewport={'width':1200,'height':630}); pg.set_content(f'<style>{fonts}*{{margin:0}}body{{overflow:hidden;background:#07211F}}</style><canvas id=c></canvas><div id=o></div>'); pg.add_script_tag(path='/tmp/b/webicon.out.js')
+    pg.evaluate("""v=>{const c=document.getElementById('c'); jungle(c,1200,630,{floor:.8,moon:[.73,.36],disc:92,clear:210,seed:5}); c.style.cssText='position:absolute;left:0;top:0;width:1200px;height:630px'; document.getElementById('o').innerHTML='<div style="position:absolute;left:700px;top:215px">'+make(v,340,150,'og')+'</div><div style="position:absolute;left:70px;top:150px;width:640px;color:#FFF2D8"><div style="font:700 64px/1 Swash;color:#FFB52E;margin-bottom:22px">Nekuno</div><div style="font:700 56px/1.08 Swash">Fireflies find their own kind in the dark by answering each other.</div></div>'}""", {'0':0})
+    pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(400); Image.open(io.BytesIO(pg.screenshot())).convert('RGB').save(out+'/nekuno.jpg', quality=84); b.close()
+print({f: os.path.getsize(out+'/'+f) for f in sorted(os.listdir(out))})
