@@ -32,7 +32,31 @@ export function useKeep(changed, save, drop) {
   useGuard(() => { if (sure.current || !changed()) return false; sheet(() => <div class="col"><h2>Keep what you changed?</h2><div class="row" style="margin-top:6px"><button class="btn ghost grow" onClick={() => { sure.current = true; drop && drop(); closeSheet(); back(); }}>Throw it away</button><button class="btn grow" onClick={() => { closeSheet(); done(); }}>Keep it</button></div></div>); return true; }); return done;
 }
 /* ---------- moving around ---------- */
-export const N = { tab: 'night', seen: ['night'], stack: [], sheet: null, toast: null }; const nl = new Set(); let key = 0, moves = 0; const nb = () => { moves++; nl.forEach(f => f()); };
+export const N = { tab: 'night', seen: ['night'], stack: [], sheet: null, toast: null }; const nl = new Set(); let key = 0, moves = 0, hArmed = false, hDrop = false;
+const hCan = () => !native && typeof history !== 'undefined' && typeof location !== 'undefined' && /^https?:$/.test(location.protocol);
+const hNeed = () => !!(N.sheet || N.stack.length || N.tab !== 'night');
+const hSync = () => {
+  if (!hCan()) return;
+  const need = hNeed();
+  try {
+    if (need && !hArmed && !hDrop) {
+      if (!history.state || !history.state.nekuno) history.replaceState({ nekuno: 'root' }, '', location.href);
+      history.pushState({ nekuno: 'in' }, '', location.href);
+      hArmed = true;
+    } else if (!need && hArmed && !hDrop) {
+      hDrop = true; hArmed = false; history.back();
+    }
+  } catch { }
+};
+const nb = () => { moves++; hSync(); nl.forEach(f => f()); };
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => {
+  if (!hCan()) return;
+  if (hDrop) { hDrop = false; hSync(); return; }
+  if (!hArmed) return;
+  hArmed = false;
+  back();
+  hSync();
+});
 export function useNav() { const [, f] = useReducer(x => x + 1, 0), m = moves; useEffect(() => { nl.add(f); if (moves !== m) f(); return () => nl.delete(f); }, []); return N; }
 const calm = () => { if (N.toast && Date.now() - N.toast.at > 900) N.toast = null; }; export const hush = () => { N.toast = null; nb(); };
 // A finger that is still lifting from the last page must not press something on the new one, and a double tap counts once.

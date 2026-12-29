@@ -10,6 +10,9 @@ const openOrigin = () => sheet(() => <div class="col mid" style="gap:14px;text-a
 function tapSecret() { const now = Date.now(); secretN = now - secretAt < 2500 ? secretN + 1 : 1; secretAt = now; if (secretN >= 7) { secretN = 0; snd.ping(); buzz(16); openOrigin(); } }
 const buildId = () => (typeof document !== 'undefined' && (document.querySelector('meta[name="nekuno-build"]') || {}).content) || '';
 const CHANGES = [
+  ['5.0.1', '29 Dec 2026', [
+    'Phone and browser Back button now steps back through chats, pages, sheets, and tabs inside the installed PWA instead of quitting the app.',
+  ]],
   ['5.0', '30 Dec 2026', [
     'My page: up to three photos, longer texts, your own sections in your own order, nine colours, a counter on every text, and a preview that shows exactly what others see.',
     'Hotel Potoo: walk around as your bug and talk with whoever is there, live. Four corners, Don\'t wake Potoo, the drawing room, a room of your own, a room for every door, and one for every two people.',
