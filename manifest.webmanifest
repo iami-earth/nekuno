@@ -34,6 +34,17 @@
  ],
  "shortcuts": [
   {
+   "name": "Hotel Potoo",
+   "url": "./?go=hotel",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "Dare a friend",
    "url": "./?go=duets",
    "icons": [
@@ -70,6 +81,24 @@
  "screenshots": [
   {
    "src": "shot-1.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-4.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-5.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-6.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow"
