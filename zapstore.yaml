@@ -1,0 +1,22 @@
+repository: https://github.com/iami-earth/nekuno
+name: Nek.uno
+summary: Zero-server peer-to-peer matching over Nostr relays, MQTT, and WebRTC.
+description: |
+  Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
+
+  No account, no company in the middle, no backend server, no trackers, no cost. Adults (18+) only.
+
+  * **Play first over 10,000 lights:** Answer six questions and watch everyone who would say something else go dark.
+  * **Duets by short link:** Dare a friend with a ~125-character `#` link. Zero accounts and zero servers.
+  * **On-device vertical films:** Turn matches and constellations into 8-second vertical videos with music.
+  * **Private Doors & Constellations:** Drop a Door link into a group chat and map who belongs together.
+  * **Nostr + MQTT + WebRTC + local Wi-Fi:** Sharded 30-day Proof-of-Work offline shelves, end-to-end encrypted letters (`secp256k1` + `ChaCha20-Poly1305`), private equality proofs for mutual Secret Yeses, and offline Wi-Fi discovery.
+license: MIT
+website: https://nek.uno
+tags: [nostr, p2p, privacy, social, matching, foss]
+icon: ./web/icon-512.png
+images:
+  - ./web/shot-1.jpg
+  - ./web/shot-2.jpg
+  - ./web/shot-3.jpg
+supported_nips: ["01", "05", "40", "78", "89"]
