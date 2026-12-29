@@ -2,7 +2,7 @@
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
-**[Try live at nek.uno](https://nek.uno/)** · **[Download `Nekuno.html` (990 KB) & `Nekuno.apk` (0.5 MB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Zero servers, zero trackers**
+**[Try live at nek.uno](https://nek.uno/)** · **[Install on Zapstore (Android)](https://zapstore.dev/apps/app.nekuno)** · **[Download `Nekuno.html` (990 KB) & `Nekuno.apk` (0.5 MB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Zero servers, zero trackers**
 
 Find people who would have answered like you. No account, no company in the middle, no backend server, no trackers, no cost. Adults (18+) only.
 
