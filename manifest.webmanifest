@@ -1,7 +1,7 @@
 {
  "name": "Nek.uno",
  "short_name": "Nek.uno",
- "description": "Fireflies find their own kind in the dark by answering each other. No account, no company, no cost.",
+ "description": "With every answer, the ones who would say something else go dark. Find the people who stay. No account, no company, no cost.",
  "id": "./",
  "start_url": "./",
  "scope": "./",
@@ -30,6 +30,61 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Dare a friend",
+   "url": "./?go=duets",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Ten thousand lights",
+   "url": "./?go=ten",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Tonight's five",
+   "url": "./?go=night",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "shot-1.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-2.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-3.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
   }
  ]
 }

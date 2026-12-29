@@ -1,0 +1,1 @@
+[{ "relation": ["delegate_permission/common.handle_all_urls"], "target": { "namespace": "android_app", "package_name": "app.nekuno", "sha256_cert_fingerprints": ["C1:1F:B5:B0:73:76:18:3E:BA:08:FA:16:C3:19:D9:8F:CF:FF:EE:43:06:B4:40:F1:AE:DB:0C:75:12:3B:E0:44"] } }]
