@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, useMemo, useReducer, useContext } from 'preact/hooks';
 import { options, createContext } from 'preact'; import qrcode from 'qrcode-generator';
-import { S, subscribe, draft } from '../core.js'; import { bug, potoo, jungle, glowStamp, rhythm } from '../art.js'; import { buzz, call, native } from '../native.js'; import * as snd from '../sound.js';
-export { useState, useEffect, useLayoutEffect, useRef, useMemo, buzz, call, native, snd };
+import { S, subscribe, draft, wearOf } from '../core.js'; import { cut, len } from '../album.js'; import { bug, potoo, jungle, glowStamp, rhythm } from '../art.js'; import { buzz, call, native } from '../native.js'; import * as snd from '../sound.js';
+export { useState, useEffect, useLayoutEffect, useRef, useMemo, useReducer, buzz, call, native, snd };
 // What to call the thing Nek.uno is running on.
 export const device = native || typeof innerWidth === 'undefined' || innerWidth < 720 ? 'phone' : 'computer';
 // Numbers in style objects mean pixels.
@@ -27,9 +27,9 @@ export function useS() { const [, f] = useReducer(x => x + 1, 0), L = useLayer()
 // Words you were still writing are there when you come back, even if the app was closed in between.
 export function useDraft(k, first = '') { const [t, set] = useState(() => first || S.drafts[k] || ''); return [t, v => { set(v); draft(k, v); }]; }
 // Leaving a page with changes on it asks once what should happen to them. Returns what the Save button does.
-export function useKeep(changed, save) {
+export function useKeep(changed, save, drop) {
   const sure = useRef(false), done = () => { sure.current = true; if (save() === false) sure.current = false; };
-  useGuard(() => { if (sure.current || !changed()) return false; sheet(() => <div class="col"><h2>Keep what you changed?</h2><div class="row" style="margin-top:6px"><button class="btn ghost grow" onClick={() => { sure.current = true; closeSheet(); back(); }}>Throw it away</button><button class="btn grow" onClick={() => { closeSheet(); done(); }}>Keep it</button></div></div>); return true; }); return done;
+  useGuard(() => { if (sure.current || !changed()) return false; sheet(() => <div class="col"><h2>Keep what you changed?</h2><div class="row" style="margin-top:6px"><button class="btn ghost grow" onClick={() => { sure.current = true; drop && drop(); closeSheet(); back(); }}>Throw it away</button><button class="btn grow" onClick={() => { closeSheet(); done(); }}>Keep it</button></div></div>); return true; }); return done;
 }
 /* ---------- moving around ---------- */
 export const N = { tab: 'night', seen: ['night'], stack: [], sheet: null, toast: null }; const nl = new Set(); let key = 0, moves = 0; const nb = () => { moves++; nl.forEach(f => f()); };
@@ -50,8 +50,10 @@ const P = { film: 'M4 6h16v12H4zM8 6v12M16 6v12M4 10h4M4 14h4M16 10h4M16 14h4', 
 export const Icon = ({ n, s = 26, w = 2.6 }) => <svg viewBox="0 0 24 24" width={s} height={s} fill="none" stroke="currentColor" stroke-width={n === 'dots' ? 4 : w} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={P[n]} /></svg>;
 // A text box that grows with what you write.
 export function Grow({ value, max = 5, ...p }) { const r = useRef(); useLayoutEffect(() => { const e = r.current; if (!e || !e.offsetWidth) return; e.style.height = 'auto'; const c = getComputedStyle(e), top = (parseFloat(c.lineHeight) || 24) * max + parseFloat(c.paddingTop) + parseFloat(c.paddingBottom) + 4, h = e.scrollHeight + 4; e.style.height = Math.min(h, top) + 'px'; e.style.overflowY = h > top ? 'auto' : 'hidden'; }, [value]); return <textarea ref={r} rows={1} value={value} {...p} />; }
+// A text box that says how much still fits. It counts letters the way people do, in every script.
+export function Text({ t, d, v, max, set, rows = 2, ph, one, area }) { const n = len(v), left = max - n, F = one ? 'input' : Grow; return <label class="col gap6 field"><div class="row gap8" style="align-items:flex-end">{t && <h3 class="grow">{t}</h3>}{!t && <span class="grow" />}<span class={'cnt' + (left <= 0 ? ' full' : left < max * .15 ? ' low' : '')}>{n} / {max}</span></div>{d && <p class="dim small">{d}</p>}<F {...(one ? { type: 'text' } : { max: 14, style: { minHeight: 24 + rows * 25 } })} value={v} placeholder={ph} aria-label={t || area} onInput={e => { const x = cut(e.currentTarget.value, max); if (x !== e.currentTarget.value) { e.currentTarget.value = x; buzz(12); } set(x); }} /></label>; }
 export const Top = ({ t, right, onBack }) => <div class="top"><button class="ic" aria-label="Back" onClick={onBack || back}><Icon n="back" /></button><h3 class="grow">{t}</h3>{right}</div>;
-export const Bug = ({ v, id, n, size = 120, live, cls = '' }) => { const html = useMemo(() => bug(v, { id, n, size, live }), [Array.from(v).map(x => x.toFixed(1)).join(), id, n > 139 ? 5 : n > 79 ? 4 : n > 44 ? 3 : n > 19 ? 2 : n > 5 ? 1 : 0, size, live]); return <div class={cls} dangerouslySetInnerHTML={{ __html: html }} />; };
+export const Bug = ({ v, id, n, size = 120, live, cls = '', wear = wearOf(id) }) => { const html = useMemo(() => bug(v, { id, n, size, live, wear }), [Array.from(v).map(x => x.toFixed(1)).join(), id, wear ? wear.join() : '', n > 139 ? 5 : n > 79 ? 4 : n > 44 ? 3 : n > 19 ? 2 : n > 5 ? 1 : 0, size, live]); return <div class={cls} dangerouslySetInnerHTML={{ __html: html }} />; };
 export function Potoo({ mood = 'idle', size = 120, onClick, cls = '' }) {
   const r = useRef(), [blink, setB] = useState(false), L = useLayer();
   useEffect(() => { let t; const f = () => { t = setTimeout(() => { if (L.on) { setB(true); setTimeout(() => setB(false), 130); } f(); }, 2600 + Math.random() * 4200); }; f(); return () => clearTimeout(t); }, []);

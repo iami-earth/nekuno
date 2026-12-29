@@ -22,7 +22,7 @@ final class Bridge implements LanMesh.Listener {
     private final MainActivity a; private LanMesh lan; private WifiManager.MulticastLock lock; private ApkServer server; private boolean wantLan; private String served;
     Bridge(MainActivity a) { this.a = a; }
 
-    @JavascriptInterface public String version() { return "4.0"; }
+    @JavascriptInterface public String version() { return "5.0"; }
     /** A number that stays the same on this phone, also after the app was removed and installed again. Never leaves the phone as it is. */
     @JavascriptInterface @SuppressWarnings("HardwareIds") public String device() { String s = android.provider.Settings.Secure.getString(a.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID); return s == null ? "" : s; }
     @JavascriptInterface public void ready() { a.pageReady(); }
@@ -86,6 +86,7 @@ final class Bridge implements LanMesh.Listener {
     /* ---------- for the check-up ---------- */
     @JavascriptInterface public synchronized String lanInfo() { try { List<String> at = ApkServer.addresses(); JSONObject o = new JSONObject(); o.put("on", lan != null); o.put("ip", at.isEmpty() ? "" : at.get(0)); o.put("serving", server != null); return o.toString(); } catch (JSONException | RuntimeException e) { return "null"; } }
     @JavascriptInterface public String noteState() { NotificationManager m = (NotificationManager) a.getSystemService(Context.NOTIFICATION_SERVICE); return m != null && m.areNotificationsEnabled() ? "granted" : "default"; }
+    @JavascriptInterface public String pickPhoto() { a.ui.post(a::pickPhoto); return "ok"; }
     @JavascriptInterface public String openFile() { a.ui.post(a::pick); return "ok"; }
 
     /* ---------- "a letter arrived", without anyone's push service ---------- */

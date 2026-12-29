@@ -1,13 +1,13 @@
 // Scenes that can be watched, filmed and sent. Every frame is a function of time, so the picture, the film and what you see on the
 // screen are the same thing. Drawn, scored and recorded on the phone; nothing is uploaded anywhere.
-import { bug, species, jungle, potoo, glowStamp, rhythm } from '../art.js'; import { rng } from '../engine.js'; import { pair, flags, howClose } from '../pairs.js'; import * as snd from '../sound.js'; import { call, native } from '../native.js'; import { b64 } from '../bytes.js'; import { toast, nf, ask } from './kit.jsx';
+import { bug, species, jungle, potoo, glowStamp, rhythm } from '../art.js'; import { rng } from '../engine.js'; import { pair, flags, howClose } from '../pairs.js'; import * as snd from '../sound.js'; import { call, native } from '../native.js'; import { b64 } from '../bytes.js'; import { toast, nf, ask } from './kit.jsx'; import { wearOf } from '../core.js';
 export const W = 720; const GL = '#F1FF8C', MG = '#FFB52E', CO = '#FFF2D8', GU = '#FF6B76', INK = '#24170C', HO = '#2E8B6A';
 const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, seg = (t, a, b) => cl((t - a) / (b - a)), out = x => 1 - Math.pow(1 - x, 3), io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, back = x => { const c = 1.9; return x <= 0 ? 0 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }, mix = (a, b, k) => a + (b - a) * k;
-const img = svg => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); });
-const fonts = () => Promise.all(["700 40px 'Swash'", "700 40px 'Sansita'", "500 40px 'Aleg'"].map(f => document.fonts.load(f)));
+export const img = svg => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); });
+export const fonts = () => Promise.all(["700 40px 'Swash'", "700 40px 'Sansita'", "500 40px 'Aleg'"].map(f => document.fonts.load(f)));
 // Turned into plain pixels once: drawing a vector picture again for every frame is what makes phones stutter.
-const flat = (i, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, 0, 0, w, h); return c; };
-async function actor(v, id, n = 60) { const [a, b] = (await Promise.all([img(bug(v, { id, n, size: 520 })), img(bug(v, { id, n, size: 520, wing: 1 }))])).map(i => flat(i, 520, 572)); return { a, b, r: rhythm(v), v }; }
+export const flat = (i, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, 0, 0, w, h); return c; };
+async function actor(v, id, n = 60) { const wear = wearOf(id), [a, b] = (await Promise.all([img(bug(v, { id, n, size: 520, wear })), img(bug(v, { id, n, size: 520, wing: 1, wear }))])).map(i => flat(i, 520, 572)); return { a, b, r: rhythm(v), v }; }
 const grounds = {}; function ground(H, o = {}) { const k = H + JSON.stringify(o); if (!grounds[k]) { const c = document.createElement('canvas'); jungle(c, W / 2, H / 2, { dpr: 2, floor: .82, moon: [.5, .22], disc: 0, clear: 0, seed: 12, ...o }); for (const x of Object.keys(grounds).slice(0, -3)) delete grounds[x]; grounds[k] = c; } return grounds[k]; }
 
 /* ---------- brushes ---------- */

@@ -6,7 +6,7 @@ def shot(pg, n): f=f'/tmp/s/P-{n}.png'; pg.screenshot(path=f); out.append(f)
 try:
     with sync_playwright() as p:
         b = boot(p); A = page(b, errs, R); B = page(b, errs, R); onboard(A, name='Maya', born='1994'); onboard(B, name='Leo', born='1994', k=1, man=True); A.evaluate(SEED % 5); B.evaluate(SEED % 6)
-        A.click('nav >> text=Swarm'); A.wait_for_selector('text=Leo', timeout=30000); A.wait_for_timeout(400); shot(A,'swarm'); print('Maya sees Leo; link kinds', A.evaluate("[...__K.gossip().peers.values()].map(p=>p.link.kind).join()"))
+        A.click('nav >> text=People'); A.wait_for_selector('text=Leo', timeout=30000); A.wait_for_timeout(400); shot(A,'swarm'); print('Maya sees Leo; link kinds', A.evaluate("[...__K.gossip().peers.values()].map(p=>p.link.kind).join()"))
         A.locator('.item', has_text='Leo').first.click(); A.wait_for_timeout(500); shot(A,'leo'); A.click('text=Flash at Leo'); A.wait_for_timeout(200); shot(A,'flash'); A.fill('textarea', 'You also answered the lighthouse one. Why?'); A.click('button.btn:has-text("Flash")')
         B.wait_for_selector('text=Somebody flashed at you.', timeout=10000); shot(B,'toast'); B.locator('.toast').click(); B.wait_for_timeout(400); shot(B,'got'); B.fill('textarea','Because nobody rings the bell at a lighthouse.'); B.click('[aria-label="Send"]'); 
         A.wait_for_timeout(600); A.click('text=Open the conversation'); A.wait_for_selector('text=nobody rings the bell'); 

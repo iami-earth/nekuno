@@ -1,6 +1,6 @@
 // All artwork is drawn by code: nothing to download, and every creature is one of a kind.
 import { FACETS, FI, K } from './facets.js';
-import { rng } from './engine.js';
+import { rng } from './engine.js'; import { dress, thing } from './things.js';
 
 export const C = { night: '#07211F', deep: '#041614', selva: '#0D3A32', leaf: '#17594A', hoja: '#2E8B6A', mango: '#FFB52E', guava: '#FF5F6D', orchid: '#B9A1FF', coco: '#FFF2D8', glow: '#F1FF8C', ink: '#2A1400' };
 const PAL = [ // [shell, shade, mark, light mark]
@@ -8,10 +8,14 @@ const PAL = [ // [shell, shade, mark, light mark]
   ['#35A7DE', '#0C3A66', '#9CF0E1', '#FFE9B0'], ['#4A56B8', '#1A1B52', '#F5C451', '#FF9C8B'], ['#9B6BFF', '#3A1B7A', '#FFC6F0', '#FFE27A'], ['#C2479A', '#551345', '#FFC75F', '#FFE7F1'],
   ['#F0476A', '#6B1035', '#FFB3A7', '#FFE9C9'], ['#FF6B57', '#7A1F2E', '#8DE3D0', '#FFF2D8'], ['#8A5442', '#33140F', '#FFB7C5', '#FFE6C7'], ['#F3E0BC', '#8A6440', '#E4572E', '#2E8B6A'],
 ];
+export const drawThing = (i, d, size = 60) => thing(i, d, size, PAL);
 const W1 = [], W2 = []; { const r = rng(31); for (let k = 0; k < K; k++) { W1.push(r() * 2 - 1); W2.push(r() * 2 - 1); } }
 const dotp = (v, w) => { let s = 0; for (let k = 0; k < K; k++) s += v[k] * w[k]; return s; };
 const hashn = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+// Which of the twelve palettes a person's bug has. Scarves are knitted in it.
+export const palette = v => Math.floor((Math.atan2(dotp(v, W2), dotp(v, W1)) + Math.PI) / (2 * Math.PI) * 11.999);
 
 // Your strongest dials name you: "Blunt Daydreamer", Pyrophorus nubivaga var. directa.
 export function species(v) {
@@ -23,9 +27,9 @@ export function rhythm(v) { const o = Array.from(v, (x, k) => [Math.abs(x), k, x
 
 let uid = 0;
 // Top view of a cocuyo (a click beetle with two glowing spots that look like eyes). Similar answers give similar creatures.
-export function bug(v, { id = '', n = 240, size = 120, live = false, dim = false, wing = 0 } = {}) {
+export function bug(v, { id = '', n = 240, size = 120, live = false, dim = false, wing = 0, wear = null } = {}) {
   const u = 'b' + (++uid), h = hashn(id), g = k => clamp(v[FI[k]] || 0, -1.8, 1.8), stage = n < 6 ? 0 : n < 20 ? 1 : n < 45 ? 2 : n < 80 ? 3 : n < 140 ? 4 : 5;
-  const ang = Math.atan2(dotp(v, W2), dotp(v, W1)), pal = PAL[Math.floor((ang + Math.PI) / (2 * Math.PI) * 11.999)], [sh, dk, mk, lt] = pal;
+  const [sh, dk, mk, lt] = PAL[palette(v)];
   if (stage === 0) return `<svg viewBox="0 0 200 220" width="${size}" height="${size * 1.1}" aria-hidden="true"><defs><radialGradient id="${u}g"><stop offset="0" stop-color="${C.glow}"/><stop offset=".45" stop-color="${C.mango}" stop-opacity=".55"/><stop offset="1" stop-color="${C.mango}" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="120" r="92" fill="url(#${u}g)" opacity=".5"/><path d="M100 48c34 0 52 48 52 82s-22 56-52 56-52-22-52-56 18-82 52-82z" fill="${C.coco}"/><path d="M100 48c34 0 52 48 52 82s-22 56-52 56c24-20 30-90 0-138z" fill="#E9CFA0"/><circle cx="84" cy="112" r="6" fill="${C.mango}"/><circle cx="110" cy="142" r="8" fill="${C.guava}"/><circle cx="86" cy="156" r="5" fill="${C.hoja}"/><circle cx="118" cy="98" r="5" fill="${C.hoja}"/></svg>`;
   const w = 41 + 7 * g('sen') * .5 + 4 * g('ten') - 3 * g('dri'), L = 70 - 3 * g('ten') + 3 * g('dri') + (h % 5), top = 78, open = (stage < 2 ? 3 : 7 + 4 * (g('crw') + 1.2)) + wing * 40, sy = .12 * g('lea');
   const half = `M0 0C${w * (.95 + sy)} ${-6} ${w * (1.14 + sy)} ${L * .28} ${w * 1.02} ${L * .72}C${w * .92} ${L * 1.12} ${w * .42} ${L * 1.42} 0 ${L * 1.45}Z`;
@@ -56,14 +60,14 @@ export function bug(v, { id = '', n = 240, size = 120, live = false, dim = false
   const er = 11.5 + 1.6 * g('sto') + g('tru'), ex = 15 + er * .2, look = clamp(g('wan') * 1.6, -3, 3), lid = g('owl') < -.4 ? 0 : g('blu') > .7 ? .42 : 0, smile = g('sil') > .2 ? 7 : g('drk') > .6 ? -3.5 : 4;
   const eye = `<circle cx="${ex}" cy="${fy - 1}" r="${er + 3}" fill="${dk}"/><circle class="gl" cx="${ex}" cy="${fy - 1}" r="${er}" fill="${C.glow}"/><circle cx="${ex + look * .4}" cy="${fy - 1}" r="${er * .5}" fill="${C.ink}"/><circle cx="${ex + 3}" cy="${fy - 5}" r="${er * .19}" fill="#fff"/>${lid ? `<path d="M${ex - er - 3} ${fy - 2}a${er + 3} ${er + 3} 0 0 1 ${2 * er + 6} 0l${-er - 3} -${er * .5}z" fill="${dk}"/>` : ''}`;
   const wings = stage >= 4 || wing ? `<path d="M4 92C70 70 104 92 98 122C92 150 44 150 6 128Z" fill="#DDF7EC" opacity=".34"/><path d="M14 104C50 92 74 98 88 116M16 112C46 112 64 118 78 132" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>` : '', crown = stage >= 5 ? Array.from({ length: 9 }, (_, i) => { const a = -Math.PI * (.12 + .76 * i / 8); return `<path d="M${Math.cos(a) * 62} ${fy + Math.sin(a) * 52}L${Math.cos(a) * (74 + i % 2 * 7)} ${fy + Math.sin(a) * (63 + i % 2 * 7)}" stroke="${C.mango}" stroke-width="4" stroke-linecap="round"/>`; }).join('') : '';
-  const bo = 1.18, seg = [0, 1, 2].map(i => `<path d="M${-w * .5 + i * 4} ${128 + i * 15}q${w * .5 - i * 4} 11 ${w - i * 8} 0" stroke="${C.mango}" stroke-width="3" fill="none" opacity=".75"/>`).join('');
+  const on = dress(wear, { t: fy - ph, p: pw, x: ex, r: er, w }, PAL), bo = 1.18, seg = [0, 1, 2].map(i => `<path d="M${-w * .5 + i * 4} ${128 + i * 15}q${w * .5 - i * 4} 11 ${w - i * 8} 0" stroke="${C.mango}" stroke-width="3" fill="none" opacity=".75"/>`).join('');
   return `<svg style="overflow:visible${dim ? ';opacity:.55' : ''}${live ? ';--bt:' + (1.6 + rhythm(v).reduce((a, b) => a + b + 190, 0) / 1000).toFixed(2) + 's' : ''}" class="bug${live ? ' live' : ''}" viewBox="0 0 200 220" width="${size}" height="${size * 1.1}" aria-hidden="true"><defs><clipPath id="${u}c"><path d="${half}"/></clipPath><radialGradient id="${u}g"><stop offset="0" stop-color="${C.glow}" stop-opacity=".95"/><stop offset=".35" stop-color="${C.mango}" stop-opacity=".5"/><stop offset="1" stop-color="${C.mango}" stop-opacity="0"/></radialGradient></defs>
-<g transform="translate(100 6)"><circle class="halo" cx="0" cy="148" r="78" fill="url(#${u}g)"/>${crown}${leg}<g transform="scale(-1 1)">${leg}</g>${wings}<g transform="scale(-1 1)">${wings}</g>
+<g transform="translate(100 6)"><circle class="halo" cx="0" cy="148" r="78" fill="url(#${u}g)"/>${crown}${on.behind}${leg}<g transform="scale(-1 1)">${leg}</g>${wings}<g transform="scale(-1 1)">${wings}</g>
 <path d="M${-w * .66} 96C${-w * .8} 140 ${-w * .5} ${176 * bo - 26} 0 ${178 * bo - 26}C${w * .5} ${176 * bo - 26} ${w * .8} 140 ${w * .66} 96Z" fill="${dk}"/><path class="gl" d="M${-w * .56} 118C${-w * .62} 150 ${-w * .4} 176 0 178C${w * .4} 176 ${w * .62} 150 ${w * .56} 118C${w * .3} 128 ${-w * .3} 128 ${-w * .56} 118Z" fill="${C.glow}"/>${seg}
 <g transform="translate(0 ${top}) rotate(${-open})"><path d="${half}" fill="${sh}"/><g clip-path="url(#${u}c)">${pat}<path d="M${w * .72} -8C${w * 1.3} ${L * .3} ${w * 1.2} ${L} ${w * .3} ${L * 1.5}L${w * 1.4} ${L * 1.5}L${w * 1.4} -8Z" fill="${dk}" opacity=".26"/></g></g>
 <g transform="scale(-1 1) translate(0 ${top}) rotate(${-open})"><path d="${half}" fill="${sh}"/><g clip-path="url(#${u}c)">${pat}<path d="M-2 -8h${w * .16}v${L * 1.6}h${-w * .16}z" fill="#fff" opacity=".18"/></g></g>
-<path d="${ant}" stroke="${dk}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${tip}<g transform="scale(-1 1)"><path d="${ant}" stroke="${dk}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${tip}</g>${horn}
-<path d="${face}" fill="${sh}"/><path d="${face}" fill="${dk}" opacity=".34"/><g>${eye}</g><g transform="scale(-1 1)">${eye}</g><path d="M-6 ${fy + er + 6}q6 ${smile} 12 0" stroke="${C.ink}" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`;
+${on.back}<path d="${ant}" stroke="${dk}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${tip}<g transform="scale(-1 1)"><path d="${ant}" stroke="${dk}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${tip}</g>${horn}
+<path d="${face}" fill="${sh}"/><path d="${face}" fill="${dk}" opacity=".34"/><g>${eye}</g><g transform="scale(-1 1)">${eye}</g><path d="M-6 ${fy + er + 6}q6 ${smile} 12 0" stroke="${C.ink}" stroke-width="3" fill="none" stroke-linecap="round"/>${on.front}</g></svg>`;
 }
 
 // Potoo: a real night bird of the American tropics that looks permanently shocked. It thinks it knows you.

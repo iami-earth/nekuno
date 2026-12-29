@@ -138,7 +138,7 @@ export class Gossip {
     else if (m.k === 'dm') this.emit('direct', p, m.d);
     else if (m.k === 'dr') this.proved(p, m);
     else if (m.k === 'ps') for (const x of (m.p || []).slice(0, 60)) this.addPost(x, p);
-    else if (m.k === 'kh') this.offered(p, m); else if (m.k === 'kw') this.wanted(p, m); else if (m.k === 'kc') this.took(p, m); else if (m.k === 'kq') this.asked(p, m); else if (m.k === 'kf') this.full(p, m); else if (m.k === 'kd') this.fed(p, m);
+    else if (m.k === 'kh') this.offered(p, m); else if (m.k === 'kw') this.wanted(p, m); else if (m.k === 'kc') this.took(p, m); else if (m.k === 'kq') this.asked(p, m); else if (m.k === 'bq' || m.k === 'ba') this.emit(m.k, p, m); else if (m.k === 'kf') this.full(p, m); else if (m.k === 'kd') this.fed(p, m);
   }
   // Checking signatures takes a few milliseconds each on a phone, so big batches are digested in small bites.
   queue(p, list) { this.todo = this.todo || []; for (const b of list) if (b instanceof Uint8Array) this.todo.push([p, b]); if (this.todo.length > 4000) this.todo.length = 4000; if (this.busy) return; this.busy = true; const bite = () => { const t = Date.now(); while (this.todo.length && Date.now() - t < 10) { const [q, b] = this.todo.shift(), r = this.addLight(b, q); if (r && r.u && q.id && r.u.id === q.id && this.lights.get(q.id)) this.lights.get(q.id).seen = this.mins(); } if (this.todo.length) setTimeout(bite); else this.busy = false; }; bite(); }

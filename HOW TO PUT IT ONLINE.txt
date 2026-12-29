@@ -7,7 +7,7 @@ NEKUNO, THE WEB PAGE
    links to nek.uno open in the installed Android app; the second makes GitHub Pages serve it.
 
 2. Open that address on two devices and light up on both.
-   Under Swarm they should find each other within a minute.
+   Under People they should find each other within a minute.
 
 3. Tell your friends. That's all.
 

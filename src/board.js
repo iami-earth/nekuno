@@ -33,8 +33,8 @@ class Nostr {
   send(a) { if (this.up && this.ws.readyState === 1) this.ws.send(JSON.stringify(a)); }
   // A question that is already open is not asked again, or every change would download everything once more.
   req(id, key, ...f) { if (!key || this.open_[id] === key) return; this.open_[id] = key; this.send(['REQ', id, ...f]); }
-  subs() { if (!this.up) return; const t = [...this.b.topics.keys()], w = [...this.b.walls.keys()], s = this.b.shelves; this.req('l', t.join(), { kinds: [LIVE], '#x': t, since: now() - 8 }); this.req('k', this.b.tags.join(), { kinds: [KEPT], '#x': this.b.tags, since: this.b.since, limit: 400 }); this.req('p', s.map(x => x.x).join(), ...s.map(x => ({ kinds: [KIND], '#x': [x.x], limit: x.limit }))); this.req('w', w.join(), { kinds: [KEPT], '#x': w, since: now() - WEEK, limit: 300 }); }
-  pub(x, bytes, exp) { this.send(['EVENT', exp ? signed(newSecret(), KEPT, [['x', x], ['expiration', String(exp)]], b64(bytes)) : signed(this.b.sk, LIVE, [['x', x]], b64(bytes))]); }
+  subs() { if (!this.up) return; const t = [...this.b.topics.keys()], w = [...this.b.walls.keys()], s = this.b.shelves; this.req('l', t.join(), { kinds: [LIVE], '#x': t, since: now() - 8 }); this.req('k', this.b.tags.join(), { kinds: [KEPT], '#x': this.b.tags, since: this.b.since, limit: 400 }); this.req('p', s.map(x => x.x).join(), ...s.map(x => ({ kinds: [KIND], '#x': [x.x], limit: x.limit }))); this.req('w', w.join(), { kinds: [KEPT], '#x': w, since: now() - WEEK, limit: 300 }); const b = [...this.b.wants.keys()]; if (b.length) this.req('b', b.join(), { kinds: [KIND], '#x': b, limit: 6 * b.length }); else if (this.open_.b) { this.open_.b = ''; this.send(['CLOSE', 'b']); } }
+  pub(x, bytes, exp, wall, once = {}) { this.send(['EVENT', exp ? signed(newSecret(), KEPT, [['x', x], ['expiration', String(exp)]], b64(bytes)) : once.e = once.e || signed(this.b.sk, LIVE, [['x', x]], b64(bytes))]); }
   stand(r) { this.send(['EVENT', r.ev = r.ev || signed(r.sk, KIND, [['d', r.d], ...r.xs.map(x => ['x', x]), ['expiration', String(now() + r.life)]], b64(r.box), this.b.later(r.id))]); }
   fall(r) { const at = r.at = r.at || this.b.later(r.id); this.send(['EVENT', signed(r.sk, KIND, [['d', r.d], ['expiration', String(at + 60)]], '', at)]); this.send(['EVENT', signed(r.sk, 5, [['a', `${KIND}:${hex(pub(r.sk))}:${r.d}`]], '', at)]); }
   find(pid) { this.send(['REQ', 'f' + pid.slice(0, 32), { kinds: [KIND], authors: [pid], limit: 20 }]); } lose(pid) { this.send(['CLOSE', 'f' + pid.slice(0, 32)]); }
@@ -61,7 +61,7 @@ class Mqtt {
   packet(h, b) { if (!this.ws || this.ws.readyState !== 1) return; if (h === 0x10) this.ws.greeted = true; this.ws.send(cat(Uint8Array.of(h), vint(b.length), b)); }
   next() { this.pid = this.pid % 65000 + 1; return cat(Uint8Array.of(this.pid >> 8, this.pid & 255), this.v > 4 ? Uint8Array.of(0) : EMPTY); }
   ask(list, opt, again) { if (!this.up) return; if (!again) list = list.filter(x => !this.asked.has(x) && this.asked.add(x)); if (list.length) this.packet(0x82, cat(this.next(), ...list.map(x => cat(str(TOP + x), Uint8Array.of(this.v > 4 ? opt : 0))))); }
-  subs() { this.ask([...this.b.topics.keys()].map(x => 'l/' + x), 0x24); this.ask(this.b.tags.map(x => 'm/' + x + '/+'), 4); this.ask([...this.b.walls.keys()].map(x => 'w/' + x + '/+'), 4); this.ask(this.b.shelves.map(s => 's/' + s.x + '/+'), 4); } // live: nothing old, nothing of our own. Letters, walls and shelves: whatever is waiting
+  subs() { this.ask([...this.b.topics.keys()].map(x => 'l/' + x), 0x24); this.ask(this.b.tags.map(x => 'm/' + x + '/+'), 4); this.ask([...this.b.walls.keys()].map(x => 'w/' + x + '/+'), 4); this.ask(this.b.shelves.map(s => 's/' + s.x + '/+'), 4); this.ask([...this.b.wants.keys()].map(x => 's/' + x + '/+'), 4); } // live: nothing old, nothing of our own. Letters, walls and shelves: whatever is waiting
   publish(name, bytes, keep = 0) { if (!this.up) return; this.packet(0x30 | (keep ? 1 : 0), cat(str(TOP + name), this.v > 4 ? keep && bytes.length ? Uint8Array.of(5, 2, keep >>> 24, keep >> 16 & 255, keep >> 8 & 255, keep & 255) : Uint8Array.of(0) : EMPTY, bytes)); }
   // A shelf on a broker has numbered places: 256 on the one for everybody, where each light takes two, and 64 on the others.
   // When two lights share a place, the newer one gets it, so a shelf can never grow without end. A place somebody else has taken is left alone.
@@ -77,7 +77,7 @@ class Mqtt {
 }
 
 export class Board {
-  constructor({ relays = RELAYS, want = 6, since = 0, onMail = () => { }, onChange = () => { }, onPosted = () => { } } = {}) { Object.assign(this, { list: relays, want, since: Math.max(since, now() - 14 * 86400), onMail, onChange, onPosted }); this.sk = newSecret(); this.topics = new Map(); this.tags = []; this.seen = new Map(); this.r = []; this.out = new Map(); this.finds = new Map(); this.mine = null; this.stands = new Map(); this.dates = new Map(); this.shelves = []; this.walls = new Map(); }
+  constructor({ relays = RELAYS, want = 6, since = 0, onMail = () => { }, onChange = () => { }, onPosted = () => { } } = {}) { Object.assign(this, { list: relays, want, since: Math.max(since, now() - 14 * 86400), onMail, onChange, onPosted }); this.sk = newSecret(); this.topics = new Map(); this.tags = []; this.seen = new Map(); this.r = []; this.out = new Map(); this.finds = new Map(); this.mine = null; this.stands = new Map(); this.dates = new Map(); this.shelves = []; this.walls = new Map(); this.wants = new Map(); }
   // Everyone starts from the same list in the same order, so any two phones share several boards. Dead ones are replaced from further down.
   start() { this.on = true; let i = 0; const add = () => { if (!this.on) return; while (i < this.list.length && this.r.filter(x => x.up).length + this.fresh() < this.want + 1) { const u = this.list[i++], x = u.startsWith('mqtt+') ? new Mqtt(u, this) : new Nostr(u, this); x.born = Date.now(); this.r.push(x); } if (i < this.list.length || !this.r.some(x => x.up)) this.tm = setTimeout(add, 5000); }; add(); }
   fresh() { return this.r.filter(x => !x.up && Date.now() - x.born < 10000).length; }
@@ -88,13 +88,14 @@ export class Board {
   sub(name, f) { this.topics.set(topic(name), { name, f }); this.resub(); } unsub(name) { this.topics.delete(topic(name)); this.resub(); }
   watch(tags) { if (tags.join() === this.tags.join()) return; this.tags = tags; this.resub(); }
   swept() { this.since = now() - 3 * 86400; }
-  pub(name, obj) { const x = topic(name), b = topicSeal(name, obj); for (const r of this.r) r.pub(x, b); }
+  pub(name, obj) { const x = topic(name), b = topicSeal(name, obj), once = {}; for (const r of this.r) if (r.up) r.pub(x, b, 0, false, once); }
+  raw(name, b) { const x = topic(name), once = {}; for (const r of this.r) if (r.up) r.pub(x, b, 0, false, once); } // already sealed
   // Letters wait here until every board has had them, also the boards that only come up later.
   post(id, tag, bytes, exp, did = [], wall = false) { const o = { tag, bytes, exp, wall, did: new Set(did) }; this.out.set(id, o); for (const r of this.r) this.drop(r, id, o); } drop(r, id, o) { if (!r.up || o.did.has(r.url)) return; if (o.exp < now()) return this.out.delete(id); o.did.add(r.url); r.pub(o.tag, o.bytes, o.exp, o.wall); this.onPosted(id, [...o.did]); }
   risen(r) { for (const [id, o] of [...this.out]) this.drop(r, id, o); for (const s of this.stands.values()) this.place(s); this.changed(); }
   /* ----- shelves ----- */
-  stand(s) { const old = this.stands.get(s.id); if (old && old.key === s.key) return; s.did = new Set(); this.stands.set(s.id, s); this.place(s); }
-  place(s) { for (const r of this.r) if (r.up && !s.did.has(r.url) && (!s.half || this.half(s).includes(r))) { s.did.add(r.url); setTimeout(() => { if (this.stands.get(s.id) !== s) return; if (r.up) r.stand(s); else s.did.delete(r.url); }, s.wait ? s.wait * (.25 + .75 * Math.random()) : 0); } }
+  stand(s) { const old = this.stands.get(s.id); if (old && old.key === s.key) return; s.did = new Set(s.had); this.stands.set(s.id, s); this.place(s); }
+  place(s) { for (const r of this.r) if (r.up && !s.did.has(r.url) && (!s.half || this.half(s).includes(r))) { s.did.add(r.url); setTimeout(() => { if (this.stands.get(s.id) !== s) return; if (r.up) { r.stand(s); s.told && s.told(r.url); } else s.did.delete(r.url); }, s.wait ? s.wait * (.25 + .75 * Math.random()) : 0); } }
   // Which boards get to see somebody's light is drawn once per person: half of the relays and half of the brokers, at least one of each.
   half(s) { const o = []; for (const k of ['nostr', 'mqtt']) { const l = this.r.filter(r => r.up && r.kind === k).map(r => [hex(H('half', s.sk, r.url)), r]).sort((a, b) => a[0] < b[0] ? -1 : 1); o.push(...l.slice(0, Math.max(1, Math.ceil(l.length / 2))).map(x => x[1])); } return o; }
   // Of two versions from the same second a board keeps either one, so every new one is dated at least a second later.
@@ -103,7 +104,9 @@ export class Board {
   read(l) { if (l.map(s => s.x + s.limit).join() === this.shelves.map(s => s.x + s.limit).join()) return; this.shelves = l; this.resub(); }
   hear(m) { if ([...m.keys()].join() === [...this.walls.keys()].join()) return; this.walls = m; this.resub(); }
   own(box) { for (const s of this.stands.values()) if (s.box.length === box.length && s.box.every((v, i) => v === box[i])) return true; return false; }
-  found(xs, box) { if (box.length > 2600) return; const s = this.shelves.find(s => xs.includes(s.x)); if (!s) return; const o = topicOpen(s.name, box); if (!o || !(o.l instanceof Uint8Array)) return; const k = 'p' + s.name + hex(sha256(o.l)).slice(0, 18); if (this.known(k)) return; s.f(o); }
+  // Pieces of a page or a photo, by address. Whoever asks checks what comes, because anybody could put something there.
+  askFor(x, f) { this.wants.set(x, f); this.resub(); } letGo(x) { if (!this.wants.delete(x)) return; for (const r of this.r) if (r.asked) r.asked.delete('s/' + x + '/+'); this.resub(); }
+  found(xs, box) { for (const x of xs) { const f = this.wants.get(x); if (f) return box.length < 24000 && f(box); } if (box.length > 2600) return; const s = this.shelves.find(s => xs.includes(s.x)); if (!s) return; const o = topicOpen(s.name, box); if (!o || !(o.l instanceof Uint8Array)) return; const k = 'p' + s.name + hex(sha256(o.l)).slice(0, 18); if (this.known(k)) return; s.f(o); }
   known(k) { if (this.seen.has(k)) return true; this.seen.set(k, 1); if (this.seen.size > 6000) for (const y of [...this.seen.keys()].slice(0, 2000)) this.seen.delete(y); return false; }
   /* ----- sealed copies ----- */
   find(pid, f) { this.finds.set(pid, f); for (const r of this.r) if (r.up) r.find(pid); } lose(pid) { this.finds.delete(pid); for (const r of this.r) if (r.up) r.lose(pid); }

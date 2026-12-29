@@ -1,4 +1,4 @@
-import { useS, useState, useEffect, useRef, go, back, Potoo, Bug, Chips, Icon, Toggle, snd, buzz, toast, sheet, closeSheet, useGuard } from './kit.jsx';
+import { useS, useState, useEffect, useRef, go, back, Potoo, Bug, Chips, Icon, Toggle, Text, snd, buzz, toast, sheet, closeSheet, useGuard } from './kit.jsx';
 import * as K from '../core.js'; import { species } from '../art.js'; import { Ten, Left } from './ten.jsx'; import { Stage, picture } from './stage.jsx'; import { Duet, dare } from './duet.jsx'; import { SEEK, SEEK_KEYS } from '../facets.js'; import { CITIES, LANGS, cityName } from '../cities.js'; import { GENDERS } from '../light.js'; import { AppLine, Inside } from './web.jsx'; import { ExtLinks } from './marks.jsx'; import { native } from './kit.jsx'; import { Arch } from './doors.jsx'; import { Last } from './keep.jsx';
 
 // The clock knows the time zone, and most time zones carry the name of a city. A guess, made here, that anybody can change.
@@ -7,7 +7,7 @@ export function CityPick({ val, set }) { const [f, setF] = useState(''); const k
 export function Profile({ me, set, first }) {
   const year = new Date().getFullYear();
   return <div class="col" style="gap:20px">
-    <label class="col gap6"><h3>What should people call you?</h3><input type="text" maxLength={24} value={me.name} placeholder="A first name or nickname" onInput={e => set({ name: e.currentTarget.value })} /></label>
+    <Text one t="What should people call you?" v={me.name} max={24} set={name => set({ name })} ph="A first name or nickname" />
     <div class="col gap6"><h3>What are you hoping to find?</h3><Chips multi val={me.seek} set={v => set({ seek: v })} list={SEEK_KEYS.map(k => [k, SEEK[k].name])} /></div>
     {me.seek.some(k => k === 'love' || k === 'light') && <><div class="col gap6"><h3>You are</h3><Chips val={me.gender} set={v => set({ gender: v })} list={GENDERS.map((g, i) => [i, g])} /></div><div class="col gap6"><h3>For love, you'd like to meet</h3><Chips multi val={[1, 2, 3, 4].filter(i => me.wants >> i & 1)} set={v => set({ wants: v.reduce((a, b) => a | 1 << b, 0) })} list={[[1, 'Women'], [2, 'Men'], [3, 'Non-binary people'], [4, 'Anyone else']]} /></div></>}
     <div class="col gap6"><h3>Where, roughly?</h3><button class="chip" style="align-self:flex-start" onClick={() => sheet(() => <CityPick val={me.city} set={v => set({ city: v, cityGuess: 0 })} />)}>{me.city != null ? cityName(me.city) : 'Choose the nearest big city'}</button><p class="dim small">{me.cityGuess ? 'Guessed from your clock. Change it, or leave it out.' : 'Never your location. Only a city, and only the one you pick.'}</p></div>

@@ -6,7 +6,8 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
-import android.graphics.Color;
+import android.graphics.*;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.*;
 import android.provider.OpenableColumns;
@@ -20,9 +21,9 @@ import java.util.*;
 /** One full-screen web view that shows the pages packed inside the app. Nothing is loaded from the internet. */
 public class MainActivity extends Activity {
     static final String HOST = "nekuno.localhost", HOME = "https://" + HOST + "/index.html";
-    static final int ASK_CAMERA = 1, ASK_NOTIFY = 2, PICK = 3, SAVE = 4;
+    static final int ASK_CAMERA = 1, ASK_NOTIFY = 2, PICK = 3, SAVE = 4, PHOTO = 5;
     /** The only places a tap may lead to. They open in the real browser, never in here. */
-    private static final List<String> OUT = Arrays.asList("github.com", "iami.earth", "nek.uno");
+    private static final List<String> OUT = Arrays.asList("github.com", "iami.earth", "nek.uno", "zapstore.dev");
     WebView web; private FrameLayout root; private Bridge bridge; private PermissionRequest camera; private boolean ready, away; private final List<String> waiting = new ArrayList<>(); private byte[] toSave; private String insets = "";
     final Handler ui = new Handler(Looper.getMainLooper());
     private final Runnable rest = () -> { if (web != null) { away = true; bridge.lanPause(); web.onPause(); web.pauseTimers(); } };
@@ -42,7 +43,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return HOST.equals(r.getUrl().getHost()) ? asset(r.getUrl().getPath()) : null; }
             @Override public void onPageStarted(WebView v, String url, android.graphics.Bitmap icon) { ready = false; bridge.lanPause(); }
-            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if (HOST.equals(u.getHost())) return false; if (r.hasGesture() && ("bitcoin".equals(u.getScheme()) || ("https".equals(u.getScheme()) && OUT.contains(String.valueOf(u.getHost()))))) try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (RuntimeException ignored) { } return true; }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if (HOST.equals(u.getHost())) return false; if (r.hasGesture() && ("bitcoin".equals(u.getScheme()) || "mailto".equals(u.getScheme()) || ("https".equals(u.getScheme()) && OUT.contains(String.valueOf(u.getHost()))))) try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (RuntimeException ignored) { } return true; }
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { root.removeView(v); v.destroy(); web = null; build(); return true; }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -76,10 +77,19 @@ public class MainActivity extends Activity {
     private String name(Uri u) { try (Cursor c = getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) { if (c != null && c.moveToFirst() && c.getString(0) != null) return c.getString(0); } catch (RuntimeException ignored) { } return "file"; }
 
     void pick() { Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("*/*"); try { startActivityForResult(i, PICK); } catch (RuntimeException ignored) { } }
+    /** One photo for a page about yourself. The picker of the system shows it; the app needs no permission to look at the gallery. */
+    void pickPhoto() { Intent i = new Intent(Intent.ACTION_GET_CONTENT); i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("image/*"); try { startActivityForResult(i, PHOTO); } catch (RuntimeException ignored) { } }
+    /** Turned the right way up and made small enough to hand over. Every format the phone knows works, HEIC too. */
+    private void photo(Uri u) { new Thread(() -> { String d = ""; try { Bitmap b; if (Build.VERSION.SDK_INT >= 28) b = ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContentResolver(), u), (dec, info, src) -> { int m = Math.max(info.getSize().getWidth(), info.getSize().getHeight()); dec.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE); if (m > 1800) dec.setTargetSampleSize((m + 1799) / 1800); }); else b = older(u); ByteArrayOutputStream o = new ByteArrayOutputStream(); b.compress(Bitmap.CompressFormat.JPEG, 92, o); d = Base64.encodeToString(o.toByteArray(), Base64.NO_WRAP); } catch (IOException | RuntimeException | OutOfMemoryError ignored) { } js("window.__photo&&window.__photo(" + quote(d) + ")"); }).start(); }
+    private Bitmap older(Uri u) throws IOException {
+        BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true; try (InputStream in = getContentResolver().openInputStream(u)) { BitmapFactory.decodeStream(in, null, o); } o.inJustDecodeBounds = false; o.inSampleSize = 1; while (Math.max(o.outWidth, o.outHeight) / o.inSampleSize > 1800) o.inSampleSize *= 2;
+        int turn = 0; try (InputStream in = getContentResolver().openInputStream(u)) { int k = new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1); turn = k == 6 ? 90 : k == 3 ? 180 : k == 8 ? 270 : 0; } catch (IOException | RuntimeException ignored) { }
+        try (InputStream in = getContentResolver().openInputStream(u)) { Bitmap b = BitmapFactory.decodeStream(in, null, o); if (b == null) throw new IOException("not a picture"); if (turn == 0) return b; Matrix m = new Matrix(); m.postRotate(turn); return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true); }
+    }
     void save(String name, byte[] data, String type) { toSave = data; Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE); i.setType(type); i.putExtra(Intent.EXTRA_TITLE, name); try { startActivityForResult(i, SAVE); } catch (RuntimeException ignored) { } }
 
     @Override protected void onActivityResult(int code, int result, Intent data) {
-        if (result != RESULT_OK || data == null || data.getData() == null) return; Uri u = data.getData(); if (code == PICK) read(u); else if (code == SAVE && toSave != null) { byte[] b = toSave; toSave = null; new Thread(() -> { try (OutputStream o = getContentResolver().openOutputStream(u)) { if (o != null) o.write(b); } catch (IOException | RuntimeException ignored) { } }).start(); }
+        if (result != RESULT_OK || data == null || data.getData() == null) return; Uri u = data.getData(); if (code == PICK) read(u); else if (code == PHOTO) photo(u); else if (code == SAVE && toSave != null) { byte[] b = toSave; toSave = null; new Thread(() -> { try (OutputStream o = getContentResolver().openOutputStream(u)) { if (o != null) o.write(b); } catch (IOException | RuntimeException ignored) { } }).start(); }
     }
     @Override public void onRequestPermissionsResult(int code, String[] names, int[] got) { if (code == ASK_CAMERA && camera != null) { PermissionRequest r = camera; camera = null; if (got.length > 0 && got[0] == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE}); else r.deny(); } }
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); take(i); }

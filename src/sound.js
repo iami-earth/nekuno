@@ -15,6 +15,9 @@ export const miss = () => [0, 1, 2, 3].forEach(i => whistle(700 - i * 110, 610 -
 export const grow = () => [0, 3, 7, 10, 12, 15, 19].forEach((n, i) => pluck(N(n + 12), i * .08, .2, 1.1));
 export const ping = () => { pluck(N(24), 0, .18, .8); pluck(N(31), .1, .14, 1); };
 export const hum = f => pluck(N(f), 0, .2, 1.6);
+// How somebody talks: a few quick notes from their own tune, as many as they said words.
+export const babble = (v, n, vol = .07) => { const l = notes(v); for (let i = 0; i < Math.min(11, 2 + n / 6); i++) pluck(N(l[(i * 3 + n) % 7] + 24), i * .072, vol, .11); };
+export const hoot = () => { whistle(420, 330, 0, .2, .16); whistle(330, 250, .24, .34, .16); };
 // Everyone has a tune made from their dials. Two tunes played together show the fit: close people stay in key.
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16]; const notes = v => { const o = Array.from(v, (x, k) => [Math.abs(x), k, x]).sort((a, b) => b[0] - a[0]).slice(0, 7); return o.map(([, k, x]) => PENTA[(k + (x > 0 ? 3 : 0)) % 8]); };
 export function tune(v, { at = 0, shift = 0, oct = 12, vol = .24 } = {}) { notes(v).forEach((n, i) => pluck(N(n + oct + shift), at + i * .22 + (i % 2) * .04, vol, 1)); return at + 7 * .22; }
