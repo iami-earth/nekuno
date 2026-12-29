@@ -1,5 +1,5 @@
 # Losing a phone, changing phones, deleting the app: the light comes back. Real relay software on this machine, never the public boards.
-import sys, time, subprocess, json, urllib.request; sys.path.insert(0,'/home/claude/cocuyo/test'); from walk import *
+import sys, time, subprocess, json, urllib.request; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from walk import *
 srv = subprocess.Popen([sys.executable,'-m','http.server','8124','-d','/tmp/dev'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); errs=[]; ok=[0,0]; P={}
 def nostr(up):
     if up: P['n']=subprocess.Popen(['node','/tmp/relays/relay.mjs','7201'], cwd='/tmp/relays', stdout=open('/tmp/relays/nostr.log','w'), stderr=subprocess.STDOUT)
@@ -39,10 +39,10 @@ try:
             A=page(b,errs); onboard(A,name='Maya'); A.evaluate(LIFE); A.evaluate("(()=>{const id='cd'.repeat(32); __K.S.chats[id]={at:Date.now(),state:'open',unread:0,msgs:[{i:'q',t:'msg',at:1,me:true,x:'inside a picture'}]}; __K.persist('chats')})()"); f=A.evaluate(FP); A.click('nav >> text=You'); A.click('text=Never lose your light')
             with A.expect_download() as d: A.click('text=Save as a picture')
             d.value.save_as('/tmp/a/keepsake.jpg'); n=os.path.getsize('/tmp/a/keepsake.jpg'); A.context.close(); C=page(b,errs); C.click('text=I already have a light')
-            with C.expect_file_chooser() as fc: C.click('text=Open the picture')
+            with C.expect_file_chooser() as fc: C.click('.way input[type=file]')
             fc.value.set_files('/tmp/a/keepsake.jpg'); C.wait_for_selector('text=There you are.', timeout=20000); bring(C); check('offline, from the picture alone', C.evaluate(FP)==f and 'inside a picture' in C.evaluate(TALK), f'{n//1024} KB'); C.context.close()
             from PIL import Image; Image.open('/tmp/a/keepsake.jpg').convert('RGB').resize((720,960)).save('/tmp/a/squeezed.jpg',quality=60); r="['ws://localhost:7201']"; C=new(b,r); C.click('text=I already have a light')
-            with C.expect_file_chooser() as fc: C.click('text=Open the picture')
+            with C.expect_file_chooser() as fc: C.click('.way input[type=file]')
             fc.value.set_files('/tmp/a/squeezed.jpg'); C.wait_for_selector('text=Looking for your light', timeout=20000); check('a picture squeezed by a chat app still has a readable square', True); C.wait_for_selector('text=Nobody has it at hand yet', timeout=30000); C.screenshot(path='/tmp/a/nobody.png'); check('and says so when nobody holds a copy', True); C.context.close()
         if 'f' in only: # no copies anywhere, but strangers remember the public side
             r="['ws://localhost:7201']"; A=new(b,r); B=new(b,r); onboard(A,name='Maya'); onboard(B,name='Leo'); A.evaluate(LIFE); A.evaluate("__K.publish(true)"); B.wait_for_function("__K.real().some(p=>Object.keys(p.u.ans).length>30)", timeout=45000); L=A.evaluate("__K.mySentences()"); i=A.evaluate("__K.myId()"); A.context.close(); held('wipe'); B.evaluate("(()=>{__K.gossip().slips.clear()})()"); C=new(b,r); come_back(C,' '.join(L),'text=But people remember you'); C.screenshot(path='/tmp/a/remember.png'); C.click('text=Come back as people knew you'); C.wait_for_selector('nav', timeout=20000); check('no copy left: back as the same person, with the public side', C.evaluate("__K.myId()")==i and C.evaluate("__K.S.me.name")=='Maya' and C.evaluate("Object.keys(__K.S.me.ans).length")>30); C.context.close(); B.context.close(); held('wipe')

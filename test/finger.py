@@ -25,5 +25,5 @@ UA = 'Mozilla/5.0 (Linux; Android 14; 23013RK75C Build/UKQ1.230804.001; wv) Appl
 def phone(b, errs, opts="{net:false}", w=393, h=851, url='http://localhost:8124/index.html', native=True):
     c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, has_touch=True, is_mobile=True, user_agent=UA); pg = c.new_page(); pg.set_default_timeout(8000)
     pg.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' and '404' not in m.text else None); pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e)[:400]))
-    fake = "window.__calls=[];window.CocuyoNative=new Proxy({},{get:(o,k)=>{if(typeof k!=='string'||k==='then')return undefined;return (...a)=>{window.__calls.push([k,...a.map(x=>typeof x==='string'&&x.length>200?x.slice(0,200)+'...':x)]);return k==='getGift'||k==='kept'?'':k==='version'?'3.0':k==='serving'?false:k==='serveApk'?'null':undefined}}});" if native else ''
-    pg.add_init_script(f"window.__opts={opts};{fake}"); pg.goto(url); pg.wait_for_selector('.btn'); return pg, Finger(pg)
+    fake = "window.__calls=[];window.NekunoNative=new Proxy({},{get:(o,k)=>{if(typeof k!=='string'||k==='then')return undefined;return (...a)=>{window.__calls.push([k,...a.map(x=>typeof x==='string'&&x.length>200?x.slice(0,200)+'...':x)]);return k==='getGift'||k==='kept'?'':k==='version'?'3.0':k==='serving'?false:k==='serveApk'?'null':undefined}}});" if native else ''
+    pg.add_init_script(f"window.__opts={opts};{fake}"); pg.goto(url); pg.wait_for_selector('.ans, .btn'); return pg, Finger(pg)

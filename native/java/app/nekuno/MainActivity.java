@@ -21,6 +21,8 @@ import java.util.*;
 public class MainActivity extends Activity {
     static final String HOST = "nekuno.localhost", HOME = "https://" + HOST + "/index.html";
     static final int ASK_CAMERA = 1, ASK_NOTIFY = 2, PICK = 3, SAVE = 4;
+    /** The only places a tap may lead to. They open in the real browser, never in here. */
+    private static final List<String> OUT = Arrays.asList("github.com", "iami.earth", "nek.uno");
     WebView web; private FrameLayout root; private Bridge bridge; private PermissionRequest camera; private boolean ready, away; private final List<String> waiting = new ArrayList<>(); private byte[] toSave; private String insets = "";
     final Handler ui = new Handler(Looper.getMainLooper());
     private final Runnable rest = () -> { if (web != null) { away = true; bridge.lanPause(); web.onPause(); web.pauseTimers(); } };
@@ -40,7 +42,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return HOST.equals(r.getUrl().getHost()) ? asset(r.getUrl().getPath()) : null; }
             @Override public void onPageStarted(WebView v, String url, android.graphics.Bitmap icon) { ready = false; bridge.lanPause(); }
-            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if (HOST.equals(u.getHost())) return false; if (r.hasGesture() && ("bitcoin".equals(u.getScheme()) || ("https".equals(u.getScheme()) && OUT.contains(String.valueOf(u.getHost()))))) try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (RuntimeException ignored) { } return true; }
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { root.removeView(v); v.destroy(); web = null; build(); return true; }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -67,7 +69,7 @@ public class MainActivity extends Activity {
 
     private void take(Intent i) { // a code, or a backup file, handed over by another app
         if (i == null || i.getAction() == null) return; Uri u = Intent.ACTION_SEND.equals(i.getAction()) ? (Uri) i.getParcelableExtra(Intent.EXTRA_STREAM) : i.getData(); String text = i.getStringExtra(Intent.EXTRA_TEXT);
-        if (Intent.ACTION_VIEW.equals(i.getAction()) && u != null && ("nekuno".equals(u.getScheme()) || "cocuyo".equals(u.getScheme()))) open("code", u.toString()); else if (text != null && (text.contains("nekuno:") || text.contains("cocuyo:"))) { int k = text.contains("nekuno:") ? text.indexOf("nekuno:") : text.indexOf("cocuyo:"); open("code", text.substring(k).split("\\s")[0]); } else if (u != null && "content".equals(u.getScheme())) read(u);
+        if (Intent.ACTION_VIEW.equals(i.getAction()) && u != null && ("nekuno".equals(u.getScheme()) || "cocuyo".equals(u.getScheme()) || ("https".equals(u.getScheme()) && "nek.uno".equals(u.getHost())))) { if (!"https".equals(u.getScheme()) || u.getFragment() != null) open("code", u.toString()); } else if (text != null && text.contains("https://nek.uno/#")) open("code", text.substring(text.indexOf("https://nek.uno/#")).split("\\s")[0]); else if (text != null && (text.contains("nekuno:") || text.contains("cocuyo:"))) { int k = text.contains("nekuno:") ? text.indexOf("nekuno:") : text.indexOf("cocuyo:"); open("code", text.substring(k).split("\\s")[0]); } else if (u != null && "content".equals(u.getScheme())) read(u);
         i.setAction(null); // do not take it twice after a rotation
     }
     private void read(Uri u) { new Thread(() -> { try (InputStream in = getContentResolver().openInputStream(u)) { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[16384]; int n; while (in != null && (n = in.read(b)) > 0) { o.write(b, 0, n); if (o.size() > 16 << 20) throw new IOException("too big"); } String d = Base64.encodeToString(o.toByteArray(), Base64.NO_WRAP), name = name(u); ui.post(() -> open(name, d)); } catch (IOException | RuntimeException e) { ui.post(() -> open("unreadable", "")); } }).start(); }

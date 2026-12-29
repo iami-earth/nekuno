@@ -10,21 +10,23 @@ export class Hub {
   constructor({ board, sk, pk, onLink, linked, max = 7, hideIp = false, prefer = () => 0, version = 1 }) { Object.assign(this, { board, sk, pk, id: hex(pk), onLink, linked, max, hideIp, prefer, version }); this.sid = hex(rand(8)); this.try = new Map(); this.links = new Map(); this.around = new Map(); this.rooms = ['all']; }
   start(rooms = ['all'], ears = []) { this.rooms = rooms; for (const r of [...rooms, ...ears]) this.board.sub('room:' + r, m => this.heard(m, r)); // ears: rooms where this phone listens without speaking up
     this.board.sub('to:' + this.sid, m => this.inbox(m)); this.board.sub('pk:' + this.id, m => this.inbox(m)); this.on = true; this.beat(1200); }
-  setRooms(rooms) { for (const r of this.rooms) if (!rooms.includes(r)) this.board.unsub('room:' + r); for (const r of rooms) if (!this.rooms.includes(r)) this.board.sub('room:' + r, m => this.heard(m, r)); this.rooms = rooms; }
+  setRooms(rooms) { const alone = !this.rooms.length; if (alone && rooms.length && this.on) this.beat(700); for (const r of this.rooms) if (!rooms.includes(r)) this.board.unsub('room:' + r); for (const r of rooms) if (!this.rooms.includes(r)) this.board.sub('room:' + r, m => this.heard(m, r)); this.rooms = rooms; }
   stop() { this.on = false; clearTimeout(this.tm); for (const l of this.links.values()) l.close(); }
   // The busier the swarm, the less often each phone speaks up, so the boards see a steady trickle.
   beat(ms) { clearTimeout(this.tm); this.tm = setTimeout(() => { if (!this.on) return; this.announce(); const busy = Math.max(1, this.awake() / 12); this.beat((this.links.size ? 26000 : 9000) * busy * (.75 + .5 * Math.random())); }, ms); }
   announce() { if (!this.board.up) return; const m = { s: this.sid, p: this.pk, n: this.links.size, v: this.version }; for (const r of this.rooms) this.board.pub('room:' + r, m); }
   awake() { const t = Date.now(); for (const [k, x] of this.around) if (t - x.t > 150000) this.around.delete(k); return this.around.size; }
   heard(m, room = '') {
-    if (!(m.p instanceof Uint8Array) || m.p.length !== 32 || typeof m.s !== 'string' || m.s === this.sid) return; const id = hex(m.p); if (id === this.id) return; const fresh = !this.around.has(id); this.around.set(id, { t: Date.now(), s: m.s, v: m.v }); if (fresh && this.onAround) this.onAround(id);
+    if (!(m.p instanceof Uint8Array) || m.p.length !== 32 || typeof m.s !== 'string' || m.s === this.sid) return; const id = hex(m.p); if (id === this.id) return; const fresh = !this.around.has(id); this.around.set(id, { t: Date.now(), s: m.s, v: m.v }); if (this.around.size > 2500) this.around.delete(this.around.keys().next().value); if (fresh && this.onAround) this.onAround(id);
     if (this.linked(id) || this.try.has(m.s) || this.links.has(m.s)) return; const p = this.prefer(id, room); if (this.links.size >= this.max && p < 2) return; if (this.links.size >= 3 && p < 1 && Math.random() > .45) return;
     if (this.sid < m.s) this.dial(m.s, m.p); else if (!(this.poked && this.poked[m.s] > Date.now() - 30000)) { (this.poked = this.poked || {})[m.s] = Date.now(); this.send('to:' + m.s, m.p, { t: 'p' }); }
   }
   knock(id) { if (!this.linked(id)) this.send('pk:' + id, unhex(id), { t: 'p' }); } // ask one particular person to connect
   send(name, pk, o) { this.board.pub(name, { b: seal(this.sk, pk, { ...o, s: this.sid }) }); }
+  // Nobody can fill this phone with connections: beyond the usual few, only people I know or share a door with get in.
+  full(id) { return this.links.size + this.try.size >= this.max + 5 && this.prefer(id, '') < 3; }
   async inbox(m) {
-    if (!(m.b instanceof Uint8Array)) return; const g = open(this.sk, m.b); if (!g || typeof g.obj.s !== 'string') return; const o = g.obj, id = hex(g.from), s = o.s; if (id === this.id) return;
+    if (!(m.b instanceof Uint8Array) || m.b.length > 20000) return; const g = open(this.sk, m.b); if (!g || typeof g.obj.s !== 'string') return; const o = g.obj, id = hex(g.from), s = o.s; if (id === this.id || s.length > 40 || (o.t !== 'd' && !this.links.has(s) && !this.try.has(s) && this.full(id))) return;
     if (o.t === 'p') { this.around.set(id, { t: Date.now(), s }); if (!this.linked(id) && !this.try.has(s) && !this.links.has(s)) this.sid < s ? this.dial(s, g.from) : this.send('to:' + s, g.from, { t: 'p' }); }
     else if (o.t === 'o') { if (this.linked(id) || this.links.has(s)) return; const old = this.try.get(s); if (old) old.stop(); this.answer(s, g.from, o); }
     else if (o.t === 'a') { const t = this.try.get(s); if (t && t.pc) try { await t.pc.setRemoteDescription({ type: 'answer', sdp: o.d }); } catch { } }

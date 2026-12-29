@@ -1,5 +1,5 @@
 # Hostile or broken input from other phones and from links must never crash the app, reach the screen, or get around the rules.
-import sys, time, subprocess, json; sys.path.insert(0,'/home/claude/cocuyo/test'); from walk import *
+import sys, time, subprocess, json; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from walk import *
 srv = subprocess.Popen([sys.executable,'-m','http.server','8124','-d','/tmp/dev'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.7); errs=[]; bad=[]
 def check(n, v, x=''): bad.append(n) if not v else None; print(('  ok  ' if v else ' FAIL ')+n, x)
 T = r"""(async()=>{ const K=__K, L=__lib.light, X=__lib.crypto, out={}; const mk=window.__mk=(p)=>{const sk=X.newSecret(); return {sk,id:K.hex(X.pub(sk)),b:L.pack({name:'Eve',born:1990,seek:['friend'],ans:{0:{a:1,acc:2,w:1}},...p},sk)}}; const G=K.gossip();

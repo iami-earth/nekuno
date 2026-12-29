@@ -1,0 +1,27 @@
+import { useS, useState, useEffect, useRef, useShown, Icon, Potoo, Top, back, go, snd, buzz, toast } from './kit.jsx';
+import * as K from '../core.js'; import { W, ready, paint, shoot, still, canFilm, sendFile, SCENES } from './film.js'; import { Sky } from './sky.js';
+
+// A scene from film.js, played live in whatever room there is. Tap to see it again.
+export function Stage({ kind, d, quiet, onHit, onTap, at = 0, children, label }) {
+  const cv = useRef(), box = useRef(), run = useRef({}), shown = useShown(), [n, setN] = useState(0);
+  useEffect(() => {
+    if (!shown) return; let raf, dead = false, s = null, t0 = 0, last = 0, told = false, H = 1280; const R = run.current, size = () => { const b = box.current; if (!b || !b.clientWidth) return; const k = Math.min(2, devicePixelRatio || 1), w = Math.round(b.clientWidth * k), h = Math.round(b.clientHeight * k); H = W * b.clientHeight / b.clientWidth; const c = cv.current; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } };
+    ready(kind, d).then(x => { if (dead || !cv.current) return; s = x; size(); if (!K.S.set.motion) { paint(cv.current, s, H, s.still); if (!R.heard && !quiet) s.play(s.D); R.heard = 1; onHit && onHit(); return; } const skip = R.heard && !n ? s.len : 0; t0 = performance.now() - skip * 1000; if (!skip && !quiet) s.play(s.D); R.heard = 1;
+      const f = ms => { if (dead || !cv.current) return; raf = requestAnimationFrame(f); if (document.hidden) return; const t = (ms - t0) / 1000; if (t > s.len && ms - last < 40) return; last = ms; size(); paint(cv.current, s, H, Math.max(0, t)); if (!told && t > at) { told = true; onHit && onHit(); } }; raf = requestAnimationFrame(f); }).catch(e => { console.error('stage', e); onHit && onHit(); });
+    return () => { dead = true; cancelAnimationFrame(raf); };
+  }, [shown, n, kind]);
+  return <div class="stage" ref={box} onClick={e => { if (onTap) { const b = e.currentTarget.getBoundingClientRect(); return onTap(e.clientX - b.left > b.width * .32); } if (!quiet) { buzz(8); setN(n + 1); } }} role="img" aria-label={label}><canvas ref={cv} />{children}</div>;
+}
+// Film or picture, whatever this device can do.
+export const Send = ({ kind, d, words, soft }) => <div class="row gap8 sendrow">{canFilm() && <button class={'btn sm grow ' + (soft ? 'soft' : '')} onClick={() => go('shoot', { kind, d, words })}><Icon n="film" s={21} />Film</button>}<button class="btn sm soft grow" onClick={() => picture(kind, d, words)}><Icon n="pic" s={21} />Picture</button></div>;
+export async function picture(kind, d, words) { toast('Drawing it...', 1500); try { const c = await still(kind, d), b = await new Promise(f => c.toBlob(f, 'image/jpeg', .92)); await sendFile(b, 'nekuno.jpg', words); } catch (e) { console.error('picture', e); toast("That picture couldn't be made."); } }
+// Eight seconds of film, shot on this device while you watch.
+export function Shoot({ kind, d, words }) {
+  const cv = useRef(), bar = useRef(), [st, setSt] = useState('go'), film = useRef(null), alive = useRef(true), shown = useShown(); useEffect(() => () => { alive.current = false; }, []);
+  const take = async () => { setSt('go'); try { const s = await ready(kind, d); if (!alive.current) return; film.current = await shoot(cv.current, s, k => { if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, k)})`; }); if (alive.current) { setSt('done'); snd.ping(); buzz([20, 40, 20]); } } catch (e) { console.error('film', e); if (alive.current) setSt('no'); } }; useEffect(() => { take(); }, []);
+  const send = async () => { const f = film.current; if (await sendFile(f.blob, 'nekuno.' + f.ext, words) !== false) { } };
+  return <div class="page full shoot"><div class="screen"><canvas ref={cv} /><div class="reel"><i ref={bar} /></div></div><div class="col" style="gap:8px">{st === 'go' ? <p class="dim small mid">Filming. Keep this page open for a moment.</p> : st === 'done' ? <><button class="btn wide" onClick={send}>Send the film</button><div class="row gap8"><button class="btn ghost sm grow" onClick={take}>Again</button><button class="btn ghost sm grow" onClick={back}>Done</button></div></> : <><p class="mid small">The film stopped halfway. That happens when the page goes to the background.</p><div class="row gap8"><button class="btn sm grow" onClick={take}>Try again</button><button class="btn ghost sm grow" onClick={() => { back(); picture(kind, d, words); }}>Send a picture</button></div></>}</div></div>;
+}
+// The living night behind a page. Fingers disturb it.
+export function useSky(opts, dep = []) { const cv = useRef(), sky = useRef(null), shown = useShown(); useEffect(() => { const s = sky.current = new Sky(cv.current, { still: !K.S.set.motion, ...opts }); return () => { s.stop(); sky.current = null; }; }, dep); useEffect(() => { if (sky.current) { sky.current.paused = !shown; sky.current.last = 0; } }, [shown]); return [cv, sky]; }
+export const poke = sky => { const at = e => { const b = e.currentTarget.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }; return { onPointerDown: e => { const s = sky.current; if (!s) return; const [x, y] = at(e); s.touch(x, y, 1); s.wave(x, y, .9); snd.flash(); buzz(6); }, onPointerMove: e => { const s = sky.current; if (s && s.want) s.touch(...at(e), 1); }, onPointerUp: () => { const s = sky.current; if (s) s.want = 0; }, onPointerCancel: () => { const s = sky.current; if (s) s.want = 0; }, onPointerLeave: () => { const s = sky.current; if (s) s.want = 0; } }; };

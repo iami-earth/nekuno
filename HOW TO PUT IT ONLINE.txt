@@ -3,6 +3,8 @@ NEKUNO, THE WEB PAGE
 1. Upload everything inside the folder "site" to a web address you own, with https.
    Best is an address of its own, for example https://nek.uno/
    A folder on an existing site works too.
+   Upload the hidden folder ".well-known" and the file ".nojekyll" as well. The first lets
+   links to nek.uno open in the installed Android app; the second makes GitHub Pages serve it.
 
 2. Open that address on two devices and light up on both.
    Under Swarm they should find each other within a minute.
@@ -24,7 +26,11 @@ GOOD TO KNOW
   to that address. If the address changes, people bring theirs with their two sentences
   (You, Never lose your light).
 
-* To update, replace the files. Everyone keeps their light.
+* To update, replace the files. Everyone keeps their light. Pages that are open show a small
+  note that a newer version is ready.
+
+* The picture people see under a link in a chat is nekuno.jpg. Chat apps remember it for a
+  while, so a new one can take a day or two to show up.
 
 * If your server sends its own Content-Security-Policy header, it must allow
   connect-src wss: or the pages cannot find each other.

@@ -1,6 +1,6 @@
 """Assembles the unsigned APK. usage: pack.py res <outdir>   |   pack.py apk <classes.dex> <out.apk>"""
 import sys, os, io; sys.path.insert(0, os.path.dirname(__file__)); from respack import *; from PIL import Image
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); PKG = 'app.nekuno'; VERSION = (3, '3.0'); D = {'density': 640}
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); PKG = 'app.nekuno'; VERSION = (4, '4.0'); D = {'density': 640}
 def webp(n, **k): b = io.BytesIO(); Image.open(f'{ROOT}/native/res/{n}.png').save(b, 'WEBP', **k); return b.getvalue()
 night = Color(0xff07211f)
 table, ids = arsc(PKG, [
@@ -21,7 +21,9 @@ manifest = axml(('manifest', {'versionCode': VERSION[0], 'versionName': VERSION[
   ('application', {'label': 'Nek.uno', 'icon': ids[('mipmap', 'ic_launcher')], 'roundIcon': ids[('mipmap', 'ic_launcher')], 'theme': ids[('style', 'Night')], 'allowBackup': True, 'fullBackupContent': ids[('xml', 'backup')], 'dataExtractionRules': ids[('xml', 'moving')], 'hasFragileUserData': True, 'hardwareAccelerated': True, 'supportsRtl': False, 'extractNativeLibs': False}, [
     ('activity', {'name': PKG + '.MainActivity', 'exported': True, 'launchMode': 2, 'screenOrientation': 1, 'windowSoftInputMode': Hex(0x10), 'configChanges': Hex(0x40007ff4)}, [
       ('intent-filter', {}, [('action', {'name': 'android.intent.action.MAIN'}, []), ('category', {'name': 'android.intent.category.LAUNCHER'}, [])]),
-      ('intent-filter', {}, [('action', {'name': 'android.intent.action.VIEW'}, []), ('category', {'name': 'android.intent.category.DEFAULT'}, []), ('category', {'name': 'android.intent.category.BROWSABLE'}, []), ('data', {'scheme': 'nekuno'}, []), ('data', {'scheme': 'cocuyo'}, [])])]),
+      ('intent-filter', {}, [('action', {'name': 'android.intent.action.VIEW'}, []), ('category', {'name': 'android.intent.category.DEFAULT'}, []), ('category', {'name': 'android.intent.category.BROWSABLE'}, []), ('data', {'scheme': 'nekuno'}, []), ('data', {'scheme': 'cocuyo'}, [])]),
+      # Links to the website open here, once the site vouches for this app (web/.well-known/assetlinks.json).
+      ('intent-filter', {'autoVerify': True}, [('action', {'name': 'android.intent.action.VIEW'}, []), ('category', {'name': 'android.intent.category.DEFAULT'}, []), ('category', {'name': 'android.intent.category.BROWSABLE'}, []), ('data', {'scheme': 'https'}, []), ('data', {'host': 'nek.uno'}, [])])]),
     ('service', {'name': PKG + '.MailJob', 'permission': P + 'BIND_JOB_SERVICE', 'exported': False}, []),
     ('provider', {'name': PKG + '.ShareProvider', 'authorities': PKG + '.share', 'exported': False, 'grantUriPermissions': True}, [])])]))
 icon = axml(('adaptive-icon', {}, [(t, {'drawable': ids[('drawable', d)]}, []) for t, d in (('background', 'ic_bg'), ('foreground', 'ic_fg'), ('monochrome', 'ic_mono'))]))

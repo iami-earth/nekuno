@@ -1,4 +1,4 @@
-import { useS, go, Potoo, Icon, snd } from './kit.jsx'; import * as K from '../core.js'; import { Flower } from './walk.jsx';
+import { useS, go, Potoo, Icon, snd } from './kit.jsx'; import * as K from '../core.js'; import { Flower } from './walk.jsx'; import { Pairing } from './home.jsx';
 // Small scenes, one per game.
 const Eyes = () => <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true"><path d="M0 90V50C20 20 34 58 52 34S96 30 120 52V90Z" fill="#0C2C29" />{[[26, 58, 5], [38, 58, 5], [84, 46, 6], [98, 46, 6], [60, 70, 3.4], [68, 70, 3.4]].map(([x, y, r], i) => <circle cx={x} cy={y} r={r} fill={i < 2 ? '#A0E1D7' : i < 4 ? '#FFB078' : '#94A4E6'} class="wink" style={{ animationDelay: (i >> 1) * .9 + 's' }} />)}</svg>;
 const Cards = () => <svg viewBox="0 0 110 90" width="110" height="90" aria-hidden="true"><g transform="rotate(-14 40 60)"><rect x="18" y="20" width="44" height="60" rx="9" fill="#C9516A" /></g><g transform="rotate(4 60 60)"><rect x="38" y="14" width="44" height="60" rx="9" fill="#FFF2D8" /><path d="M60 34c-9-10-20 2 0 17c20-15 9-27 0-17z" fill="#FF5F6D" /></g></svg>;
@@ -7,9 +7,11 @@ const Sync = () => <svg viewBox="0 0 110 80" width="110" height="80" aria-hidden
 const Leafs = () => <svg viewBox="0 0 100 80" width="100" height="80" aria-hidden="true"><path d="M14 12h60q14 0 14 14v18q0 14-14 14H40L22 72l3-14h-1Q14 58 14 46z" fill="#2E8B6A" /><path d="M42 30q1-10 11-10t10 9q0 7-9 10v4M54 51v1" stroke="#FFF2D8" stroke-width="6" stroke-linecap="round" fill="none" /></svg>;
 const T = ({ t, d, a, to, args, big, cls = '' }) => <button class={'tile ' + (big ? 'hero ' : '') + cls} onClick={() => { snd.tap(); go(to, args); }}><div class="ta">{a}</div><h3>{t}</h3><p class="dim small">{d}</p></button>;
 export function Play() {
-  const S = useS(), n = K.nightNo(), did = (S.nights[n] || []).length, w = S.walk.n === n ? S.walk.rounds || 0 : 0, H = S.hunt.n === n ? S.hunt : { found: [] };
+  const S = useS(), v = K.self().post.mu, C = K.duets().length, n = K.nightNo(), did = (S.nights[n] || []).length, w = S.walk.n === n ? S.walk.rounds || 0 : 0, H = S.hunt.n === n ? S.hunt : { found: [] };
   return <div class="page"><h1 style="margin-bottom:14px">Play</h1><div class="tiles">
+    <T big cls="lit2" t="Dare a friend" d={C ? `${C} in your circle. Who knows you best?` : 'Six questions. Do they know you? Do you two fit?'} to="duets" a={<Pairing v={v} />} />
     <T big cls="lit" t="The night walk" d={w ? 'You walked tonight. Your garden is growing.' : 'A scroll that ends. Pick what feels like yours.'} to={w >= 2 ? 'garden' : 'walk'} a={<div class="row" style="gap:0">{[66, 25, 105].map((i, k) => <div style={{ margin: k === 1 ? '0 -14px 12px' : '16px 0 0', zIndex: k === 1 ? 1 : 0 }}><Flower id={(i + n * 7) % 160} size={k === 1 ? 88 : 62} /></div>)}</div>} />
+    <T t="Ten thousand lights" d="Six new questions. Who stays lit with you?" to="ten" a={<div class="tinysky">{Array.from({ length: 26 }, (_, i) => <i style={{ left: (i * 37 % 97) + '%', top: (i * 53 % 89) + '%', animationDelay: -(i * 7 % 30) / 10 + 's', width: 5 + i % 4 * 3, height: 5 + i % 4 * 3 }} />)}</div>} />
     <T t="Potoo's questions" d={K.potooKnows() ? `It reads you right ${K.readable()}% of the time.` : 'It writes down your answer before you give it.'} to="deck" a={<Potoo mood="smug" size={66} />} />
     <T t="The hunt" d={H.found.length ? `${H.found.length} found tonight.` : 'Find people by warmth, in the dark.'} to="hunt" a={<Eyes />} />
     <T t="Secret cards" d="For two. Only shared yeses open." to="decks" args={{}} a={<Cards />} />

@@ -261,3 +261,14 @@ export function seat(n, size, f, r = rng(n * 31 + size)) {
 export function gather(n, size, f, floor = 40) { const t = [0], left = new Set([...Array(n).keys()].slice(1)); while (t.length < size && left.size) { let b = -1, bv = -1e9; for (const j of left) { let lo = 1e9, sum = 0; for (const i of t) { const x = f(i, j); lo = Math.min(lo, x); sum += x; } const v = .5 * lo + .5 * sum / t.length + (f(0, j) - 50) * .3; if (lo >= floor && v > bv) { bv = v; b = j; } } if (b < 0) break; t.push(b); left.delete(b); } return t; }
 // Two people as two gears: the 24 questions that weigh most for both, and whether each would be glad of the other's answer.
 export function teeth(m, X, Y, seek = 'love', n = 24) { const R = relevance(m, seek, null), o = []; for (let q = 0, i = 0; q < NQ; q++, i += M) { let a = 0, b = 0; for (let j = 0; j < M; j++) { a += X.C[i + j] * Y.A[i + j]; b += Y.C[i + j] * X.A[i + j]; } const both = X.known[q] && Y.known[q]; o.push({ q, known: !!both, ok: both ? a > .5 && b > .5 : a * b > .4, w: Math.sqrt(X.W[q] * Y.W[q]) * R[q] * (both ? 4 : X.known[q] || Y.known[q] ? 1.3 : 1) }); } return o.sort((a, b) => b.w - a.w).slice(0, n); }
+
+/* ---------- ten thousand people ---------- */
+// An invented crowd, as varied as the model thinks real people are, and what each of them would say to a few questions.
+// Built in bites, because a phone has other things to do.
+export function* throng(m, qs, n = 10000, r = rng(77)) {
+  const said = new Uint8Array(n * qs.length), p = new Float32Array(n * qs.length * M), th = new Float32Array(K), list = qs.map(q => Array.from({ length: K }, (_, k) => k).filter(k => m.mix[q * K + k] > .015));
+  for (let i = 0; i < n; i++) { for (let k = 0; k < K; k++) th[k] = gauss(r); for (let j = 0; j < qs.length; j++) { let t = 0; const q = qs[j], o = (i * qs.length + j) * M; for (let a = 0; a < M; a++) { let d = m.B[q * M + a]; const l = (q * M + a) * K; for (const k of list[j]) d += m.L[l + k] * th[k]; t += p[o + a] = Math.exp(d); } let u = r() * t, a = 0; while (a < M - 1 && (u -= p[o + a]) > 0) a++; said[i * qs.length + j] = a; for (let b = 0; b < M; b++) p[o + b] /= t; } if (i % 250 === 249) yield i; }
+  return { n, of: qs.length, said, p };
+}
+// Who is still there after the first answers, and how likely one more person would be. The second number never drops to nothing.
+export function left(c, ans) { const on = new Uint8Array(c.n); let count = 0, sum = 0; for (let i = 0; i < c.n; i++) { let ok = 1, z = 1; for (let j = 0; j < ans.length; j++) { if (c.said[i * c.of + j] !== ans[j]) ok = 0; z *= c.p[(i * c.of + j) * M + ans[j]]; } on[i] = ok; count += ok; sum += z; } return { on, count, chance: sum / c.n }; }

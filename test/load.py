@@ -1,5 +1,5 @@
 # A phone that knows 3,000 people, on a processor slowed down six times.
-import sys, time, subprocess; sys.path.insert(0,'/home/claude/cocuyo/test'); from walk import *
+import sys, time, subprocess; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from walk import *
 srv = subprocess.Popen([sys.executable,'-m','http.server','8124','-d','/tmp/dev'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.7); errs=[]
 FILL = """(async n=>{const C=__K,{synth,rng}=C.E,r=rng(5),L=__lib.light,X=__lib.crypto; const t=performance.now(); for(let i=0;i<n;i++){ const z=synth(C.engine(),r,{share:.35}); C.gossip().addLight(L.pack({name:'P'+i,born:1970+i%35,seek:['friend','love'],city:i%300,langs:['en'],line:'number '+i,ans:z.ans,kept:Object.fromEntries((z.kept||[]).slice?(z.kept||[]).slice(0,20).map(k=>[k,2]):Object.keys(z.kept).slice(0,20).map(k=>[k,2])),free:i%5?null:{day:i%7,time:i%4,plan:i%6}},X.newSecret())); if(i%40===39) await new Promise(f=>setTimeout(f)); } return [C.S.people.size, performance.now()-t|0] })"""
 def freeze(pg, what): l=sorted(pg.evaluate('__long'),reverse=True); print(f'   {what}: longest freezes (ms)', l[:6], 'of', len(l)); pg.evaluate('__long.length=0')

@@ -25,7 +25,7 @@ export const openSlip = (D, s) => eq(s.p, D.p) && s.b.length ? unpack(D.key, s.b
 
 /* ---------- what gets written down ---------- */
 // The first piece: you. Everything small. The secret hands for a secret yes are left out on purpose: a new phone deals new ones.
-export const CORE = ['me', 'set', 'potoo', 'nights', 'skip', 'nets', 'reads', 'holds', 'flags', 'passed', 'walk', 'doors', 'veil', 'decks', 'jar', 'sent', 'hunt', 'intro'];
+export const CORE = ['me', 'set', 'potoo', 'nights', 'skip', 'nets', 'reads', 'holds', 'flags', 'passed', 'walk', 'doors', 'veil', 'decks', 'jar', 'sent', 'hunt', 'intro', 'duets'];
 const thin = (k, v) => { if (k === 'veil') { const o = {}; for (const id in v) { const { want, hit, open, log, deep } = v[id]; if ([want, hit, open].some(x => x && Object.values(x).some(Boolean))) o[id] = { want: want || {}, hit: hit || {}, open: open || {}, log, deep }; } return o; } if (k === 'decks') { const o = {}; for (const i in v) { const d = { ...v[i] }; if (d.hit) for (const x of ['k', 'p', 'n', 'tn', 'tp']) delete d[x]; o[i] = d; } return o; } return v; };
 export const core = S => Object.fromEntries(CORE.map(k => [k, thin(k, S[k])]));
 export const shardOf = id => 1 + parseInt(id.slice(0, 2), 16) % SHARDS;
@@ -46,7 +46,7 @@ export function mergeChat(a, b) { if (!a) return b; if (!b) return a; const m = 
 export function merge(a, b, aAt, bAt) {
   const [n, o] = aAt >= bAt ? [a, b] : [b, a], r = { ...o, ...n }, M = n.me || {}, W = o.me || {}, t = x => x && x.t || 0;
   r.me = { ...W, ...M, ans: uni(M.ans, W.ans, (x, y) => t(y) > t(x) ? y : x), extra: uni(M.extra, W.extra), kept: uni(M.kept, W.kept, Math.max), hidden: uni(M.hidden, W.hidden), letter: M.letter || W.letter || null };
-  for (const k of ['nights', 'skip', 'passed', 'sent', 'reads']) r[k] = uni(n[k], o[k]); r.decks = uni(n.decks, o.decks, (x, y) => x.hit || (x.me && !y.hit) ? x : y); r.veil = uni(n.veil, o.veil, (x, y) => ({ ...y, ...x, want: uni(x.want, y.want), hit: uni(x.hit, y.hit), open: uni(x.open, y.open) }));
+  for (const k of ['nights', 'skip', 'passed', 'sent', 'reads', 'duets']) r[k] = uni(n[k], o[k]); r.decks = uni(n.decks, o.decks, (x, y) => x.hit || (x.me && !y.hit) ? x : y); r.veil = uni(n.veil, o.veil, (x, y) => ({ ...y, ...x, want: uni(x.want, y.want), hit: uni(x.hit, y.hit), open: uni(x.open, y.open) }));
   r.doors = [...(n.doors || []), ...(o.doors || []).filter(d => !(n.doors || []).some(x => x.k === d.k))].slice(0, 4); r.jar = [...(n.jar || []), ...(o.jar || []).filter(j => !(n.jar || []).some(x => x.i === j.i))]; r.potoo = later(n.potoo, o.potoo, p => p.total);
   r.flags = { ...(o.flags || {}), ...(n.flags || {}), seq: Math.max((n.flags || {}).seq || 0, (o.flags || {}).seq || 0), blocked: [...new Set([...((n.flags || {}).blocked || []), ...((o.flags || {}).blocked || [])])], met: uni((n.flags || {}).met, (o.flags || {}).met) }; return r;
 }

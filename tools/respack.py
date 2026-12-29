@@ -14,7 +14,7 @@ A = dict(  # android.R.attr ids, read from the API 35 platform jar
   allowBackup=0x01010280,required=0x0101028e,windowActionBar=0x010102cd,hardwareAccelerated=0x010102d3,supportsRtl=0x010103af,
   colorPrimary=0x01010433,colorAccent=0x01010435,statusBarColor=0x01010451,navigationBarColor=0x01010452,
   windowLightStatusBar=0x010104e0,extractNativeLibs=0x010104ea,usesCleartextTraffic=0x010104ec,resizeableActivity=0x010104f6,
-  roundIcon=0x0101052c,screenOrientation=0x0101001e,windowLayoutInDisplayCutoutMode=0x01010586,windowSplashScreenBackground=0x0101062c,
+  autoVerify=0x010104ee,roundIcon=0x0101052c,screenOrientation=0x0101001e,windowLayoutInDisplayCutoutMode=0x01010586,windowSplashScreenBackground=0x0101062c,
   windowSplashScreenAnimatedIcon=0x0101062d,fullBackupContent=0x010104eb,hasFragileUserData=0x0101059a,dataExtractionRules=0x0101063e,usesPermissionFlags=0x01010644)
 NS = 'http://schemas.android.com/apk/res/android'
 T_REF, T_STR, T_DEC, T_HEX, T_BOOL, T_ARGB, T_RGB = 0x01, 0x03, 0x10, 0x11, 0x12, 0x1c, 0x1d

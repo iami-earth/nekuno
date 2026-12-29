@@ -22,7 +22,7 @@ final class Bridge implements LanMesh.Listener {
     private final MainActivity a; private LanMesh lan; private WifiManager.MulticastLock lock; private ApkServer server; private boolean wantLan; private String served;
     Bridge(MainActivity a) { this.a = a; }
 
-    @JavascriptInterface public String version() { return "3.0"; }
+    @JavascriptInterface public String version() { return "4.0"; }
     /** A number that stays the same on this phone, also after the app was removed and installed again. Never leaves the phone as it is. */
     @JavascriptInterface @SuppressWarnings("HardwareIds") public String device() { String s = android.provider.Settings.Secure.getString(a.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID); return s == null ? "" : s; }
     @JavascriptInterface public void ready() { a.pageReady(); }
@@ -66,6 +66,8 @@ final class Bridge implements LanMesh.Listener {
     private void say(String s) { a.ui.post(() -> android.widget.Toast.makeText(a, s, android.widget.Toast.LENGTH_LONG).show()); }
     @JavascriptInterface public void shareText(String t) { start(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t)); }
     @JavascriptInterface public void shareImage(String jpg, String text) { new Thread(() -> { try { share(put("nekuno-" + System.currentTimeMillis() % 100000 + ".jpg", Base64.decode(jpg, Base64.NO_WRAP)), "image/jpeg", text); } catch (IOException | RuntimeException e) { say("The picture could not be made."); } }).start(); }
+    /** A film, or anything else that was made on this phone. Older ones are cleared away first. */
+    @JavascriptInterface public String shareFile(String data, String name, String type, String text) { String n = String.valueOf(name).replaceAll("[^A-Za-z0-9._-]", ""), end = n.contains(".") ? n.substring(n.lastIndexOf('.')) : ".bin"; if (!String.valueOf(type).matches("(video|image|audio)/[a-z0-9.+-]+")) return ""; new Thread(() -> { try { File[] old = new File(a.getCacheDir(), "share").listFiles((d, f) -> f.startsWith("film-")); if (old != null) for (File f : old) if (f.lastModified() < System.currentTimeMillis() - 600000) f.delete(); share(put("film-" + System.currentTimeMillis() % 100000 + end, Base64.decode(data, Base64.NO_WRAP)), type, text); } catch (IOException | RuntimeException e) { say("The film could not be sent."); } }).start(); return "ok"; }
     @JavascriptInterface public void saveFile(String name, String data, String type) { byte[] b = Base64.decode(data, Base64.NO_WRAP); a.ui.post(() -> a.save(name, b, type)); }
 
     /* ---------- never losing a light ---------- */

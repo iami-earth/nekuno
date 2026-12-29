@@ -1,7 +1,7 @@
-import sys, time, subprocess, json; sys.path.insert(0,'/home/claude/cocuyo/test'); from walk import *
+import sys, time, subprocess, json; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from walk import *
 R = "{many:1,relays:['ws://localhost:7001','mqtt+ws://localhost:7003/mqtt','ws://localhost:7002']}"
 SEED = "(async()=>{const C=window.__K; const {synth,rng}=C.E; const a=synth(C.engine(),rng(%d),{share:.35}).ans; for(const q in a) if(!C.S.me.ans[q]) C.S.me.ans[q]={...a[q],w:Math.min(3,a[q].w)}; C.rebuild(); C.persist(); C.publish(true); C.bump(); await C.flush();})()"
-srv = subprocess.Popen([sys.executable,'-m','http.server','8124','-d','/tmp/dev'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); rel = subprocess.Popen(['node','test/relay.mjs','run'], cwd='/home/claude/cocuyo', stdout=subprocess.DEVNULL); time.sleep(1); errs=[]; out=[]
+srv = subprocess.Popen([sys.executable,'-m','http.server','8124','-d','/tmp/dev'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); rel = subprocess.Popen(['node','test/relay.mjs','run'], cwd=ROOT, stdout=subprocess.DEVNULL); time.sleep(1); errs=[]; out=[]
 def shot(pg, n): f=f'/tmp/s/P-{n}.png'; pg.screenshot(path=f); out.append(f)
 try:
     with sync_playwright() as p:

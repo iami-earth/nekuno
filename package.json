@@ -1,7 +1,7 @@
 {
   "name": "nekuno",
-  "version": "3.0.0",
-  "description": "Zero-server P2P firefly matching in a single 974 KB webpage and 521 KB Android APK. No account, no company, no cost.",
+  "version": "4.0.0",
+  "description": "10,000 people, six questions, who stays lit with you? Peer-to-peer matching without servers, in one web page and a half-megabyte Android app.",
   "homepage": "https://nek.uno/",
   "repository": {
     "type": "git",

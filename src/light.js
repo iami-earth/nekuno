@@ -42,7 +42,9 @@ export function unpack(b, { check = true } = {}) {
   p.extra = {}; for (let i = r.u8(); i > 0; i--) { const h = hex(r.raw(6)), z = r.u8(); p.extra[h] = { a: z >> 4 & 3, acc: z & 15, w: Math.min(4, r.u8()) }; }
   if (f & 4) p.lesson = Array.from(new Int8Array(r.raw(24).buffer), x => x / 100);
   p.free = 0; p.give = []; p.need = []; p.kept = {}; p.tags = null; while (r.p + 2 <= core.length) { const k = r.u8(), v = r.raw(r.u8()); if (k === 1 && v.length === 3) p.free = (v[0] & 31) << 16 | v[1] << 8 | v[2]; else if (k === 2 && v.length === 12) { p.give = ones(v.subarray(0, 6)); p.need = ones(v.subarray(6)); } else if (k === 3 && v.length === DOORS * TAG) p.tags = v; else if (k === 4) for (const i of ones(v)) { if (i < NF) p.kept[i] = 2; } else if (k === 5) for (const i of ones(v)) if (p.kept[i]) p.kept[i] = 3; }
-  p.line = ''; p.prompts = []; p.plans = []; p.full = full; if (full) { const t = new Reader(rest); p.line = tidy(t.str(), 160); for (let i = t.u8(); i > 0; i--) { const k = t.u8(); p.prompts.push([k, tidy(t.str(), 160)]); } if (t.p < rest.length) for (let i = Math.min(2, t.u8()); i > 0; i--) { const k = t.u8(); p.plans.push([k % 6, tidy(t.str(), 100)]); } p.plans = p.plans.filter(x => x[1]); }
+  p.line = ''; p.prompts = []; p.plans = []; p.full = full; if (full) { const t = new Reader(rest); p.line = tidy(t.str(), 160); for (let i = t.u8(); i > 0; i--) { const k = t.u8(), x = tidy(t.str(), 160); if (k < PROMPTS.length && x) p.prompts.push([k, x]); } if (t.p < rest.length) for (let i = Math.min(2, t.u8()); i > 0; i--) { const k = t.u8(); p.plans.push([k % 6, tidy(t.str(), 100)]); } p.plans = p.plans.filter(x => x[1]); }
   return p;
 }
-export const tidy = (s, n) => clip(String(s).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim(), n);
+// Text from strangers: nothing invisible, nothing that turns the writing direction around, and no towers of accents that spill over the line.
+export const plain = s => s.replace(/[\u200b\u200e\u200f\u061c\u202a-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb\u{e0000}-\u{e007f}]/gu, '').replace(/(\p{M}{4})\p{M}+/gu, '$1');
+export const tidy = (s, n) => clip(plain(String(s).slice(0, 4000)).replace(/[\u0000-\u001f\u007f\u0085\u2028\u2029]/g, ' ').replace(/\s+/g, ' ').trim(), n);

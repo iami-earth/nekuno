@@ -14,33 +14,35 @@ def _pace(cls):
             pg = getattr(self, 'page', self); d = .42 - (time.time() - getattr(pg, '_tap', 0)); (pg.wait_for_timeout(int(d * 1000)) if d > 0 else None); r = f(self, *a, **k); pg._tap = time.time(); return r
         g.slow = 1; cls.click = g
 _pace(Page); _pace(Locator)
-W,H = 390, 844
+W,H = 390, 844; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def boot(p, opts="{net:false}", w=W, h=H, **kw):
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--no-first-run','--disable-background-networking','--disable-sync','--disable-component-update','--autoplay-policy=no-user-gesture-required','--disable-features=WebRtcHideLocalIpsWithMdns']+kw.get('args',[]))
     return b
 def page(b, errs, opts="{net:false}", w=W, h=H, extra=''):
     c = b.new_context(viewport={'width':w,'height':h}, device_scale_factor=2, has_touch=True, is_mobile=True, permissions=['camera'] if extra=='cam' else [])
     pg = c.new_page(); pg.on('console', lambda m: errs.append(m.text[:300]) if m.type=='error' else None); pg.on('pageerror', lambda e: errs.append('PAGEERROR '+str(e)[:400]))
-    pg.add_init_script(f"window.__opts={opts}"); pg.goto('http://localhost:8124/index.html'); pg.wait_for_selector('.btn'); return pg
+    pg.add_init_script(f"window.__opts={opts}"); pg.goto('http://localhost:8124/index.html'); pg.wait_for_selector('.ans, .btn'); return pg
 def hold(pg, sel, ms):
     bb = pg.locator(sel).first.bounding_box(); pg.mouse.move(bb['x']+bb['width']*.6, bb['y']+bb['height']/2); pg.mouse.down(); pg.wait_for_timeout(ms); 
-def nx(pg, wait=250): pg.click('.foot3 .nx'); pg.wait_for_timeout(wait)
+def nx(pg, wait=250): (pg.locator('.lamps button').nth(1).click() if pg.locator('.weigh.lit').count() else None); pg.click('.foot3 .nx'); pg.wait_for_timeout(wait)
+def six(q, wait, k=0):
+    """The first six questions, on a page or inside a frame."""
+    for i in range(6):
+        q.locator('.ten:not(.did) >> visible=true').wait_for(); wait(80); q.locator('.ans >> visible=true').nth((i + k) % 4).click(); q.locator('.ten.did').wait_for(); wait(420); q.locator('.foot3 .nx >> visible=true').click()
+def light(q, wait, born='1995', name=None, k=0):
+    """From the first page to the last step before the two sentences."""
+    six(q, wait, k); q.locator('.acts.on >> text=And who am I? >> visible=true').click(timeout=25000); q.locator('.acts.on >> text=Dare a friend >> visible=true').wait_for(timeout=25000); wait(450); q.locator('.acts .btn.wide >> visible=true').first.click(); q.locator(f'text="{born}" >> visible=true').click(); q.locator('text=Continue >> visible=true').click(); wait(300)
+    if name: q.locator('input[type=text] >> visible=true').first.fill(name)
 def onboard(pg, shots=None, name='Maya', born='1995', k=0, man=False, love=True, nav=True):
     s = (lambda n: pg.screenshot(path=f'/tmp/s/{n}.png')) if shots else (lambda n: None)
-    pg.wait_for_timeout(500); s('01-start'); pg.click('text=Light up'); pg.wait_for_timeout(200); pg.click(f'text="{born}"'); s('02-born'); pg.click('text=Continue'); pg.wait_for_timeout(200); s('03-potoo'); pg.click('text=Let it try'); pg.wait_for_timeout(1100); s('04-ask')
+    pg.wait_for_timeout(500); s('01-start')
     for i in range(6):
-        pg.wait_for_selector('.ans:not(.sh)'); pg.locator('.ans').nth((i + k) % 4).click(); pg.wait_for_selector('.dock')
-        if i == 0: s('05-weigh'); pg.locator('.lamps button').nth(2).click()
-        if i == 2: pg.wait_for_timeout(1500); s('06-count')
-        pg.locator('.foot3 >> text=Next').click()
-    pg.wait_for_selector("text=It's mine"); pg.wait_for_timeout(500); s('08-hatch'); pg.click("text=It's mine"); pg.fill('input[type=text]', name); pg.click('text=A real friend')
+        pg.wait_for_selector('.ten:not(.did)'); pg.wait_for_timeout(60); pg.locator('.ans').nth((i + k) % 4).click(); pg.wait_for_selector('.ten.did')
+        if i in (0, 3): pg.wait_for_timeout(1500); s(f'0{2 + i}-ten')
+        pg.locator('.foot3 .nx').click()
+    pg.wait_for_selector('.acts.on', timeout=20000); s('07-left'); pg.click('text=And who am I?'); pg.wait_for_selector('.acts.on >> text=Dare a friend', timeout=20000); pg.wait_for_timeout(600); s('08-hatch'); pg.locator('.acts .btn.wide').first.click()
+    pg.click(f'text="{born}"'); s('09-born'); pg.click('text=Continue'); pg.fill('input[type=text]', name)
     if love: pg.click('text=Someone to love'); pg.click('text="Man"' if man else 'text="Woman"'); pg.click('text="Women"' if man else 'text="Men"')
-    s('09-profile'); pg.click('text=English'); pg.click('text=Join the swarm'); pg.wait_for_selector('.lines2'); pg.wait_for_timeout(250); s('10-lines'); pg.click('text=Later')
+    s('10-profile'); pg.click('button.btn:has-text("Light up")'); pg.wait_for_selector('.lines2'); pg.wait_for_timeout(250); s('11-lines'); pg.click('text=Later')
     if nav: pg.wait_for_selector('nav')
     pg.wait_for_timeout(500)
-if __name__ == '__main__':
-    srv = subprocess.Popen([sys.executable,'-m','http.server','8124','-d','/home/claude/cocuyo/www'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.7); errs=[]
-    try:
-        with sync_playwright() as p:
-            b = boot(p); pg = page(b, errs); onboard(pg, True); pg.screenshot(path='/tmp/s/10-home.png'); b.close()
-    finally: srv.kill(); print('errors:', errs[:8])
