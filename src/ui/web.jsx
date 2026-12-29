@@ -33,14 +33,17 @@ function freshen() {
   const change = async () => { if (going) return; going = true; mem('nekuno_upd', next); await K.flush().catch(() => { }); location.reload(); }, idle = () => { const a = document.activeElement; return !N.stack.length && !N.sheet && K.S.flags.on && !(a && /INPUT|TEXTAREA/.test(a.tagName)); };
   const found = v => { if (!v || v === build || mem('nekuno_upd') === v) return; /* never twice for the same version, or a slow host could make it run in circles */ next = v; if (document.hidden && idle()) return change(); if (Date.now() - told > 6e5) { told = Date.now(); toast('A newer Nek.uno is ready. Tap here to change over.', 12000, change); } };
   const look = force => { if (!navigator.onLine || (!force && Date.now() - seen < 9e4)) return; seen = Date.now(); if (reg) reg.update().catch(() => { }); if (build) fetch('version.json?t=' + seen, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => d && typeof d.v === 'string' && found(d.v)).catch(() => { }); };
-  if (w) { w.addEventListener('controllerchange', () => { if (had) look(true); }); w.register('sw.js', { updateViaCache: 'none' }).then(r => { reg = r; }).catch(() => { }); }
+  if (w) { w.addEventListener('controllerchange', () => { if (had) look(true); }); w.register('sw.js', { scope: './', updateViaCache: 'none' }).then(r => { reg = r; }).catch(() => { }); }
   setTimeout(() => look(true), 4000); setInterval(() => { if (!document.hidden) look(); }, 6e5); addEventListener('online', () => look(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) { hid = Date.now(); return; } if (next && hid && Date.now() - hid > 20000 && idle()) change(); else look(); });
 }
 // One light, one tab. The newest tab takes over, and the old one goes to sleep instead of fighting over the same letters.
 export function alone() {
-  if (native || typeof BroadcastChannel === 'undefined' || (window.__opts && window.__opts.many)) return Promise.resolve(true); const c = new BroadcastChannel('nekuno-' + ((window.__opts || {}).dbName || '')), me = Math.random().toString(36).slice(2); let up = false;
-  c.onmessage = async e => { const m = e.data || {}; if (m.t === 'here' && m.id !== me && up) { up = false; await K.sleep(); c.postMessage({ t: 'bye' }); const d = document.createElement('div'); d.className = 'moved'; d.innerHTML = '<div><h2>Nek.uno moved to your other tab.</h2><p>One light, one place at a time.</p><button class="btn">Bring it back here</button></div>'; d.querySelector('button').onclick = () => location.reload(); document.body.appendChild(d); } };
-  return new Promise(ok => { const go = () => { if (!up) { up = true; ok(true); } }, t = setTimeout(go, 260), f = c.onmessage; c.addEventListener('message', e => { if (e.data && e.data.t === 'bye' && !up) { clearTimeout(t); setTimeout(go, 60); } }); c.postMessage({ t: 'here', id: me }); });
+  if (native || typeof BroadcastChannel === 'undefined' || (window.__opts && window.__opts.many)) return Promise.resolve(true);
+  let c; try { c = new BroadcastChannel('nekuno-' + ((window.__opts || {}).dbName || '')); } catch { return Promise.resolve(true); }
+  const me = Math.random().toString(36).slice(2); let up = false;
+  addEventListener('pagehide', () => { try { c.close(); } catch { } });
+  c.onmessage = async e => { const m = e.data || {}; if (m.t === 'here' && m.id !== me && up) { up = false; await K.sleep(); try { c.postMessage({ t: 'bye' }); } catch { } const d = document.createElement('div'); d.className = 'moved'; d.innerHTML = '<div><h2>Nek.uno moved to your other tab.</h2><p>One light, one place at a time.</p><button class="btn">Bring it back here</button></div>'; d.querySelector('button').onclick = () => location.reload(); document.body.appendChild(d); } };
+  return new Promise(ok => { const go = () => { if (!up) { up = true; ok(true); } }, t = setTimeout(go, 260); c.addEventListener('message', e => { if (e.data && e.data.t === 'bye' && !up) { clearTimeout(t); setTimeout(go, 60); } }); try { c.postMessage({ t: 'here', id: me }); } catch { clearTimeout(t); go(); } });
 }
 // A gentle reminder until the two sentences are somewhere safe, and louder where a browser forgets.
 export const mustKeep = () => K.S.memory || K.hosted || inApp || !(K.S.flags.pic || K.S.flags.learned) || (ios && !installed()) || !!ask;

@@ -1,8 +1,24 @@
-// Everything lives on this phone, in IndexedDB. Falls back to memory if storage is unavailable.
+// Everything lives on this phone, in IndexedDB. Falls back to memory if storage is unavailable or hung.
 const STORES = ['kv', 'lights', 'mail', 'questions', 'posts', 'slips'];
+const openOnce = (name, ms) => new Promise((ok, no) => {
+  let done = false;
+  const finish = (f, v) => { if (done) return; done = true; clearTimeout(t); f(v); };
+  const t = setTimeout(() => finish(no, new Error('db open timeout')), ms);
+  try {
+    const r = indexedDB.open(name, 1);
+    r.onupgradeneeded = () => STORES.forEach(s => r.result.objectStoreNames.contains(s) || r.result.createObjectStore(s));
+    r.onblocked = () => finish(no, new Error('open elsewhere'));
+    r.onsuccess = () => { const d = r.result; d.onversionchange = () => { try { d.close(); } catch { } }; finish(ok, d); };
+    r.onerror = () => finish(no, r.error);
+  } catch (e) { finish(no, e); }
+});
 export async function openDb(name = 'nekuno3') {
   const mem = Object.fromEntries(STORES.map(s => [s, new Map()])); let db = null;
-  if (typeof indexedDB !== 'undefined') try { db = await new Promise((ok, no) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => STORES.forEach(s => r.result.objectStoreNames.contains(s) || r.result.createObjectStore(s)); r.onblocked = () => no(new Error('open elsewhere')); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); } catch { }
+  if (typeof indexedDB !== 'undefined') {
+    try { db = await openOnce(name, 2500); } catch {
+      try { db = await openOnce(name, 2000); } catch { }
+    }
+  }
   if (!db) return { get: async (s, k) => mem[s].get(k), put: async (s, k, v) => { mem[s].set(k, v); }, del: async (s, k) => { mem[s].delete(k); }, all: async s => [...mem[s]], wipe: async () => STORES.forEach(s => mem[s].clear()), memory: true };
   const run = (s, mode, f) => new Promise((ok, no) => { const t = db.transaction(s, mode), r = f(t.objectStore(s)); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); });
   return {
