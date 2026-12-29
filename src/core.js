@@ -3,7 +3,7 @@ import { openDb } from './db.js';
 import * as E from './engine.js';
 import { K, SEEK_KEYS } from './facets.js';
 import { hex, unhex, b64, unb64, b64u, unb64u, rand, enc, dec, cat } from './bytes.js';
-import { pub, H, newSecret, topic, topicSeal } from './crypto.js';
+import { pub, H, newSecret, topic, topicSeal, seal as sealBox } from './crypto.js';
 import { pack, unpack, lite, mins, toMs, plain } from './light.js';
 import { Gossip, packQuestion, questionHash, doorId, doorTag } from './gossip.js';
 import { Board, RELAYS } from './board.js'; import * as Shelf from './shelf.js'; import { CITIES } from './cities.js'; import * as P from './keep.js'; import { sentences } from './phrase.js';
@@ -11,7 +11,7 @@ import { Hub } from './rtc.js';
 import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import { packDuet, readDuet, bitsOn } from './duet.js';
 
-export const VERSION = 4, RELEASE = '4.0.1';
+export const VERSION = 4, RELEASE = '4.0.2';
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -88,6 +88,14 @@ function shelves() {
 // What is written on a wall also waits on the boards for a week, sealed with the door's key.
 function hang(r) { const d = S.doors.find(d => idOf(d) === r.d), name = d && 'wall:' + d.k; if (d && board) board.post('w' + r.i, topic(name), topicSeal(name, G.wireP(r)), Math.floor(toMs(r.at) / 1000) + 7 * 86400, [], true); }
 export const setFound = v => { S.set.found = v; persist('set'); shelve(); bump(); };
+const FEEDBACK_PK = unhex('1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26');
+export function sendFeedback(msg, by = '') {
+  const t = text(msg, 1200).trim(); if (!t || !board || !S.set.net) return false;
+  const b = (typeof document !== 'undefined' && (document.querySelector('meta[name="nekuno-build"]') || {}).content) || '';
+  const box = sealBox(newSecret(), FEEDBACK_PK, { t, by: text(by, 80).trim(), v: RELEASE, b, at: Date.now() });
+  board.post('fb-' + hex(rand(6)), topic('nekuno-feedback-v1'), box, Math.floor(Date.now() / 1000) + 14 * 86400);
+  return true;
+}
 export const myQr = () => 'nekuno:' + b64u(cat(Uint8Array.of(1), lite(myLight())));
 export function setMe(p) { Object.assign(S.me, p); persist('me'); publish(); bump(); }
 
