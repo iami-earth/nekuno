@@ -82,7 +82,7 @@ export async function shelve() {
   const before = S.flags.shelf || []; B.stand(Shelf.record.open(sk, l, r.value, d, names, Date.now() - S.flags.on < 9e5 ? 0 : 45000, before.filter(n => !names.includes(n)))); if (before.join() !== names.join()) { S.flags.shelf = names; persist('flags'); }
 }
 function shelves() {
-  if (!board || S.moved) return; const from = { id: '', stranger: 1 }, known = { id: '' }, l = sealed() ? [] : Shelf.reads(where_()).map(([n, limit]) => ({ x: Shelf.at(n), name: Shelf.NAME, limit, f: o => { if (Shelf.worked(o)) G.queue(from, [o.l]); } })); for (const d of S.doors) l.push({ x: topic('inside:' + d.k), name: 'inside:' + d.k, limit: 200, f: o => G.queue(known, [o.l]) }); board.read(l);
+  if (!board || S.moved) return; const from = { id: '', stranger: 1 }, known = { id: '' }, l = sealed() ? [] : [...Shelf.reads(where_()).map(([n, limit]) => ({ x: Shelf.at(n), name: Shelf.NAME, limit, f: o => { if (Shelf.worked(o)) G.queue(from, [o.l]); } })), { x: topic('room:all'), name: 'room:all', limit: 20, f: o => { if (o && o.l instanceof Uint8Array) G.queue(from, [o.l]); } }]; for (const d of S.doors) l.push({ x: topic('inside:' + d.k), name: 'inside:' + d.k, limit: 200, f: o => G.queue(known, [o.l]) }); board.read(l);
   board.hear(new Map(S.doors.map(d => { const name = 'wall:' + d.k; return [topic(name), { name, f: p => G.addPost(p) }]; })));
 }
 // What is written on a wall also waits on the boards for a week, sealed with the door's key.
