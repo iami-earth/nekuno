@@ -11,7 +11,7 @@ import { Hub } from './rtc.js';
 import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import { packDuet, readDuet, bitsOn } from './duet.js';
 
-export const VERSION = 4, RELEASE = '4.0.2';
+export const VERSION = 4, RELEASE = '4.0.3';
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };

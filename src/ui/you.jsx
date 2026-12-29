@@ -10,6 +10,9 @@ const openOrigin = () => sheet(() => <div class="col mid" style="gap:14px;text-a
 function tapSecret() { const now = Date.now(); secretN = now - secretAt < 2500 ? secretN + 1 : 1; secretAt = now; if (secretN >= 7) { secretN = 0; snd.ping(); buzz(16); openOrigin(); } }
 const buildId = () => (typeof document !== 'undefined' && (document.querySelector('meta[name="nekuno-build"]') || {}).content) || '';
 const CHANGES = [
+  ['4.0.3', '29 Dec 2026', [
+    'Android visitors can now install and get signed updates via Zapstore right beside the direct APK download.',
+  ]],
   ['4.0.2', '29 Dec 2026', [
     'GitHub and IamI.Earth links right on the home screen header and You tab once logged in.',
     'Encrypted in-app Suggestions and feedback box (sent end-to-end encrypted over relays with zero tracking, plus GitHub Issues and email).',
