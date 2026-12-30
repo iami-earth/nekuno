@@ -147,6 +147,7 @@ export async function shoot(cv, s, tick = () => { }) {
 }
 const b64of = async b => b64(new Uint8Array(await b.arrayBuffer()));
 export async function sendFile(blob, name, words, again) {
+  words = await K.briefText(words);
   if (native) { if (blob.type.startsWith('image/')) return call('shareImage', await b64of(blob), words); if (call('shareFile', await b64of(blob), name, blob.type, words) !== undefined) return; }
   const f = new File([blob], name, { type: blob.type }); try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: words }); return true; } } catch (e) { if (e && e.name === 'AbortError') return false; if (e && e.name === 'NotAllowedError' && !again) return ask('It\'s ready.', '', 'Send it', () => sendFile(blob, name, words, true)); } const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); toast('Saved. Send it to whoever should see it.', 3600); return true;
 }

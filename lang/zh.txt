@@ -3393,8 +3393,6 @@ Send the page itself, as a file
 把页面作为文件发送
 Whoever has this can enter, and can let others in. Share it with the people you mean.
 拿到它的人都能进来，也能让别人进来。请只分享给你想分享的人。
-The link carries everything after its # sign. Browsers never send that part to the website.
-链接里#号后面的部分装着一切。浏览器从不把那部分发给网站。
 iPhones and laptops can open Nek.uno from your phone when you're in the same place.
 当你们在同一个地方时，iPhone和笔记本电脑可以从你的手机打开Nek.uno。
 The app works on Android phones. {0}
@@ -11752,3 +11750,23 @@ Only pairs who both came for this are here.
 这里只有双方都为此而来的组合。
 See everybody with everybody
 看看每个人和每个人
+Your link is ready.
+你的链接好了。
+The link is a key. What it opens hangs sealed on the notice boards, and only the link can open it.
+链接就是钥匙。它打开的内容密封挂在公告板上，只有这个链接能打开。
+Any phone camera opens it. No signal in here? <0>Show the big one</0>
+任何手机相机都能打开。这里没信号？<0>显示大的那个</0>
+Opening it...
+正在打开……
+Nothing is hanging there any more. Ask for a new link.
+那里已经没有东西了。请对方再发一个链接。
+Nothing is hanging behind that link any more. Ask for a new one.
+这个链接后面已经没有东西了。请对方再发一个。
+Links are short now: ten letters after the #, for your profile, your doors and everything else you send. Their codes are easier to scan too.
+链接变短了：#后面只有十个字符，你的主页、你的门和你发送的一切都是这样。二维码也更容易扫了。
+A link to your profile always shows the newest you, and a link to your door stays the same.
+你主页的链接总是显示最新的你，你的门的链接也一直不变。
+The ten letters are a key. What they open hangs sealed on the notice boards, and only somebody with the link can open it.
+这十个字符是一把钥匙。它打开的内容密封挂在公告板上，只有拿到链接的人能打开。
+Without a network the old long link still works: it carries everything itself.
+没有网络时，以前的长链接仍然可用：所有内容都在链接里。

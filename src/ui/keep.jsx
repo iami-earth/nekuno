@@ -38,7 +38,7 @@ export async function squareIn(blobOrBytes) {
 export async function openBytes(b, blobHint) {
   const f = K.readFile(b); if (f) { goSeek({ ent: f.ent, file: f }); return true; }
   try {
-    const s = await squareIn(blobHint instanceof Blob && blobHint.type ? blobHint : new Blob([b], { type: mimeOf(b) })), r = s && K.readCode(s);
+    const s = await squareIn(blobHint instanceof Blob && blobHint.type ? blobHint : new Blob([b], { type: mimeOf(b) })), r = s && (K.readCode(s) || (K.lettersIn(s) && { kind: 'short' }));
     if (r && r.kind === 'me') { goSeek({ ent: r.ent }); return true; }
     if (r && r.kind === 'seed') { for (const [q, a, acc, w] of r.a || []) if (q < E.NQ && !K.S.me.ans[q]) K.answer(q, a, w, acc); toast('Those answers are part of your light now.'); return true; }
     if (s && window.__open && r) { window.__open('code', s); return true; }

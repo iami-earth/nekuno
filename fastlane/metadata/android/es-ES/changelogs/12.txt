@@ -1,0 +1,4 @@
+Nek.uno 7.3.0:
+* Enlaces cortos: diez letras detrás de la # para perfiles, puertas y todo lo que envías, con códigos más fáciles de escanear.
+* El enlace a tu perfil siempre muestra la versión más nueva, y el de una puerta no cambia.
+* Lo que abre un enlace cuelga sellado en los tablones. Solo lo abre quien tiene el enlace.

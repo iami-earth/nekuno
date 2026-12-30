@@ -48,7 +48,7 @@ Letters to people with an older version arrive as before: a reaction or a quote 
 ## New in 4.0
 
 * **Play first.** The first question is on the first page, over ten thousand lights. With every answer, the ones who'd say something else go dark. Name, year of birth and network come afterwards, and only for adults.
-* **Duets.** Dare a friend with a link of about 125 characters. They answer six questions and guess what you said, you guess back, and two creatures dance out how well you fit. No account on either side, and nothing passes through a server: everything is in the link.
+* **Duets.** Dare a friend with a short link. They answer six questions and guess what you said, you guess back, and two creatures dance out how well you fit. No account on either side. The link is a key to a sealed note on the boards, and without a network it carries everything itself.
 * **Films.** Every result can be sent as a picture or as an eight second vertical film with sound, drawn, scored and recorded on the device.
 * **Everyone with everyone.** Show the code of a door in a club, a class or at a dinner. Whoever scans it answers six questions and is inside, where everybody sees how well each two people fit, the closest pairs, the whole grid, who said what, and what makes this room different. Whoever comes in this way is seen only by the people behind that door until they choose otherwise.
 * **Constellations.** Drop the link to a door into a group chat. Everybody who comes in appears on one map: who belongs together, who fits everyone, who is one of a kind.
@@ -106,6 +106,7 @@ Simulated rank correlation against the full 252-question ground truth (`node tes
 ## How secrets stay secret (`src/veil.js`, `src/bond.js`, `src/gossip.js`)
 
 * **Private equality (`veil.js`, `bond.js`):** For *A secret yes*, *Secret cards*, and hidden answers, two devices run a Diffie-Hellman private equality test on `secp256k1` over fixed-size padded slot vectors. Both devices blind their slots with ephemeral scalars and exchange double-blinded points; only matching slots collide. Unmatched slots are indistinguishable from "no", "unseen", or "never dealt".
+* **Short links (`src/brief.js`):** `nek.uno/#` and ten letters. They stand for a sealed note on the notice boards: the letters go through scrypt and give both the place where the note hangs and the key that opens it, so a board sees neither what it says nor which link it belongs to. The letters are also a print of the key that signed the note, so nobody who has the link can hang something else in its place. The same profile or door always has the same letters, and its owner's phone keeps the note up to date. When no board can be reached, the link carries everything itself after the `#`, as before.
 * **Private Doors (`gossip.js`):** A Door is a random secret key shared via link (`#` fragment, never sent to any HTTP server). Each light carries four keyed marks; holders of the Door key recognize members while outsiders see random noise. Sealed lights are only transmitted after mutual cryptographic proof of Door membership.
 
 ## How letters forget their keys (`src/ratchet.js`)

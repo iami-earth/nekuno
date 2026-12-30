@@ -9,10 +9,10 @@ import { Gossip, packQuestion, questionHash, doorId, doorTag } from './gossip.js
 import { Board, RELAYS } from './board.js'; import * as Crowd from './crowd.js'; import * as Shelf from './shelf.js'; import { CITIES, km } from './cities.js'; import * as P from './keep.js'; import { sentences } from './phrase.js';
 import { Hub } from './rtc.js';
 import { Lan, Home, call, native, on as onNative } from './native.js';
-import { WEB } from './web.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
+import { WEB } from './web.js'; import * as Brief from './brief.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '7.2';
+export const VERSION = 7, RELEASE = '7.3';
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -23,7 +23,7 @@ export const hosted = typeof location !== 'undefined' && location.protocol === '
 export const S = {
   rev: 0, ready: false, me: blankMe(), people: new Map(), chats: {}, set: { sound: true, motion: !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches), jump: 8, practice: true, lan: true, net: true, found: true, hideIp: false, relays: null, notify: false, hotelPing: false, room: '', web: '' },
   potoo: { right: 0, total: 0, streak: 0, best: 0, log: [] }, nights: {}, skip: {}, nets: [], reads: {}, holds: [], best: null, notes: { read: 0 }, flags: {}, gift: null, peers: 0, boards: 0, awake: 0, lan: 0,
-  passed: {}, walk: {}, doors: [], veil: {}, decks: {}, jar: [], sent: {}, hunt: {}, intro: {}, drafts: {}, duets: {}, things: { dew: 0, used: 0, n: 0, bag: [], spare: [], wear: [], knit: {}, nights: [] }, lamps: [], wish: null, keys: noKeys(), memory: false, moved: null, safe: { boards: 0, friends: 0, at: 0 }, welcome: false,
+  passed: {}, walk: {}, doors: [], veil: {}, decks: {}, jar: [], sent: {}, hunt: {}, intro: {}, drafts: {}, duets: {}, things: { dew: 0, used: 0, n: 0, bag: [], spare: [], wear: [], knit: {}, nights: [] }, lamps: [], short: {}, wish: null, keys: noKeys(), memory: false, moved: null, safe: { boards: 0, friends: 0, at: 0 }, welcome: false,
 };
 let db, ent, D, dev, sk, pk, m, X, G, board, hub, lan, home, dirtyMatch = 1, lastCats = [];
 // The first time version 5 runs, what you did before counts too.
@@ -33,7 +33,7 @@ export const engine = () => m, self = () => X, gossip = () => G, network = () =>
 export const myId = () => hex(pk), pubKey = () => pk, forTests = () => sk;
 let asleep = false; const save = (k, v) => asleep ? Promise.resolve() : db.put('kv', k, v).catch(e => console.error('save', k, e)); const timers = {};
 const lazy = (k, f, ms = 400) => { clearTimeout(timers[k]); timers[k] = setTimeout(() => save(k, f()), ms); };
-const SAVED = ['me', 'chats', 'set', 'potoo', 'nights', 'skip', 'nets', 'reads', 'holds', 'notes', 'flags', 'passed', 'walk', 'doors', 'veil', 'decks', 'jar', 'sent', 'hunt', 'intro', 'drafts', 'duets', 'things', 'lamps', 'wish', 'keys'];
+const SAVED = ['me', 'chats', 'set', 'potoo', 'nights', 'skip', 'nets', 'reads', 'holds', 'notes', 'flags', 'passed', 'walk', 'doors', 'veil', 'decks', 'jar', 'sent', 'hunt', 'intro', 'drafts', 'duets', 'things', 'lamps', 'short', 'wish', 'keys'];
 // Half-written words stay on this phone until they are sent.
 export const draft = (k, v) => { if (v) S.drafts[k] = v; else delete S.drafts[k]; lazy('drafts', () => ({ ...S.drafts })); };
 export const persist = (...keys) => { changed(); for (const k of keys.length ? keys : SAVED) lazy(k, () => JSON.parse(JSON.stringify(S[k]))); };
@@ -77,7 +77,7 @@ const lit = {}; export function myLight(extra = {}) {
   if (o && o.key === key && Date.now() - o.at < 12 * 36e5) return o.b; const seq = Math.max(mins(), (S.flags.seq || 0) + 1); S.flags.seq = seq; persist('flags'); let b = pack(p, sk, seq); if (b.length > 1990) b = pack({ ...p, extra: {}, lesson: null }, sk, seq); lit[slot] = { key, at: Date.now(), b }; return b;
 }
 let pubTimer = null, lastPub = 0;
-export function publish(quiet) { if (!S.me.name || S.moved) return; clearTimeout(pubTimer); const go = () => { lastPub = Date.now(); call('setName', S.me.name); stow(); const b = myLight(); G.setMine(b, Array.from(X.post.mu), sealed()); shelveSoon(); if (hub) hub.setRooms(rooms()); }; Date.now() - lastPub > 8000 || quiet ? go() : pubTimer = setTimeout(go, 8000); }
+export function publish(quiet) { if (!S.me.name || S.moved) return; clearTimeout(pubTimer); const go = () => { lastPub = Date.now(); call('setName', S.me.name); stow(); renew(); const b = myLight(); G.setMine(b, Array.from(X.post.mu), sealed()); shelveSoon(); if (hub) hub.setRooms(rooms()); }; Date.now() - lastPub > 8000 || quiet ? go() : pubTimer = setTimeout(go, 8000); }
 /* ---------- the page behind the light ---------- */
 // The light has room for 160 bytes of each text, which is little in Chinese or Arabic. The page carries all of it.
 const short = t => { const b = new TextEncoder().encode(t || '').length; if (b < 161) return t; let o = ''; for (const c of t) { if (new TextEncoder().encode(o + c).length > 157) break; o += c; } return o + '…'; };
@@ -259,6 +259,32 @@ export const webBase = () => !native && !hosted && typeof location !== 'undefine
 export const omenLink = (n, i, s) => linkTo('nekuno:' + b64u(packOmen(n, i, s)));
 export const lightLink = b => linkTo('nekuno:' + b64u(cat(Uint8Array.of(1), lite(b))));
 export const linkTo = code => webBase() ? webBase() + '#' + code.replace(/^(?:nekuno|cocuyo):/, '') : '';
+/* ---------- short links (brief.js) ---------- */
+// What a long link stands for: a name that stays the same, and everything that fits in when length doesn't matter any more.
+function behind(link) {
+  const b = unb64u(link.slice(link.indexOf('#') + 1)); if (b[0] === 5) return null; /* the key to a whole light never leaves this way */ if (b[0] === 4) { const o = dec(b.subarray(1)); return { n: 'd' + hex(o.k), b }; }
+  if (b[0] === 1) { const u = unpack(b.subarray(1)), own_ = u.id === myId(), p = S.people.get(u.id), full = own_ ? myLight() : p && p.rec && p.rec.bytes; return { n: u.lamp ? 'l' + u.lamp.i : own_ ? 'me' : 'x' + hex(H('brief-of', b)).slice(0, 20), b: full ? cat(Uint8Array.of(1), full) : b }; }
+  return { n: 'x' + hex(H('brief-of', b)).slice(0, 20), b };
+}
+const LONG = /https?:\/\/[^\s#]+#[A-Za-z0-9_-]{24,}/g, print = b => hex(H('brief-of', b)).slice(0, 16), busy = new Map(), withLetters = (link, c) => link.slice(0, link.indexOf('#') + 1) + c, OURS = RELAYS[0];
+// Hangs it up and waits until it can be found: on our own board, or on two others. Resolves to the letters, or to nothing.
+function hangUp(n, b) {
+  const h = print(b), k = n + h; if (busy.has(k)) return busy.get(k); const p = (async () => {
+    const { c, ev } = await Brief.seal(sk, n, b, board.later('s' + n)), B = board, near = !B.list.includes(OURS); let yes = 0; return new Promise(f => { const t = setTimeout(() => f(''), 12000); B.leaf(n, ev, u => { if (!near && u !== OURS && ++yes < 2) return; clearTimeout(t); S.short[n] = { c, h, at: Date.now() }; const x = Object.keys(S.short).filter(i => i[0] === 'x'); for (const i of x.slice(0, -40)) delete S.short[i]; persist('short'); bump(); f(c); }); });
+  })().catch(e => { console.error('brief', e); return ''; }).finally(() => busy.delete(k)); busy.set(k, p); return p;
+}
+// The short form if it is already hanging there, or nothing. Never waits.
+export function briefNow(link) { if (!link || link.length < 40 || S.moved) return ''; try { const o = behind(link), r = o && S.short[o.n]; return r && Date.now() - r.at < 300 * 864e5 ? withLetters(link, r.c) : ''; } catch { return ''; } }
+// The short form, or the long one when no board can be reached in time.
+export async function brief(link, ms = 3500) {
+  if (!link || link.length < 40 || S.moved) return link; try { const o = behind(link), r = o && S.short[o.n], can = board && S.set.net; if (!o) return link; if (r && can && (r.h !== print(o.b) || Date.now() - r.at > 14 * 864e5)) hangUp(o.n, o.b); if (r) return withLetters(link, r.c); if (!can) return link; const c = await Promise.race([hangUp(o.n, o.b), new Promise(f => setTimeout(f, ms, ''))]); return c ? withLetters(link, c) : link; } catch (e) { console.error('brief', e); return link; }
+}
+export const briefText = async t => { for (const l of new Set(String(t).match(LONG) || [])) t = t.split(l).join(await brief(l)); return t; };
+// My profile and my doors change. Their links stay the same, so what hangs there is brought up to date.
+let renewT = null; function renew() { if (renewT || !Object.keys(S.short).length) return; renewT = setTimeout(() => { renewT = null; if (asleep || !board || !S.set.net || !S.me.name) return; const put_ = (n, b) => { const r = S.short[n]; if (r && (r.h !== print(b) || Date.now() - r.at > 14 * 864e5)) hangUp(n, b); }, l = myLight(); if (S.short.me && !unpack(l).lamp) put_('me', cat(Uint8Array.of(1), l)); for (const d of S.doors) if (S.short['d' + d.k]) put_('d' + d.k, unb64u(doorCode(d).slice(7))); }, 20000); }
+export const lettersIn = Brief.lettersIn;
+// What ten letters stand for, as a code this app can read. Nothing when the note is gone or nobody can be reached.
+export async function openBrief(c) { const o = (typeof window !== 'undefined' && window.__opts) || {}; if (o.net === false && !o.relays) return ''; const mineToo = S.set.relays && S.set.relays.length ? S.set.relays : [], b = await Brief.fetchBrief(c, o.relays || [OURS, ...mineToo, ...RELAYS]); return b ? 'nekuno:' + b64u(b) : ''; }
 const entropy = q => { let h = 0; for (let j = 0; j < 4; j++) { const p = m.P[q * 4 + j]; h -= p * Math.log(p + 1e-6); } return h; };
 
 /* ---------- duets: two people, the same six questions, one short link ---------- */
@@ -435,7 +461,7 @@ async function adopt(e, o, at, claim) {
 // The light lives on another device now, and this one starts with an empty page.
 export async function startOver() { asleep = true; if (board) board.stop(); if (hub) hub.stop(); await db.wipe(); lived(shed, 0); call('keep', ''); }
 export function extinguish() {
-  const b = pack({ name: '', ans: {}, gone: true }, sk, Math.max(mins(), S.flags.seq || 0) + 1), at = clock(), gone = own.map(s => P.slip(D, s.n, at, null)); G.relay({ k: 'lt', r: [b] }); if (gone.length) G.relay({ k: 'kc', o: 1, c: gone.map(P.wire) }); G.own = []; if (board) { board.take(Shelf.spot.open(sk, S.flags.shelf || undefined)); for (const d of S.doors) board.take(Shelf.spot.door(sk, d.k)); for (const id in S.flags.blobs || {}) board.take(blobSpot(id)); for (const r of board.r) if (r.up && r.kind === 'nostr') for (const s of gone) r.keep(s); board.forget(D); } clearTimeout(noteT); asleep = true;
+  const b = pack({ name: '', ans: {}, gone: true }, sk, Math.max(mins(), S.flags.seq || 0) + 1), at = clock(), gone = own.map(s => P.slip(D, s.n, at, null)); G.relay({ k: 'lt', r: [b] }); if (gone.length) G.relay({ k: 'kc', o: 1, c: gone.map(P.wire) }); G.own = []; if (board) { board.take(Shelf.spot.open(sk, S.flags.shelf || undefined)); for (const d of S.doors) board.take(Shelf.spot.door(sk, d.k)); for (const id in S.flags.blobs || {}) board.take(blobSpot(id)); for (const n in S.short) board.pluck(n, Brief.signer(sk, n), Brief.PLACE); for (const r of board.r) if (r.up && r.kind === 'nostr') for (const s of gone) r.keep(s); board.forget(D); } clearTimeout(noteT); asleep = true;
   return new Promise(f => setTimeout(async () => { if (board) board.stop(); if (hub) hub.stop(); const pic = await db.get('kv', 'pic').catch(() => null); if (pic && pic.uri) call('dropPicture', pic.uri); call('keep', ''); await db.wipe(); f(); }, 1500));
 }
 

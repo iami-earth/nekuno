@@ -10,6 +10,12 @@ const openOrigin = () => sheet(() => <div class="col mid" style="gap:14px;text-a
 function tapSecret() { const now = Date.now(); secretN = now - secretAt < 2500 ? secretN + 1 : 1; secretAt = now; if (secretN >= 7) { secretN = 0; snd.ping(); buzz(16); openOrigin(); } }
 const buildId = () => (typeof document !== 'undefined' && (document.querySelector('meta[name="nekuno-build"]') || {}).content) || '';
 const CHANGES = [
+  ['7.3', '30 Dec 2026', [
+    "Links are short now: ten letters after the #, for your profile, your doors and everything else you send. Their codes are easier to scan too.",
+    "A link to your profile always shows the newest you, and a link to your door stays the same.",
+    "The ten letters are a key. What they open hangs sealed on the notice boards, and only somebody with the link can open it.",
+    "Without a network the old long link still works: it carries everything itself.",
+  ]],
   ['7.2', '30 Dec 2026', [
     "Doors open with a code: show it on your phone, print the poster or send the link. Whoever scans it answers six questions and is inside.",
     "Everyone with everyone: behind a door you see how well each two people fit, the closest pairs, the whole grid, and the room through anybody's eyes.",

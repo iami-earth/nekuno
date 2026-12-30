@@ -4,7 +4,7 @@
 // Put a web server with https in front of it (see README.md in this folder) and add wss://your.address/board in Settings, Your own notice boards.
 import http from 'node:http'; import fs from 'node:fs'; import { WebSocketServer } from 'ws'; import { schnorr } from '@noble/curves/secp256k1.js'; import { sha256 } from '@noble/hashes/sha2.js';
 const env = process.env, PORT = +env.PORT || 3127, HOST = env.HOST || '127.0.0.1', STORE = env.STORE || './notes.jsonl', MAX = (+env.MAXMB || 80) * 1e6;
-const LIVE = 21077, KEPT = 4277, SHELF = 30078, GONE = 5, DAY = 86400, LONGEST = 100 * DAY, BIG = 128 * 1024;
+const LIVE = 21077, KEPT = 4277, SHELF = 30078, GONE = 5, DAY = 86400, LONGEST = 400 * DAY, BIG = 128 * 1024;
 const now = () => Math.floor(Date.now() / 1000), hx = (s, n) => typeof s === 'string' && s.length === n && /^[0-9a-f]+$/.test(s), unhex = s => Uint8Array.from(Buffer.from(s, 'hex')), tag = (e, k) => (e.tags.find(t => t[0] === k) || [])[1], xs = e => e.tags.filter(t => t[0] === 'x').map(t => t[1]);
 
 /* ----- the notes ----- */

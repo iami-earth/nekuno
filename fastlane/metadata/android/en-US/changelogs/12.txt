@@ -1,0 +1,4 @@
+Nek.uno 7.3.0:
+* Short links: ten letters after the # for profiles, doors and everything you send, with codes that are easier to scan.
+* A profile link always shows the newest version, and a door link stays the same.
+* What a link opens hangs sealed on the notice boards. Only somebody with the link can open it.

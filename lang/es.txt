@@ -3387,8 +3387,6 @@ Send the page itself, as a file
 Enviar la página como archivo
 Whoever has this can enter, and can let others in. Share it with the people you mean.
 Quien tenga esto podrá entrar y dejar pasar a más gente. Compártelo solo con quien quieras.
-The link carries everything after its # sign. Browsers never send that part to the website.
-El enlace lleva todo después del símbolo #. Los navegadores nunca envían esa parte al servidor.
 iPhones and laptops can open Nek.uno from your phone when you're in the same place.
 Los iPhone y ordenadores pueden abrir Nek.uno desde tu móvil cuando estáis en el mismo sitio.
 The app works on Android phones. {0}
@@ -11714,3 +11712,23 @@ Only pairs who both came for this are here.
 Aquí solo salen las parejas que han venido a esto a la vez.
 See everybody with everybody
 Ver a todo el mundo con todo el mundo
+Your link is ready.
+Tu enlace está listo.
+The link is a key. What it opens hangs sealed on the notice boards, and only the link can open it.
+El enlace es una llave. Lo que abre cuelga sellado en los tablones, y solo el enlace puede abrirlo.
+Any phone camera opens it. No signal in here? <0>Show the big one</0>
+Lo abre la cámara de cualquier móvil. ¿Aquí no hay cobertura? <0>Mostrar el grande</0>
+Opening it...
+Abriendo...
+Nothing is hanging there any more. Ask for a new link.
+Ahí ya no cuelga nada. Pide un enlace nuevo.
+Nothing is hanging behind that link any more. Ask for a new one.
+Detrás de ese enlace ya no cuelga nada. Pide uno nuevo.
+Links are short now: ten letters after the #, for your profile, your doors and everything else you send. Their codes are easier to scan too.
+Los enlaces ahora son cortos: diez letras detrás de la #, para tu perfil, tus puertas y todo lo que envías. Sus códigos también se escanean mejor.
+A link to your profile always shows the newest you, and a link to your door stays the same.
+El enlace a tu perfil siempre muestra tu versión más nueva, y el de tu puerta no cambia.
+The ten letters are a key. What they open hangs sealed on the notice boards, and only somebody with the link can open it.
+Las diez letras son una llave. Lo que abren cuelga sellado en los tablones, y solo lo abre quien tiene el enlace.
+Without a network the old long link still works: it carries everything itself.
+Sin conexión sigue valiendo el enlace largo de antes: lo lleva todo dentro.

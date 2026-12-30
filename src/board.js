@@ -25,7 +25,7 @@ class Nostr {
     ws.onmessage = e => {
       let m; try { m = JSON.parse(e.data); } catch { return; }
       if (m[0] === 'EVENT' && m[2]) { const ev = m[2]; if (ev.kind === KIND) { if (typeof ev.content !== 'string') return; const xs = (ev.tags || []).filter(t => t[0] === 'x').map(t => t[1]); if (xs.length) { if (ev.content.length > 40) try { this.b.found(xs, unb64(ev.content)); } catch { } return; } const s = fromEvent(ev); if (s) this.b.slip(s, this, true); return; } const x = ((ev.tags || []).find(t => t[0] === 'x') || [])[1]; if (x && typeof ev.content === 'string') { try { this.b.got(x, unb64(ev.content), ev.kind === KEPT); } catch { } } }
-      else if (m[0] === 'OK') { const w = this.sent.get(m[1]); this.sent.delete(m[1]); if (m[2] === false) this.refused = String(m[3]).slice(0, 80); else if (w) this.b.stored(this, w); }
+      else if (m[0] === 'OK') { const w = this.sent.get(m[1]); this.sent.delete(m[1]); if (m[2] === false) this.refused = String(m[3]).slice(0, 80); else if (w) this.b.stored(this, w); else this.b.landed(this, m[1]); }
       else if (m[0] === 'EOSE') { if (m[1] === 'k') this.b.swept(); else if (m[1][0] === 'f') this.b.looked(this, m[1].slice(1)); }
     };
   }
@@ -40,6 +40,7 @@ class Nostr {
   find(pid) { this.send(['REQ', 'f' + pid.slice(0, 32), { kinds: [KIND], authors: [pid], limit: 20 }]); } lose(pid) { this.send(['CLOSE', 'f' + pid.slice(0, 32)]); }
   keep(s) { const e = toEvent(s); this.sent.set(e.id, s); if (this.sent.size > 60) this.sent.delete(this.sent.keys().next().value); this.send(['EVENT', e]); }
   forget(D) { this.send(['EVENT', signed(D.ksk, 5, Array.from({ length: PARTS }, (_, n) => ['a', `${KIND}:${D.pid}:c${n}`]), '')]); }
+  leaf(e) { this.send(['EVENT', e]); }
   close() { this.dead = true; clearTimeout(this.rt); try { this.ws.close(); } catch { } }
 }
 const vint = n => { const l = []; do { let c = n % 128; n = Math.floor(n / 128); if (n) c |= 128; l.push(c); } while (n); return Uint8Array.from(l); }, str = x => { const b = te.encode(x); return cat(Uint8Array.of(b.length >> 8, b.length & 255), b); };
@@ -77,7 +78,7 @@ class Mqtt {
 }
 
 export class Board {
-  constructor({ relays = RELAYS, want = 6, since = 0, onMail = () => { }, onChange = () => { }, onPosted = () => { } } = {}) { Object.assign(this, { list: relays, want, since: Math.max(since, now() - 14 * 86400), onMail, onChange, onPosted }); this.sk = newSecret(); this.topics = new Map(); this.tags = []; this.seen = new Map(); this.r = []; this.out = new Map(); this.finds = new Map(); this.mine = null; this.stands = new Map(); this.dates = new Map(); this.shelves = []; this.walls = new Map(); this.wants = new Map(); }
+  constructor({ relays = RELAYS, want = 6, since = 0, onMail = () => { }, onChange = () => { }, onPosted = () => { } } = {}) { Object.assign(this, { list: relays, want, since: Math.max(since, now() - 14 * 86400), onMail, onChange, onPosted }); this.sk = newSecret(); this.topics = new Map(); this.tags = []; this.seen = new Map(); this.r = []; this.out = new Map(); this.finds = new Map(); this.mine = null; this.stands = new Map(); this.dates = new Map(); this.shelves = []; this.walls = new Map(); this.wants = new Map(); this.leaves = new Map(); }
   // Everyone starts from the same list in the same order, so any two phones share several boards. Dead ones are replaced from further down.
   start() { this.on = true; let i = 0; const add = () => { if (!this.on) return; while (i < this.list.length && this.r.filter(x => x.up).length + this.fresh() < this.want + 1) { const u = this.list[i++], x = u.startsWith('mqtt+') ? new Mqtt(u, this) : new Nostr(u, this); x.born = Date.now(); this.r.push(x); } if (i < this.list.length || !this.r.some(x => x.up)) this.tm = setTimeout(add, 5000); }; add(); }
   fresh() { return this.r.filter(x => !x.up && Date.now() - x.born < 10000).length; }
@@ -92,7 +93,11 @@ export class Board {
   raw(name, b) { const x = topic(name), once = {}; for (const r of this.r) if (r.up) r.pub(x, b, 0, false, once); } // already sealed
   // Letters wait here until every board has had them, also the boards that only come up later.
   post(id, tag, bytes, exp, did = [], wall = false) { const o = { tag, bytes, exp, wall, did: new Set(did) }; this.out.set(id, o); for (const r of this.r) this.drop(r, id, o); } drop(r, id, o) { if (!r.up || o.did.has(r.url)) return; if (o.exp < now()) return this.out.delete(id); o.did.add(r.url); r.pub(o.tag, o.bytes, o.exp, o.wall); this.onPosted(id, [...o.did]); }
-  risen(r) { for (const [id, o] of [...this.out]) this.drop(r, id, o); for (const s of this.stands.values()) this.place(s); this.changed(); }
+  risen(r) { for (const [id, o] of [...this.out]) this.drop(r, id, o); for (const s of this.stands.values()) this.place(s); for (const l of this.leaves.values()) this.hang(l, r); this.changed(); }
+  // What a short link stands for (brief.js): one note, on every relay. Whoever hung it hears which boards have taken it.
+  leaf(name, ev, f) { const l = { ev, f, did: new Set() }; this.leaves.delete(name); this.leaves.set(name, l); if (this.leaves.size > 40) this.leaves.delete(this.leaves.keys().next().value); for (const r of this.r) this.hang(l, r); } hang(l, r) { if (!r.up || !r.leaf || l.did.has(r.url)) return; l.did.add(r.url); r.leaf(l.ev); }
+  landed(r, id) { for (const l of this.leaves.values()) if (l.ev.id === id) return l.f && l.f(r.url); }
+  pluck(name, sk, d) { this.leaves.delete(name); for (const r of this.r) if (r.up && r.leaf) r.fall({ id: 's' + name, sk, d }); }
   /* ----- shelves ----- */
   stand(s) { const old = this.stands.get(s.id); if (old && old.key === s.key) return; s.did = new Set(s.had); this.stands.set(s.id, s); this.place(s); }
   place(s) { for (const r of this.r) if (r.up && !s.did.has(r.url) && (!s.half || this.half(s).includes(r))) { s.did.add(r.url); setTimeout(() => { if (this.stands.get(s.id) !== s) return; if (r.up) { r.stand(s); s.told && s.told(r.url); } else s.did.delete(r.url); }, s.wait ? s.wait * (.25 + .75 * Math.random()) : 0); } }
