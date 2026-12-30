@@ -12,7 +12,7 @@ import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '7.0';
+export const VERSION = 7, RELEASE = '7.0.1';
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -21,7 +21,7 @@ const blankMe = () => ({ name: '', born: 0, gender: 0, wants: 0, seek: [], city:
 // A page handed out by somebody's phone over Wi-Fi: it talks back to that phone directly.
 export const hosted = typeof location !== 'undefined' && location.protocol === 'http:' && location.pathname.startsWith('/app/');
 export const S = {
-  rev: 0, ready: false, me: blankMe(), people: new Map(), chats: {}, set: { sound: true, motion: !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches), jump: 8, practice: true, lan: true, net: true, found: true, hideIp: false, relays: null, notify: false, room: '', web: '' },
+  rev: 0, ready: false, me: blankMe(), people: new Map(), chats: {}, set: { sound: true, motion: !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches), jump: 8, practice: true, lan: true, net: true, found: true, hideIp: false, relays: null, notify: false, hotelPing: false, room: '', web: '' },
   potoo: { right: 0, total: 0, streak: 0, best: 0, log: [] }, nights: {}, skip: {}, nets: [], reads: {}, holds: [], best: null, notes: { read: 0 }, flags: {}, gift: null, peers: 0, boards: 0, awake: 0, lan: 0,
   passed: {}, walk: {}, doors: [], veil: {}, decks: {}, jar: [], sent: {}, hunt: {}, intro: {}, drafts: {}, duets: {}, things: { dew: 0, used: 0, n: 0, bag: [], spare: [], wear: [], knit: {}, nights: [] }, lamps: [], wish: null, keys: noKeys(), memory: false, moved: null, safe: { boards: 0, friends: 0, at: 0 }, welcome: false,
 };

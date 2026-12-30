@@ -11409,3 +11409,70 @@ draw: witch
 bruja
 draw: zebra
 cebra
+
+Someone just walked into {0}. Come over?
+Alguien acaba de entrar en {0}. ¿Te acercas?
+{0} people are now in {1}. Come over?
+Ahora hay {0} personas en {1}. ¿Te acercas?
+Someone is in Hotel Potoo
+Hay alguien en el Hotel Potoo
+Join them in {0}.
+Únete en {0}.
+Keep answering questions
+Sigue respondiendo preguntas
+{0} of {1} answered. Every answer sharpens who you find.
+{0} de {1} respondidas. Cada respuesta afina a quién encuentras.
+We will ping you when someone walks into the hotel.
+Te avisaremos cuando alguien entre en el hotel.
+Hotel ping turned off.
+Aviso del hotel desactivado.
+{0} live
+{0} dentro
+{0} in the hotel right now.
+{0} ahora mismo en el hotel.
+Quiet right now. Answering questions is still the fastest way to meet people.
+Tranquilo ahora mismo. Responder preguntas sigue siendo la forma más rápida de conocer gente.
+Hide empty rooms
+Ocultar salas vacías
+More rooms ({0} quiet right now)
+Más salas ({0} vacías ahora)
+Ping is on
+Aviso activado
+Ping me when someone walks in
+Avísame cuando entre alguien
+Your phone will alert you as soon as someone enters a room.
+Tu teléfono te avisará en cuanto alguien entre en una sala.
+Get a phone notification when a real person enters the hotel.
+Recibe una notificación en el teléfono cuando una persona real entre en el hotel.
+You invited {0} to your room.
+Has invitado a {0} a tu habitación.
+{0} invited you to their room.
+{0} te ha invitado a su habitación.
+Tap to step inside.
+Toca para entrar.
+Meet in a private room
+Quedar en una sala privada
+A new room only the two of you can find. Live.
+Una sala nueva que solo vosotros dos podéis encontrar. En directo.
+Invite to my room
+Invitar a mi habitación
+Bring them straight into your own room. Live.
+Tráele directamente a tu propia habitación. En directo.
+0 live
+0 dentro
+Quiet right now. Enter or turn on a ping for when someone arrives.
+Tranquilo ahora mismo. Entra o activa un aviso para cuando llegue alguien.
+Live rooms
+Salas en directo
+Questions
+Preguntas
+Every answer sharpens who you find.
+Cada respuesta afina a quién encuentras.
+{0} of {1} answered. {2}
+{0} de {1} respondidas. {2}
+Questions come first again: answering questions is front and centre on Home and Play, while live rooms stay quiet when nobody is inside.
+Las preguntas vuelven a estar primero: responder preguntas ocupa el lugar principal en Inicio y Jugar, y las salas en directo permanecen en segundo plano cuando no hay nadie dentro.
+Live headcount badges on every room before you enter, smart room funneling when few people are online, one-tap "Ping me when someone walks in" phone notifications, and chat invites to either your own room or a new private room for two.
+Contador de personas en directo en cada sala antes de entrar, agrupación inteligente cuando hay poca gente conectada, avisos al teléfono con un toque cuando entra alguien e invitaciones desde el chat tanto a tu propia habitación como a una sala privada nueva para dos.
+Fixed "Hold your light" to travel over ephemeral Nostr and MQTT boards as well as direct peer links.
+Se ha corregido «Mantén tu luz» para que viaje también por tablones efímeros de Nostr y MQTT además de enlaces directos.

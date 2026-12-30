@@ -11447,3 +11447,70 @@ draw: witch
 女巫/巫婆
 draw: zebra
 斑马
+
+Someone just walked into {0}. Come over?
+刚刚有人走进了{0}。要过来吗？
+{0} people are now in {1}. Come over?
+现在有 {0} 人在{1}。要过来吗？
+Someone is in Hotel Potoo
+波图旅馆里有人来了
+Join them in {0}.
+去{0}和大家碰面吧。
+Keep answering questions
+继续回答问题
+{0} of {1} answered. Every answer sharpens who you find.
+已回答 {0} / {1} 题。每个回答都会让匹配更精准。
+We will ping you when someone walks into the hotel.
+只要有人走进旅馆，我们就会通知你。
+Hotel ping turned off.
+旅馆来人提醒已关闭。
+{0} live
+{0} 人在线
+{0} in the hotel right now.
+现在旅馆里有 {0}。
+Quiet right now. Answering questions is still the fastest way to meet people.
+现在还很安静。回答问题依然是遇见同频之人的最快方式。
+Hide empty rooms
+收起空房间
+More rooms ({0} quiet right now)
+更多房间（{0} 间现在无人）
+Ping is on
+来人提醒已开启
+Ping me when someone walks in
+有人进来时提醒我
+Your phone will alert you as soon as someone enters a room.
+只要有人进入房间，手机就会立刻提醒你。
+Get a phone notification when a real person enters the hotel.
+当真人走进旅馆时，在手机上收到通知。
+You invited {0} to your room.
+你邀请了 {0} 来你的房间。
+{0} invited you to their room.
+{0} 邀请你去 TA 的房间。
+Tap to step inside.
+轻触即可进入。
+Meet in a private room
+在私密房间见面
+A new room only the two of you can find. Live.
+一间只有你们俩能找到的新房间。实时互动。
+Invite to my room
+邀请来我的房间
+Bring them straight into your own room. Live.
+直接带对方走进你自己的房间。实时互动。
+0 live
+0 人在线
+Quiet right now. Enter or turn on a ping for when someone arrives.
+现在很安静。可以进去看看，或开启来人提醒。
+Live rooms
+实时房间
+Questions
+问题
+Every answer sharpens who you find.
+每个回答都会让匹配更精准。
+{0} of {1} answered. {2}
+已回答 {0} / {1} 题。{2}
+Questions come first again: answering questions is front and centre on Home and Play, while live rooms stay quiet when nobody is inside.
+问题重新回到核心位置：回答问题成为首页和游玩页的重点，无人时实时房间保持安静退居后方。
+Live headcount badges on every room before you enter, smart room funneling when few people are online, one-tap "Ping me when someone walks in" phone notifications, and chat invites to either your own room or a new private room for two.
+进入前可先查看每个房间的实时人数，人少时自动收拢开放房间，一键开启“有人进来时提醒我”手机通知，并在聊天中直接邀请对方进入自己的房间或新建双人私密房间。
+Fixed "Hold your light" to travel over ephemeral Nostr and MQTT boards as well as direct peer links.
+修复了“按住你的光”，现在除点对点直连外也会通过临时 Nostr 与 MQTT 公告板同步。
