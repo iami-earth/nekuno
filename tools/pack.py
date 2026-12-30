@@ -1,6 +1,6 @@
 """Assembles the unsigned APK. usage: pack.py res <outdir>   |   pack.py apk <classes.dex> <out.apk>"""
 import sys, os, io; sys.path.insert(0, os.path.dirname(__file__)); from respack import *; from PIL import Image
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); PKG = 'app.nekuno'; VERSION = (5, '5.0'); D = {'density': 640}
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); PKG = 'app.nekuno'; VERSION = (7, '7.0'); D = {'density': 640}
 def webp(n, **k): b = io.BytesIO(); Image.open(f'{ROOT}/native/res/{n}.png').save(b, 'WEBP', **k); return b.getvalue()
 night = Color(0xff07211f)
 table, ids = arsc(PKG, [
@@ -16,8 +16,8 @@ if sys.argv[1] == 'res':
 P = 'android.permission.'; perm = lambda n, **k: ('uses-permission', {'name': P + n, **k}, []); feat = lambda n: ('uses-feature', {'name': n, 'required': False}, [])
 manifest = axml(('manifest', {'versionCode': VERSION[0], 'versionName': VERSION[1], '~package': PKG}, [
   ('uses-sdk', {'minSdkVersion': 26, 'targetSdkVersion': 35}, []),
-  *[perm(n) for n in ('INTERNET', 'ACCESS_NETWORK_STATE', 'ACCESS_WIFI_STATE', 'CHANGE_WIFI_MULTICAST_STATE', 'VIBRATE', 'CAMERA', 'POST_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED')],
-  *[feat(n) for n in ('android.hardware.camera', 'android.hardware.camera.autofocus', 'android.hardware.camera.flash', 'android.hardware.wifi', 'android.hardware.touchscreen')],
+  *[perm(n) for n in ('INTERNET', 'ACCESS_NETWORK_STATE', 'ACCESS_WIFI_STATE', 'CHANGE_WIFI_MULTICAST_STATE', 'VIBRATE', 'CAMERA', 'RECORD_AUDIO', 'MODIFY_AUDIO_SETTINGS', 'POST_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED')],
+  *[feat(n) for n in ('android.hardware.camera', 'android.hardware.camera.autofocus', 'android.hardware.camera.flash', 'android.hardware.microphone', 'android.hardware.wifi', 'android.hardware.touchscreen')],
   ('application', {'label': 'Nek.uno', 'icon': ids[('mipmap', 'ic_launcher')], 'roundIcon': ids[('mipmap', 'ic_launcher')], 'theme': ids[('style', 'Night')], 'allowBackup': True, 'fullBackupContent': ids[('xml', 'backup')], 'dataExtractionRules': ids[('xml', 'moving')], 'hasFragileUserData': True, 'hardwareAccelerated': True, 'supportsRtl': False, 'extractNativeLibs': False}, [
     ('activity', {'name': PKG + '.MainActivity', 'exported': True, 'launchMode': 2, 'screenOrientation': 1, 'windowSoftInputMode': Hex(0x10), 'configChanges': Hex(0x40007ff4)}, [
       ('intent-filter', {}, [('action', {'name': 'android.intent.action.MAIN'}, []), ('category', {'name': 'android.intent.category.LAUNCHER'}, [])]),

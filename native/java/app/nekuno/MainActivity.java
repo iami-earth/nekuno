@@ -21,7 +21,7 @@ import java.util.*;
 /** One full-screen web view that shows the pages packed inside the app. Nothing is loaded from the internet. */
 public class MainActivity extends Activity {
     static final String HOST = "nekuno.localhost", HOME = "https://" + HOST + "/index.html";
-    static final int ASK_CAMERA = 1, ASK_NOTIFY = 2, PICK = 3, SAVE = 4, PHOTO = 5;
+    static final int ASK_CAMERA = 1, ASK_NOTIFY = 2, PICK = 3, SAVE = 4, PHOTO = 5, ASK_MIC = 6;
     /** The only places a tap may lead to. They open in the real browser, never in here. */
     private static final List<String> OUT = Arrays.asList("github.com", "iami.earth", "nek.uno", "zapstore.dev");
     WebView web; private FrameLayout root; private Bridge bridge; private PermissionRequest camera; private boolean ready, away; private final List<String> waiting = new ArrayList<>(); private byte[] toSave; private String insets = "";
@@ -37,7 +37,7 @@ public class MainActivity extends Activity {
     }
 
     private boolean build() {
-        try { web = new WebView(this); } catch (RuntimeException e) { new AlertDialog.Builder(this).setTitle("Nek.uno needs Android System WebView").setMessage("Install or enable \"Android System WebView\", then open Nek.uno again.").setPositiveButton("OK", (d, x) -> finish()).setCancelable(false).show(); return false; }
+        try { web = new WebView(this); } catch (RuntimeException e) { new AlertDialog.Builder(this).setTitle(Say.t(this, "Nek.uno needs Android System WebView")).setMessage(Say.t(this, "Install or enable \"Android System WebView\", then open Nek.uno again.")).setPositiveButton("OK", (d, x) -> finish()).setCancelable(false).show(); return false; }
         ready = false; WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setGeolocationEnabled(false); s.setSupportZoom(false); s.setTextZoom(Math.min(130, Math.max(90, s.getTextZoom())));
         web.setBackgroundColor(0xFF07211F); web.setOverScrollMode(View.OVER_SCROLL_NEVER); web.setHapticFeedbackEnabled(false); web.setOnLongClickListener(v -> { WebView.HitTestResult h = web.getHitTestResult(); return h == null || h.getType() != WebView.HitTestResult.EDIT_TEXT_TYPE; });
         web.setWebViewClient(new WebViewClient() {
@@ -47,7 +47,8 @@ public class MainActivity extends Activity {
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { root.removeView(v); v.destroy(); web = null; build(); return true; }
         });
         web.setWebChromeClient(new WebChromeClient() {
-            @Override public void onPermissionRequest(PermissionRequest r) { ui.post(() -> { if (!HOST.equals(r.getOrigin().getHost()) || !Arrays.asList(r.getResources()).contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) { r.deny(); return; } if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE}); else { camera = r; requestPermissions(new String[]{Manifest.permission.CAMERA}, ASK_CAMERA); } }); }
+            // The camera for scanning a light, the microphone for a voice message. Nothing else, and only for our own page.
+            @Override public void onPermissionRequest(PermissionRequest r) { ui.post(() -> { List<String> l = Arrays.asList(r.getResources()); boolean mic = l.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE); String res = mic ? PermissionRequest.RESOURCE_AUDIO_CAPTURE : PermissionRequest.RESOURCE_VIDEO_CAPTURE, name = mic ? Manifest.permission.RECORD_AUDIO : Manifest.permission.CAMERA; if (!HOST.equals(r.getOrigin().getHost()) || l.size() != 1 || !l.contains(res)) { r.deny(); return; } if (checkSelfPermission(name) == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{res}); else { camera = r; requestPermissions(new String[]{name}, mic ? ASK_MIC : ASK_CAMERA); } }); }
         });
         web.addJavascriptInterface(bridge, "NekunoNative"); root.addView(web, new FrameLayout.LayoutParams(-1, -1)); web.loadUrl(HOME); return true;
     }
@@ -91,7 +92,7 @@ public class MainActivity extends Activity {
     @Override protected void onActivityResult(int code, int result, Intent data) {
         if (result != RESULT_OK || data == null || data.getData() == null) return; Uri u = data.getData(); if (code == PICK) read(u); else if (code == PHOTO) photo(u); else if (code == SAVE && toSave != null) { byte[] b = toSave; toSave = null; new Thread(() -> { try (OutputStream o = getContentResolver().openOutputStream(u)) { if (o != null) o.write(b); } catch (IOException | RuntimeException ignored) { } }).start(); }
     }
-    @Override public void onRequestPermissionsResult(int code, String[] names, int[] got) { if (code == ASK_CAMERA && camera != null) { PermissionRequest r = camera; camera = null; if (got.length > 0 && got[0] == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE}); else r.deny(); } }
+    @Override public void onRequestPermissionsResult(int code, String[] names, int[] got) { if ((code == ASK_CAMERA || code == ASK_MIC) && camera != null) { PermissionRequest r = camera; camera = null; if (got.length > 0 && got[0] == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{code == ASK_MIC ? PermissionRequest.RESOURCE_AUDIO_CAPTURE : PermissionRequest.RESOURCE_VIDEO_CAPTURE}); else r.deny(); } }
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); take(i); }
     @Override public void onBackPressed() { if (web == null || !ready) { super.onBackPressed(); return; } web.evaluateJavascript("!!(window.__back&&window.__back())", v -> { if (!"true".equals(v)) moveTaskToBack(true); }); }
 

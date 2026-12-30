@@ -26,6 +26,8 @@ const kinds = [], fl = []; let kind = '';
 for (const l of fs.readFileSync(`${dir}/flowers.txt`, 'utf8').split('\n')) { if (l.startsWith('# ')) { kind = l.slice(2).trim(); kinds.push(kind); continue; } if (!l.trim()) continue; const m = l.match(/^(\d+) (.+?) \| (.+)$/); if (!m) throw new Error('bad flower: ' + l); const l2 = {}; for (const z of m[3].trim().split(/\s+/)) { const k = z.slice(0, 3); if (!(k in FI)) throw new Error('bad facet ' + z); l2[FI[k]] = +z.slice(3); } fl.push([m[2].trim(), kinds.length - 1, +m[1], l2]); }
 if (fl.length > 256) throw new Error('too many flowers');
 // The words behind everybody's two sentences: five lists of exactly 256.
-const ph = {}; let pk = ''; for (const l of fs.readFileSync(`${dir}/phrase.txt`, 'utf8').split('\n')) { if (!l.trim() || l[0] === '#') continue; const m = l.match(/^\[(\w+)\]$/); if (m) { ph[pk = m[1]] = []; continue; } ph[pk].push(...(pk === 'place' ? l.split('|') : l.split(' '))); }
-for (const k in ph) if (ph[k].length !== 256 || new Set(ph[k].map(x => x.split(' ').pop())).size !== 256) throw new Error('phrase list ' + k); fs.writeFileSync(`${dir}/phrase.json`, JSON.stringify(ph));
- fs.writeFileSync(`${dir}/flowers.json`, JSON.stringify({ kinds, f: fl })); console.log(fl.length, 'flowers', kinds.length, 'kinds', fs.statSync(`${dir}/flowers.json`).size, 'bytes');
+for (const [from, to, last] of [['phrase.txt', 'phrase.json', 1], ['phrase.es.txt', 'phrase.es.json', 1], ['phrase.zh.txt', 'phrase.zh.json', 0]]) {
+  const ph = {}; let pk = ''; for (const l of fs.readFileSync(`${dir}/${from}`, 'utf8').split('\n')) { if (!l.trim() || l[0] === '#') continue; const m = l.match(/^\[(\w+)\]$/); if (m) { ph[pk = m[1]] = []; continue; } ph[pk].push(...(pk === 'place' ? l.split('|') : l.split(' '))); }
+  for (const k in ph) if (ph[k].length !== 256 || new Set(ph[k].map(x => last ? x.split(' ').pop() : x)).size !== 256) throw new Error(from + ' list ' + k); fs.writeFileSync(`${dir}/${to}`, JSON.stringify(ph));
+}
+fs.writeFileSync(`${dir}/flowers.json`, JSON.stringify({ kinds, f: fl })); console.log(fl.length, 'flowers', kinds.length, 'kinds', fs.statSync(`${dir}/flowers.json`).size, 'bytes');

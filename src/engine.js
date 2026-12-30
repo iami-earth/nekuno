@@ -7,15 +7,16 @@
 // answer is, how much it repeats other questions, and what kind of relationship A is looking for.
 import bank from './bank.json';
 import garden from './flowers.json';
-import { K, SEEK } from './facets.js';
+import { K, SEEK } from './facets.js'; import { texts } from './lang.js';
 
-export const Q = bank.q.map((q, i) => ({ id: i, text: q[0], priv: !!q[1], cat: bank.cats[q[2]], a: q[3].map(x => x[0]) }));
+const QT = texts('q'), FT = texts('f'); let qi = 0; const say = t => { const x = QT && QT[qi]; qi++; return x || t; }; // the same questions, in the reader's language
+export const Q = bank.q.map((q, i) => ({ id: i, text: say(q[0]), priv: !!q[1], cat: bank.cats[q[2]], a: q[3].map(x => say(x[0])) }));
 export const NQ = Q.length, M = 4;
 export const IMP = [0, 1, 10, 50, 250];             // doesn't matter, a little, matters, matters a lot, dealbreaker
 export const IMP_NAME = ["Doesn't matter", 'Matters a little', 'Matters', 'Matters a lot', 'A must'];
 const GAIN = 1.25, N0 = 24;
 // Night flowers: 160 short things to pick or walk past. Each pick nudges the same dials as an answer, only softer.
-export const KINDS = garden.kinds, FL = garden.f.map((f, i) => ({ id: i, text: f[0], kind: f[1] })), NF = FL.length;
+export const KINDS = garden.kinds, FL = garden.f.map((f, i) => ({ id: i, text: FT && FT[i] || f[0], kind: f[1] })), NF = FL.length;
 export const F0 = Float32Array.from(garden.f, f => f[2] / 100), FW = new Float32Array(NF * 24); garden.f.forEach((f, i) => { for (const k in f[3]) FW[i * 24 + +k] = f[3][k] * 1.15; });
 const FK = garden.f.map(f => Object.keys(f[3]).map(Number).sort((a, b) => a - b)), FN = Float32Array.from({ length: NF }, (_, i) => { let v = 0; for (let k = 0; k < 24; k++) v += FW[i * 24 + k] ** 2; return Math.sqrt(1 + .39 * v); });
 

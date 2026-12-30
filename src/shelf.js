@@ -8,9 +8,10 @@ export const LIFE = 30 * 86400, WORK = 16, DAY = 86400000, LOTS = 16, NAME = 'sh
 export const dayNo = (t = Date.now()) => Math.floor(t / DAY);
 const side = (mu, t) => { const g = rng(700 + t); let k = 0; for (let i = 0; i < 3; i++) { let s = 0; for (let j = 0; j < K; j++) s += mu[j] * gauss(g); k = k * 2 + (s > 0 ? 1 : 0); } return k; };
 const lot = pk => pk[7] % LOTS;
-// Where my light lies, and which shelves I read. The last one changes every day, so the swarm keeps mixing.
-export const mine = ({ pk, mu, n, land }) => ['all', 'lot:' + lot(pk), ...(land ? ['land:' + land] : []), ...(n >= 6 ? [0, 1].map(t => `kin:${t}:${side(mu, t)}`) : [])];
-export const reads = ({ pk, mu, n, land }, day = dayNo()) => [['all', 150], ['lot:' + (lot(pk) + day) % LOTS, 60], ...(land ? [['land:' + land, 120]] : []), ...(n >= 6 ? [0, 1].map(t => [`kin:${t}:${side(mu, t)}`, 90]) : [])];
+// Where my light lies, and which shelves I read. A light with a lantern in it also lies on the shelf of its city, or of the hotel, so whoever could come finds it.
+// The last one changes every day, so the swarm keeps mixing.
+export const mine = ({ pk, mu, n, land, lamp }) => ['all', 'lot:' + lot(pk), ...(lamp ? ['lamp:' + lamp] : []), ...(land ? ['land:' + land] : []), ...(n >= 6 ? [0, 1].map(t => `kin:${t}:${side(mu, t)}`) : [])];
+export const reads = ({ pk, mu, n, land, near }, day = dayNo()) => [['all', 150], ...(near || []).map(x => ['lamp:' + x, 40]), ['lot:' + (lot(pk) + day) % LOTS, 60], ...(land ? [['land:' + land, 120]] : []), ...(n >= 6 ? [0, 1].map(t => [`kin:${t}:${side(mu, t)}`, 90]) : [])];
 export const at = name => topic('shelf:' + name); const ALL = at('all');
 
 // A small piece of work goes with every light, about a second on a phone. One person never notices. Somebody who wants to put up a hundred thousand invented people does.

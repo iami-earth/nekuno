@@ -1,7 +1,7 @@
 // Pictures and texts made for sharing. Everything is drawn on the phone.
-import * as K from '../core.js'; import { bug, jungle } from '../art.js'; import { call, native, b64 } from '../core.js'; import { toast, nf } from './kit.jsx'; import { bouquet } from '../flora.js'; import qrcode from 'qrcode-generator'; import { picture } from './stage.jsx'; import { pages } from './file.jsx'; import { E } from '../core.js';
+import { lay } from '../lang.js'; import * as K from '../core.js'; import { bug, jungle } from '../art.js'; import { call, native, b64 } from '../core.js'; import { toast, nf } from './kit.jsx'; import { bouquet } from '../flora.js'; import qrcode from 'qrcode-generator'; import { picture } from './stage.jsx'; import { pages } from './file.jsx'; import { E } from '../core.js';
 const img = svg => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); });
-function lines(x, t, max) { const o = []; let c = ''; for (const w of t.split(' ')) { if (x.measureText(c + ' ' + w).width > max && c) { o.push(c); c = w; } else c = c ? c + ' ' + w : w; } o.push(c); return o; }
+const lines = (x, t, max) => lay(t, max, s => x.measureText(s).width);
 export async function draw(kind, d = {}) {
   await document.fonts.load("700 40px 'Swash'"); await document.fonts.load("700 40px 'Sansita'"); const W = 1080, H = 1350, c = document.createElement('canvas'), bg = document.createElement('canvas'); c.width = W; c.height = H; jungle(bg, 432, 540, { dpr: 2.5, floor: .66 }); const x = c.getContext('2d'); x.drawImage(bg, 0, 0, W, H);
   const text = (t, y, font, col, max = 940, lh = 1.05) => { x.font = font; x.fillStyle = col; x.textAlign = 'center'; const s = +font.match(/(\d+)px/)[1]; for (const l of lines(x, t, max)) { x.fillText(l, W / 2, y); y += s * lh; } return y; };

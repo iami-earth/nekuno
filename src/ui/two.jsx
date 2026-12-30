@@ -1,0 +1,41 @@
+import * as L10 from '../lang.js'; import { useS, useState, useEffect, useRef, useMemo, useShown, Bug, Potoo, Icon, Qr, Top, go, back, sheet, toast, snd, buzz, call, Chips } from './kit.jsx';
+import * as K from '../core.js'; import { kid, days, HATCH, EGG } from '../kid.js'; import * as O from '../omen.js'; import { awards } from '../awards.js'; import { Stage, Send } from './stage.jsx'; import { shareLink } from './give.jsx'; import { Name } from './duet.jsx'; import { rand } from '../bytes.js';
+const web = () => K.webBase() || 'https://nek.uno/', S_ = id => K.S.people.get(id);
+
+/* ---------- the little one ---------- */
+export const meAs = () => ({ id: K.myId(), n: K.S.me.name || 'You', v: Array.from(K.myDials()) }), asOne = id => { const p = S_(id); return p && { id, n: p.u.name, v: Array.from(K.cardOf(p).post.mu) }; };
+export function Little({ b, a }) { // a and b: { id, n, v }
+  const d = useMemo(() => { const x = a || meAs(); return { a: x, b, k: kid(x, b) }; }, []), t = d.k.traits.map(k => `Like ${k.of.n}, it ${k.does}.`).join(L10.gap); return <div class="page full play"><Stage kind="kid" d={d} label={`${d.k.n}, the little one of ${d.a.n} and ${d.b.n}. ${t}`}><button class="ic" aria-label="Close" onClick={e => { e.stopPropagation(); back(); }}><Icon n="x" /></button></Stage><div class="col acts on"><Send kind="kid" d={d} words={`${d.b.n}, we have to talk. This is ${d.k.n}. What would yours look like? ${web()}`} /></div></div>;
+}
+export const littleOf = id => { const b = asOne(id); if (b) go('little', { b }); };
+const EggArt = ({ n, size = 54 }) => <svg viewBox="0 0 60 70" width={size} height={size * 1.166} aria-hidden="true" style="flex:none" class={n > 1 ? 'wob' : ''}><path d="M30 6C46 6 54 30 54 43S44 66 30 66 6 56 6 43 14 6 30 6Z" fill="#FFF2D8" />{[[20, 26, 4], [38, 20, 3], [42, 38, 5], [24, 44, 6], [36, 54, 4], [14, 42, 3]].map(([x, y, r], i) => <circle cx={x} cy={y} r={r} fill={i % 2 ? '#FFB52E' : '#3CCBB6'} />)}{n > 2 && <path d="M8 38l8-6 6 8 8-9 7 9 8-7 7 6" fill="none" stroke="#24170C" stroke-width="2.600" stroke-linejoin="round" />}</svg>;
+// In a conversation: an egg first, then whoever was in it. It only ever grows.
+export function Egg({ id }) {
+  const S = useS(), c = S.chats[id], n = c ? days(c.msgs) : 0, two = useMemo(() => { const b = asOne(id); return b && kid(meAs(), b); }, [id, !!S_(id)]); if (!n || !two) return null; const hatched = n >= HATCH, key = 'egg' + id, first = hatched && !(S.flags.eggs || {})[id]; if (!hatched) return <button class="egg" onClick={() => sheet(() => <div class="col mid" style="gap:14px"><EggArt n={n} size={96} /><h2>{EGG[n - 1]}</h2><p class="dim">Every day on which both of you write something, it grows. Days without a word do nothing to it. {HATCH - n === 1 ? 'One more such day and it hatches.' : `${HATCH - n} more such days and it hatches.`}</p></div>)}><EggArt n={n} /><span><b>{EGG[n - 1]}</b><span class="dim small">{HATCH - n === 1 ? 'One more day with words from both of you.' : `${HATCH - n} more days with words from both of you.`}</span></span></button>;
+  return <button class="egg" key={key} onClick={() => { S.flags.eggs = { ...(S.flags.eggs || {}), [id]: 1 }; K.persist('flags'); K.bump(); littleOf(id); }}>{first ? <EggArt n={3} /> : <Bug v={two.v} id={two.id} n={60} size={40 + Math.min(26, n)} live wear={null} />}<span><b>{first ? 'It is hatching. Look!' : two.n}</b><span class="dim small">{first ? 'Touch the egg.' : `${n} days old. The little one of you two.`}</span></span></button>;
+}
+
+/* ---------- omens in two halves ---------- */
+export function Omen() {
+  const S = useS(), i = O.mine(K.myId(), K.nightNo()), send = () => { const f = () => { const s = rand(10); shareLink(`Potoo saw something about us, but only gave me the first half: "${O.first(i).replace(/,$/, '')}..." The other half opens on your phone.`, K.omenLink(S.me.name, i, s)); }; S.me.name ? f() : sheet(() => <Name then={f} />); };
+  return <div class="page"><Top t="" /><div class="col mid" style="gap:18px"><Potoo mood="smug" size={150} /><h1 style="font-size:36px">Potoo saw something.</h1><div class="torn"><p>{O.first(i)}</p></div><div class="torn low" aria-hidden="true"><p>and somebody else is holding the rest of this sentence right now.</p></div><p class="dim">That was your half. The other one only opens on somebody else's phone, and it is a different one for everybody you ask.</p><button class="btn wide" onClick={send}>Send the other half to somebody</button><p class="dim small">A new half every night. No account needed to open it.</p></div></div>;
+}
+export function Half({ o, fresh, keep }) { // on the phone of whoever got it
+  const S = useS(), [on, setOn] = useState(false), you = S.me.name || 'you', d = { a: O.first(o.i), b: O.second(o.j), who: `An omen for ${o.n} and ${you}` };
+  if (!on) return <div class="page full"><div class="col mid" style="gap:18px;padding-top:7vh"><Potoo mood="think" size={150} /><h1 style="font-size:34px">Potoo saw something about you and {o.n}.</h1><div class="torn"><p>{d.a}</p></div><p class="dim">{o.n} only knows this much. The other half is yours.</p><button class="btn wide" onClick={() => { snd.hoot(); buzz([20, 60, 20]); setOn(true); }}>Open my half</button>{!fresh && <button class="btn ghost sm" onClick={back}>Later</button>}</div></div>;
+  return <div class="page full play"><Stage kind="omen" d={d} label={`${d.a} ${d.b}`}>{!fresh && <button class="ic" aria-label="Close" onClick={e => { e.stopPropagation(); back(); }}><Icon n="x" /></button>}</Stage><div class="col acts on"><Send kind="omen" d={d} words={`${o.n}, here is the other half. ${d.a} ${d.b} ${web()}`} /><button class="btn soft wide" onClick={() => fresh ? keep() : go('omen')}>{fresh ? 'And what does the bird say about me?' : 'My own half for tonight'}</button></div></div>;
+}
+
+/* ---------- awards night ---------- */
+export function Awards({ k }) {
+  const S = useS(), door = S.doors.find(d => d.k === k), d = useMemo(() => door && ({ name: door.n, L: awards([meAs(), ...K.members(door).map(p => asOne(p.id))].slice(0, 24)) }), []); if (!d) return <div class="page"><Top t="" /></div>; const words = `The ${d.name.replace(/^the\s+/i, '')} awards:\n${d.L.map(p => `${p.n}: ${p.t}`).join('\n')}`;
+  return <div class="page full play"><Stage kind="awards" d={d} label={words}><button class="ic" aria-label="Close" onClick={e => { e.stopPropagation(); back(); }}><Icon n="x" /></button></Stage><div class="col acts on"><Send kind="awards" d={d} words={`${words}\n${web()}`} />{d.L.length > 7 && <button class="btn ghost sm" onClick={() => sheet(() => <div class="col gap8"><h2>All of them</h2>{d.L.map(p => <div class="item"><Bug v={p.v} id={p.id} n={60} size={46} /><div class="grow"><b class="t">{p.n}</b><p class="dim small">{p.t}</p></div></div>)}</div>)}>See all {d.L.length}</button>}</div></div>;
+}
+
+/* ---------- this seat is free ---------- */
+const SIGNS = ['This seat is free', 'Talk to me. I am friendly', 'Ask me anything', 'Two minutes, one question'];
+export function Seat() {
+  const S = useS(), [i, setI] = useState(0), shown = useShown(), ready = K.duetReady(), link = useMemo(() => ready ? K.linkTo(K.duetCode(K.duetPick())) || 'https://nek.uno/#' + K.duetCode(K.duetPick()).slice(7) : '', [ready]); useEffect(() => { if (!shown) return; call('keepOn', true); let lock; if (navigator.wakeLock) navigator.wakeLock.request('screen').then(x => { lock = x; }).catch(() => { }); return () => { call('keepOn', false); lock && lock.release(); }; }, [shown]);
+  if (!ready) return <div class="page"><Top t="" /><div class="col mid" style="padding-top:40px;gap:16px"><Potoo mood="think" size={130} /><h2>First Potoo needs six answers from you.</h2><button class="btn" onClick={() => go('ten')}>Answer six</button></div></div>;
+  return <div class="seat"><button class="ic" aria-label="Close" onClick={back}><Icon n="x" /></button><button class="says" onClick={() => { setI((i + 1) % SIGNS.length); snd.tap(); }} aria-label={`${SIGNS[i]}. Touch for another sentence.`}>{SIGNS[i]}</button><div class="row" style="gap:0;align-items:flex-end;justify-content:center;width:100%"><Bug v={K.self().post.mu} id={K.myId()} n={K.answered()} size={104} live /><div class="qr"><Qr text={link} size={224} /></div></div><p>Point your camera at it. Six questions, and we both know how well we fit.</p></div>;
+}

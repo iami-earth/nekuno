@@ -1,10 +1,10 @@
-import { useS, useState, useEffect, useRef, useMemo, useShown, Potoo, Icon, Top, back, go, swap, snd, buzz, nf, turn, hush, useGuard } from './kit.jsx';
+import * as L10 from '../lang.js'; import { useS, useState, useEffect, useRef, useMemo, useShown, Potoo, Icon, Top, back, go, swap, snd, buzz, nf, turn, hush, useGuard } from './kit.jsx';
 import * as K from '../core.js'; import { E } from '../core.js'; import * as W from '../words.js'; import { Foot, Leaf, useCount, pace } from './ask.jsx'; import { useSky, poke, Send, Stage } from './stage.jsx'; import { ExtLinks } from './marks.jsx';
 
 /* ---------- ten thousand lights ---------- */
 // An invented crowd, as varied as real people. Every answer puts out the lights of those who'd have said something else.
 const ADULTS = 5.9e9, round2 = n => { const k = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1)); return Math.round(n / k) * k; };
-export const world = chance => { const n = round2(chance * ADULTS); return n >= 1e6 ? `${n >= 1e7 ? Math.round(n / 1e6) : (n / 1e6).toFixed(1).replace('.0', '')} million` : nf(Math.max(1, n)); };
+export const world = chance => { const n = round2(chance * ADULTS); return n >= 1e6 ? L10.million(n) : nf(Math.max(1, n)); };
 const WEAK = typeof navigator !== 'undefined' && ((navigator.deviceMemory || 4) <= 2 || (navigator.hardwareConcurrency || 8) <= 3); /* fewer lights, same numbers */
 const crowds = {}; export function useCrowd(qs) { const k = qs.join(), [c, set] = useState(crowds[k] || null); useEffect(() => { if (crowds[k]) return set(crowds[k]); let on = true; const g = E.throng(K.engine(), qs, 10000, E.rng(77 + qs[0])), step = () => { const t = Date.now(); let r; do r = g.next(); while (!r.done && Date.now() - t < 10); if (!r.done) return on && setTimeout(step); crowds[k] = r.value; on && set(r.value); }; step(); return () => { on = false; }; }, [k]); return c; }
 function Roll({ to }) { const el = useRef(), at = useRef(to); useEffect(() => { const a = at.current, t0 = performance.now(); let raf; if (a === to) return; if (!K.S.set.motion) { at.current = to; el.current.textContent = nf(to); return; } const f = t => { const k = Math.min(1, (t - t0) / 1100), v = Math.round(a + (to - a) * (1 - Math.pow(1 - k, 3))); at.current = v; if (el.current) el.current.textContent = nf(v); if (k < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf); }, [to]); return <span ref={el}>{nf(at.current)}</span>; }

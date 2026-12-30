@@ -13,13 +13,13 @@ const openOnce = (name, ms) => new Promise((ok, no) => {
   } catch (e) { finish(no, e); }
 });
 export async function openDb(name = 'nekuno3') {
-  const mem = Object.fromEntries(STORES.map(s => [s, new Map()])); let db = null;
+  const mem = Object.fromEntries(STORES.map(s => [s, new Map()])); let db = null, stuck = false;
   if (typeof indexedDB !== 'undefined') {
     try { db = await openOnce(name, 2500); } catch {
-      try { db = await openOnce(name, 2000); } catch { }
+      try { db = await openOnce(name, 2000); } catch (e) { stuck = /timeout|elsewhere/.test(String(e && e.message)); }
     }
   }
-  if (!db) return { get: async (s, k) => mem[s].get(k), put: async (s, k, v) => { mem[s].set(k, v); }, del: async (s, k) => { mem[s].delete(k); }, all: async s => [...mem[s]], wipe: async () => STORES.forEach(s => mem[s].clear()), memory: true };
+  if (!db) return { get: async (s, k) => mem[s].get(k), put: async (s, k, v) => { mem[s].set(k, v); }, del: async (s, k) => { mem[s].delete(k); }, all: async s => [...mem[s]], wipe: async () => STORES.forEach(s => mem[s].clear()), memory: true, stuck };
   const run = (s, mode, f) => new Promise((ok, no) => { const t = db.transaction(s, mode), r = f(t.objectStore(s)); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); });
   return {
     get: (s, k) => run(s, 'readonly', o => o.get(k)), put: (s, k, v) => run(s, 'readwrite', o => o.put(v, k)), del: (s, k) => run(s, 'readwrite', o => o.delete(k)),

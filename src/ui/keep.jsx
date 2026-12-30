@@ -1,6 +1,7 @@
 // Never losing your light: the two sentences, the picture, moving to another phone, and coming back.
-import { useS, useState, useEffect, useRef, useMemo, Top, Icon, Qr, Bug, Potoo, go, swap, back, N, toast, snd, buzz, call, native, ask, nf, ago, device } from './kit.jsx';
-import * as K from '../core.js'; import { E, b64 } from '../core.js'; import { read, sentences, WHAT } from '../phrase.js'; import { keepsake } from './cards.js'; import { species } from '../art.js'; import jsQR from 'jsqr';
+import * as L10 from '../lang.js'; import { useS, useState, useEffect, useRef, useMemo, Top, Icon, Qr, Bug, Potoo, go, swap, back, N, toast, snd, buzz, call, native, ask, nf, ago, device } from './kit.jsx';
+import * as K from '../core.js'; import { E, b64 } from '../core.js'; import { read, sentences, mend } from '../phrase.js'; import { keepsake } from './cards.js'; import { species } from '../art.js'; import jsQR from 'jsqr';
+const WHAT = { num: 'a number', adj: 'a word like "sleepy"', who: 'who it is about', verb: 'what they do', thing: 'a thing', place: 'where or when' };
 
 /* ---------- pictures and files ---------- */
 const mimeOf = b => b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png' : b[0] === 0x52 && b[1] === 0x49 ? 'image/webp' : 'image/jpeg';
@@ -78,7 +79,7 @@ export function Last({ done }) {
 }
 // You, never lost: where the copies are, the sentences, and the way to another phone.
 export function Safe() {
-  const S = useS(), [show, setShow] = useState(false), [busy, setBusy] = useState(false), s = S.safe, w = [s.boards && `${s.boards} notice ${s.boards === 1 ? 'board' : 'boards'}`, s.friends && `${s.friends} ${s.friends === 1 ? 'phone' : 'phones'} you met`, S.flags.pic && 'a picture you saved'].filter(Boolean), say = w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1] : w[0];
+  const S = useS(), [show, setShow] = useState(false), [busy, setBusy] = useState(false), s = S.safe, w = [s.boards && `${s.boards} notice ${s.boards === 1 ? 'board' : 'boards'}`, s.friends && `${s.friends} ${s.friends === 1 ? 'phone' : 'phones'} you met`, S.flags.pic && 'a picture you saved'].filter(Boolean), say = L10.list(w);
   return <div class="page"><Top t="" /><div class="col" style="gap:20px"><h1 style="font-size:36px">Never lose your light</h1>
     <div class="panel lit"><h3>{w.length ? `Copies are on ${say}.` : S.boards || S.peers ? 'Writing the first copy...' : "No copy anywhere yet. You're offline."}</h3><p class="dim small" style="margin-top:5px">{w.length ? `Last written down ${ago(s.at)}. They are sealed: whoever holds one sees only noise, and only your two sentences open it.` : 'As soon as there is a connection, Nek.uno leaves sealed copies with volunteers and with the phones you meet.'}</p></div>
     <div class="col gap8"><h2>Two sentences open everything</h2><p class="dim small">Delete the app, drop the {device} in a lake, change to another one: say these there and you're back.</p>{show ? <Lines /> : <button class="lines2 shut" onClick={() => { setShow(true); snd.tap(); }}><b>Tap to see them</b><span class="dim small">Make sure nobody is looking over your shoulder.</span></button>}
@@ -91,9 +92,9 @@ export function Move() { const S = useS(), q = useMemo(() => { const c = K.myCod
 
 /* ---------- coming back ---------- */
 function Type({ onEnt }) {
-  const [t, setT] = useState(''), r = useMemo(() => read(t), [t]), put = w => { setT(r.stuck ? t.replace(new RegExp(r.stuck + '(?=[^a-z0-9]*$|\\b)', 'i'), w).replace(/([a-z])$/i, '$1 ') : t + w + ' '); snd.tap(); };
+  const [t, setT] = useState(''), r = useMemo(() => read(t), [t]), put = w => { setT(mend(t, r, w)); snd.tap(); };
   return <div class="col gap8"><textarea rows={4} value={t} placeholder="Six talkative pigeons blame a sandy spoon at the picnic. ..." ref={e => e && e.setAttribute('autocorrect', 'off')} autocapitalize="sentences" autocomplete="off" spellcheck={false} onInput={e => setT(e.currentTarget.value)} style="font-size:18px" /><div class="beads" aria-hidden="true">{Array.from({ length: r.of }, (_, i) => <i class={i < r.got ? 'on' : ''} />)}</div>
-    {r.ent ? <button class="btn wide" onClick={() => onEnt(r.ent)}>Look for my light</button> : r.stuck && r.hints.length ? <div class="col gap6"><p class="dim small">Did you mean</p><div class="chips">{r.hints.map(w => <button class="chip" onClick={() => put(w)}>{w}</button>)}</div></div> : r.got === r.of ? <p class="mango small">One word isn't right.{r.wrong.length ? ` Look again at: ${r.wrong.join(', ')}.` : ' Compare them with your note, word by word.'}</p> : r.stuck ? <p class="mango small">I don't know "{r.stuck}". Here goes {WHAT[r.kind]}.</p> : t ? <p class="dim small">{r.of - r.got} words to go. Next: {WHAT[r.kind]}.</p> : null}</div>;
+    {r.ent ? <button class="btn wide" onClick={() => onEnt(r.ent)}>Look for my light</button> : r.hints.length ? <div class="col gap6"><p class="dim small">Did you mean</p><div class="chips">{r.hints.map(w => <button class="chip" onClick={() => put(w)}>{w}</button>)}</div></div> : r.got === r.of ? <p class="mango small">One word isn't right.{r.wrong.length ? ` Look again at: ${r.wrong.join(L10.comma)}.` : ' Compare them with your note, word by word.'}</p> : r.stuck ? <p class="mango small">I don't know "{r.stuck}". Here goes {WHAT[r.kind]}.</p> : t ? <p class="dim small">{r.of - r.got} words to go. Next: {WHAT[r.kind]}.</p> : null}</div>;
 }
 export function Return({ onSeed }) {
   useS(); const [reading, setReading] = useState(false);

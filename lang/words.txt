@@ -1,0 +1,178 @@
+# Short texts that look like code but are read by people. "file.js: text" counts only in that file.
+hotel.js: {0}'s room
+hotel.js: Someone
+words.js: ...what.
+bond.jsx: you'd both say yes to falling in love
+bond.jsx: you'd both say yes to something light and warm
+bond.jsx: you both want to be real friends
+bond.jsx: you'd both make something together
+bond.jsx: you'd both go somewhere together
+bond.jsx: secret cards
+bond.jsx: someone
+bond.jsx: what you see in them
+bond.jsx: a bouquet
+bond.jsx: a copy
+bond.jsx: a letter
+check.jsx: place
+check.jsx: places
+check.jsx: phone
+check.jsx: phones
+check.jsx: computer
+check.jsx: {0} on {1}
+check.jsx: works
+check.jsx: PROBLEM
+check.jsx: unknown
+doors.jsx: the key to {0}
+doors.jsx: you
+film.js: is
+film.js: are
+film.js: {0} and {1}
+film.js: 1 in {0}
+film.js: and {0} more
+hotel.jsx: {0} wins
+hotel.jsx: {0} and {1} more
+keep.jsx: board
+keep.jsx: boards
+keep.jsx: {0} notice {1}
+keep.jsx: a picture you saved
+keep.jsx: conversation
+keep.jsx: conversations
+keep.jsx: {0} and
+kit.jsx: {0} h ago
+kit.jsx: yesterday
+kit.jsx: just now
+kit.jsx: phone
+kit.jsx: computer
+lamps.jsx: in {0} min
+lamps.jsx: in {0} h
+lamps.jsx: in {0} days
+lamps.jsx: person asks
+lamps.jsx: people ask
+lamps.jsx: {0} people
+lamps.jsx: in Hotel Potoo
+rings.jsx: ten times as often as
+rings.jsx: twice as often as
+rings.jsx: more often than
+roof.js: the Chatham Islands
+roof.js: the Azores and Cape Verde
+roof.js: the Marquesas
+room.js: ha
+swarm.jsx: 2,000 km
+walk.jsx: a bouquet
+wardrobe.jsx: a friend
+web.jsx: your browser
+- web.jsx: here
+you.jsx: photo
+you.jsx: photos
+you.jsx: section
+you.jsx: sections
+you.jsx: cocoon is
+you.jsx: cocoons are
+you.jsx: {0} {1} waiting
+you.jsx: fit {0}+
+you.jsx: odd {0}+
+you.jsx: age {0} to {1}
+you.jsx: my city
+you.jsx: within {0} km
+you.jsx: {0} dials
+you.jsx: {0} answers
+you.jsx: 8 seconds
+you.jsx: 15 seconds
+# Looks like a text, but is code or a name.
+- English
+- Português
+- Français
+- Bahasa Indonesia
+- Русский
+- Deutsch
+- Italiano
+- Türkçe
+- Tiếng Việt
+- Polski
+- Nederlands
+- Українська
+- Filipino
+- Bahasa Melayu
+- Română
+- Ελληνικά
+- Čeština
+- Svenska
+- Magyar
+- Català
+- Kiswahili
+- Español
+- Byte
+- Swash
+- Aleg
+- Sansita
+- Chrome
+- Safari
+- Firefox
+- GitHub
+- Zapstore
+- Files
+- IamI.Earth
+- Nek.uno
+- Pyrophorus incognitus
+- Pyrophorus {0} var. {1}
+- omen|{0}|{1}
+- omen|{0}
+- other|{0}|{1}
+- UID:{0}@nek.uno
+- I'm here.
+- Language / Idioma / 语言
+- EN
+- ES
+- 中文
+- omen|{0}|
+ask.jsx: person
+ask.jsx: people
+home.jsx: second
+home.jsx: seconds
+hotel.jsx: wish
+hotel.jsx: wishes
+keep.jsx: phone
+keep.jsx: phones
+lamps.jsx: is
+lamps.jsx: are
+lamps.jsx: morning
+lamps.jsx: afternoon
+lamps.jsx: evening
+lamps.jsx: now
+person.jsx: them
+talk.jsx: phone
+you.jsx: thing
+you.jsx: things
+core.js: people up to 30
+core.js: people over 30
+core.js: women
+core.js: men
+keep.jsx: a number
+keep.jsx: a word like "sleepy"
+keep.jsx: who it is about
+keep.jsx: what they do
+keep.jsx: a thing
+keep.jsx: where or when
+swarm.jsx: 150 km
+swarm.jsx: 500 km
+start.jsx: in Hotel Potoo
+decks.js: babysitting
+decks.js: homebirds
+decks.js: improvisers
+decks.js: planners
+decks.js: diplomats
+decks.js: skeptics
+decks.js: mystics
+decks.js: rule-breakers
+decks.js: daydreamers
+decks.js: savers
+decks.js: spenders
+decks.js: nest-builders
+decks.js: pragmatists
+decks.js: idealists
+decks.js: co-pilots
+decks.js: captains
+decks.js: peacekeepers
+decks.js: morning
+decks.js: afternoon
+decks.js: evening

@@ -1,7 +1,17 @@
 import sys, time, subprocess, json, os
 from playwright.sync_api import sync_playwright, Page, Locator
 # Pages stay alive under the one you see, so every selector means: the one that is on the screen.
-_see = lambda s: s if 'visible=' in s or s.startswith('nav') and '>>' not in s else s + ' >> visible=true'
+import re as _re
+# NEK=zh python3 test/small.py runs the same walk in Chinese: the English texts in the selectors are looked up in lang/zh.txt first.
+LANG = os.environ.get('NEK', ''); _words = {}
+if LANG:
+    _l = [x for x in open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lang', LANG + '.txt'), encoding='utf-8').read().split('\n') if x and not x.startswith('#')]; _bare = lambda x: _re.sub(r'</?\d+>|^\s*\{\d+\}\s*|\s*\{\d+\}\s*$', '', x); _words = {_bare(a): _bare(b) for a, b in zip(_l[::2], _l[1::2])}
+def said(x):
+    if not LANG or x in _words: return _words.get(x, x)
+    near = sorted((k for k in _words if x.lower() in k.lower() and '{' not in k), key=len); return _words[near[0]] if near else x
+def _say(s): return s if not LANG else _re.sub(r'text="([^"]+)"|text=(?!["/])([^>\[]+?)(?=\s*(?:>>|$))|(aria-label|placeholder|has-text)(=|\()"([^"]+)"', lambda m: f'text="{said(m[1])}"' if m[1] else f'text={said(m[2])}' if m[2] else f'{m[3]}{m[4]}"{said(m[5])}"', s)
+_sees = lambda s: s if 'visible=' in s or s.startswith('nav') and '>>' not in s else s + ' >> visible=true'
+def _see(s): return _sees(_say(s))
 def _patch(n):
     f = getattr(Page, n)
     if not getattr(f, 'sees', 0): g = lambda self, sel, *a, **k: f(self, _see(sel), *a, **k); g.sees = 1; setattr(Page, n, g)
@@ -19,6 +29,7 @@ def boot(p, opts="{net:false}", w=W, h=H, **kw):
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--no-first-run','--disable-background-networking','--disable-sync','--disable-component-update','--autoplay-policy=no-user-gesture-required','--disable-features=WebRtcHideLocalIpsWithMdns']+kw.get('args',[]))
     return b
 def page(b, errs, opts="{net:false}", w=W, h=H, extra=''):
+    if LANG: opts = opts.rstrip()[:-1] + f",lang:'{LANG}'}}"
     c = b.new_context(viewport={'width':w,'height':h}, device_scale_factor=2, has_touch=True, is_mobile=True, permissions=['camera'] if extra=='cam' else [])
     pg = c.new_page(); pg.on('console', lambda m: errs.append(m.text[:300]) if m.type=='error' else None); pg.on('pageerror', lambda e: errs.append('PAGEERROR '+str(e)[:400]))
     pg.add_init_script(f"window.__opts={opts}"); pg.goto('http://localhost:8124/index.html'); pg.wait_for_selector('.ans, .btn'); return pg

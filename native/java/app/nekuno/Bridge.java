@@ -22,9 +22,10 @@ final class Bridge implements LanMesh.Listener {
     private final MainActivity a; private LanMesh lan; private WifiManager.MulticastLock lock; private ApkServer server; private boolean wantLan; private String served;
     Bridge(MainActivity a) { this.a = a; }
 
-    @JavascriptInterface public String version() { return "5.0"; }
+    @JavascriptInterface public String version() { return "7.0"; }
     /** A number that stays the same on this phone, also after the app was removed and installed again. Never leaves the phone as it is. */
     @JavascriptInterface @SuppressWarnings("HardwareIds") public String device() { String s = android.provider.Settings.Secure.getString(a.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID); return s == null ? "" : s; }
+    @JavascriptInterface public void lang(String l) { a.getSharedPreferences("nekuno", 0).edit().putString("lang", Say.known(l)).apply(); }
     @JavascriptInterface public void ready() { a.pageReady(); }
     @JavascriptInterface public void keepOn(boolean on) { a.ui.post(() -> { if (on) a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else a.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }); }
     @JavascriptInterface public void vibrate(String pattern) {
@@ -63,7 +64,7 @@ final class Bridge implements LanMesh.Listener {
     private File put(String name, byte[] b) throws IOException { File d = new File(a.getCacheDir(), "share"); if (!d.isDirectory() && !d.mkdirs()) throw new IOException("no room"); File f = new File(d, name); try (FileOutputStream o = new FileOutputStream(f)) { o.write(b); } return f; }
     private void share(File f, String type, String text) { Uri u = Uri.parse("content://app.nekuno.share/" + f.getName()); Intent i = new Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); i.setClipData(ClipData.newRawUri("", u)); if (text != null && !text.isEmpty()) i.putExtra(Intent.EXTRA_TEXT, text); start(i); }
     private void start(Intent i) { a.ui.post(() -> { try { a.startActivity(Intent.createChooser(i, null)); } catch (RuntimeException e) { say("No app can take that."); } }); }
-    private void say(String s) { a.ui.post(() -> android.widget.Toast.makeText(a, s, android.widget.Toast.LENGTH_LONG).show()); }
+    private void say(String s) { a.ui.post(() -> android.widget.Toast.makeText(a, Say.t(a, s), android.widget.Toast.LENGTH_LONG).show()); }
     @JavascriptInterface public void shareText(String t) { start(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t)); }
     @JavascriptInterface public void shareImage(String jpg, String text) { new Thread(() -> { try { share(put("nekuno-" + System.currentTimeMillis() % 100000 + ".jpg", Base64.decode(jpg, Base64.NO_WRAP)), "image/jpeg", text); } catch (IOException | RuntimeException e) { say("The picture could not be made."); } }).start(); }
     /** A film, or anything else that was made on this phone. Older ones are cleared away first. */

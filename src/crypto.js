@@ -28,9 +28,21 @@ export function open(sk, box) {
     const pad = chacha20poly1305(kdf(cat(s1, shared(sk, from)), 'body'), Z).decrypt(box.subarray(80)); return { from, obj: dec(pad.subarray(2, 2 + (pad[0] << 8 | pad[1]))) };
   } catch { return null; }
 }
-// Encrypted, mutually authenticated channel between two phones (keys from both identities + both nonces).
-export function channel(sk, me, peer, nMe, nPeer) {
-  const first = hex(me) < hex(peer), k = kdf(shared(sk, peer), 'link', 64, first ? cat(nMe, nPeer) : cat(nPeer, nMe)), kt = first ? k.slice(0, 32) : k.slice(32), kr = first ? k.slice(32) : k.slice(0, 32); let nt = 0, nr = 0;
+// The same envelope with one more lock: a key of the recipient that is thrown away later (see ratchet.js). Its first four bytes travel inside, next to the sender's name, so boards can't tell which letters belong together.
+export function sealFresh(sk, to, key, obj) {
+  const e = newSecret(), s1 = shared(e, to), who = chacha20poly1305(kdf(s1, 'who2'), Z).encrypt(cat(pub(sk), key.subarray(0, 4))), body = enc(obj), size = Math.max(160, Math.ceil((body.length + 2) / 128) * 128), pad = new Uint8Array(size); pad[0] = body.length >> 8; pad[1] = body.length & 255; pad.set(body, 2);
+  return cat(pub(e), who, chacha20poly1305(kdf(cat(s1, shared(sk, to), shared(e, key)), 'body2'), Z).encrypt(pad));
+}
+// find(from, tag) gives the matching secret, or nothing when it has been thrown away already: then we know who wrote, but not what.
+export function openFresh(sk, box, find) {
+  try {
+    const e = box.subarray(0, 32), s1 = shared(sk, e), w = chacha20poly1305(kdf(s1, 'who2'), Z).decrypt(box.subarray(32, 84)), from = w.slice(0, 32), tag = hex(w.subarray(32)), s = find(hex(from), tag); if (!s) return { from, tag, lost: true };
+    const pad = chacha20poly1305(kdf(cat(s1, shared(sk, from), shared(s, e)), 'body2'), Z).decrypt(box.subarray(84)); return { from, tag, obj: dec(pad.subarray(2, 2 + (pad[0] << 8 | pad[1]))) };
+  } catch { return null; }
+}
+// Encrypted, mutually authenticated channel between two phones (keys from both identities + both nonces, and two keys made for this one meeting).
+export function channel(sk, me, peer, nMe, nPeer, once = new Uint8Array(0)) {
+  const first = hex(me) < hex(peer), k = kdf(cat(shared(sk, peer), once), 'link', 64, first ? cat(nMe, nPeer) : cat(nPeer, nMe)), kt = first ? k.slice(0, 32) : k.slice(32), kr = first ? k.slice(32) : k.slice(0, 32); let nt = 0, nr = 0;
   const n = c => { const b = new Uint8Array(12); new DataView(b.buffer).setUint32(8, c); return b; };
   return { seal: obj => chacha20poly1305(kt, n(nt++)).encrypt(enc(obj)), open: b => dec(chacha20poly1305(kr, n(nr++)).decrypt(b)) };
 }

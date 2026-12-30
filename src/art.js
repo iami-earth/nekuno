@@ -1,5 +1,5 @@
 // All artwork is drawn by code: nothing to download, and every creature is one of a kind.
-import { FACETS, FI, K } from './facets.js';
+import { named } from './lang.js'; import { FACETS, FI, K } from './facets.js';
 import { rng } from './engine.js'; import { dress, thing } from './things.js';
 
 export const C = { night: '#07211F', deep: '#041614', selva: '#0D3A32', leaf: '#17594A', hoja: '#2E8B6A', mango: '#FFB52E', guava: '#FF5F6D', orchid: '#B9A1FF', coco: '#FFF2D8', glow: '#F1FF8C', ink: '#2A1400' };
@@ -20,7 +20,7 @@ export const palette = v => Math.floor((Math.atan2(dotp(v, W2), dotp(v, W1)) + M
 // Your strongest dials name you: "Blunt Daydreamer", Pyrophorus nubivaga var. directa.
 export function species(v) {
   const o = Array.from(v, (x, k) => [Math.abs(x), k, x > 0 ? 1 : 0]).sort((a, b) => b[0] - a[0]); if (!o.length || o[0][0] < .05) return { name: 'Unhatched', latin: 'Pyrophorus incognitus', top: [] };
-  const [a, b, c] = o, f = x => FACETS[x[1]]; return { name: `${f(b)[3 + b[2]]} ${f(a)[5 + a[2]]}`, latin: `Pyrophorus ${f(a)[7 + a[2]]} var. ${f(b)[7 + b[2]]}`, top: o.slice(0, 5).map(x => ({ k: x[1], hi: x[2], v: x[0] })) };
+  const [a, b, c] = o, f = x => FACETS[x[1]]; return { name: named(f(b)[3 + b[2]], f(a)[5 + a[2]]), latin: `Pyrophorus ${f(a)[7 + a[2]]} var. ${f(b)[7 + b[2]]}`, top: o.slice(0, 5).map(x => ({ k: x[1], hi: x[2], v: x[0] })) };
 }
 // The rhythm of a light: 3 to 6 pulses, short or long, set by the strongest dials. Similar people blink alike.
 export function rhythm(v) { const o = Array.from(v, (x, k) => [Math.abs(x), k, x]).sort((a, b) => b[0] - a[0]).slice(0, 6), n = 3 + (o.length ? (o[0][1] + o[1][1]) % 4 : 0); return o.slice(0, n).map(x => x[2] > 0 ? (x[1] % 3 === 0 ? 420 : 260) : 110); }

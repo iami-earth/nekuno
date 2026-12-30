@@ -1,18 +1,18 @@
 // The app's brain: who you are, what you answered, everyone your phone knows, and how you fit together.
-import { openDb } from './db.js';
+import { openDb } from './db.js'; import { LANG } from './lang.js';
 import * as E from './engine.js';
 import { K, SEEK_KEYS } from './facets.js';
 import { hex, unhex, b64, unb64, b64u, unb64u, rand, enc, dec, cat } from './bytes.js';
 import { pub, H, newSecret, topic, topicSeal, seal as sealBox } from './crypto.js';
-import { pack, unpack, lite, mins, toMs, plain } from './light.js';
+import { pack, unpack, lite, mins, toMs, plain, PROMPTS } from './light.js';
 import { Gossip, packQuestion, questionHash, doorId, doorTag } from './gossip.js';
-import { Board, RELAYS } from './board.js'; import * as Shelf from './shelf.js'; import { CITIES } from './cities.js'; import * as P from './keep.js'; import { sentences } from './phrase.js';
+import { Board, RELAYS } from './board.js'; import * as Shelf from './shelf.js'; import { CITIES, km } from './cities.js'; import * as P from './keep.js'; import { sentences } from './phrase.js';
 import { Hub } from './rtc.js';
 import { Lan, Home, call, native, on as onNative } from './native.js';
-import { WEB } from './web.js'; import { packDuet, readDuet, bitsOn } from './duet.js';
-import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js';
+import { WEB } from './web.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
+import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 5, RELEASE = '5.0.2';
+export const VERSION = 7, RELEASE = '7.0';
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -23,7 +23,7 @@ export const hosted = typeof location !== 'undefined' && location.protocol === '
 export const S = {
   rev: 0, ready: false, me: blankMe(), people: new Map(), chats: {}, set: { sound: true, motion: !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches), jump: 8, practice: true, lan: true, net: true, found: true, hideIp: false, relays: null, notify: false, room: '', web: '' },
   potoo: { right: 0, total: 0, streak: 0, best: 0, log: [] }, nights: {}, skip: {}, nets: [], reads: {}, holds: [], best: null, notes: { read: 0 }, flags: {}, gift: null, peers: 0, boards: 0, awake: 0, lan: 0,
-  passed: {}, walk: {}, doors: [], veil: {}, decks: {}, jar: [], sent: {}, hunt: {}, intro: {}, drafts: {}, duets: {}, things: { dew: 0, used: 0, n: 0, bag: [], spare: [], wear: [], knit: {}, nights: [] }, memory: false, moved: null, safe: { boards: 0, friends: 0, at: 0 }, welcome: false,
+  passed: {}, walk: {}, doors: [], veil: {}, decks: {}, jar: [], sent: {}, hunt: {}, intro: {}, drafts: {}, duets: {}, things: { dew: 0, used: 0, n: 0, bag: [], spare: [], wear: [], knit: {}, nights: [] }, lamps: [], wish: null, keys: noKeys(), memory: false, moved: null, safe: { boards: 0, friends: 0, at: 0 }, welcome: false,
 };
 let db, ent, D, dev, sk, pk, m, X, G, board, hub, lan, home, dirtyMatch = 1, lastCats = [];
 // The first time version 5 runs, what you did before counts too.
@@ -33,7 +33,7 @@ export const engine = () => m, self = () => X, gossip = () => G, network = () =>
 export const myId = () => hex(pk), pubKey = () => pk, forTests = () => sk;
 let asleep = false; const save = (k, v) => asleep ? Promise.resolve() : db.put('kv', k, v).catch(e => console.error('save', k, e)); const timers = {};
 const lazy = (k, f, ms = 400) => { clearTimeout(timers[k]); timers[k] = setTimeout(() => save(k, f()), ms); };
-const SAVED = ['me', 'chats', 'set', 'potoo', 'nights', 'skip', 'nets', 'reads', 'holds', 'notes', 'flags', 'passed', 'walk', 'doors', 'veil', 'decks', 'jar', 'sent', 'hunt', 'intro', 'drafts', 'duets', 'things'];
+const SAVED = ['me', 'chats', 'set', 'potoo', 'nights', 'skip', 'nets', 'reads', 'holds', 'notes', 'flags', 'passed', 'walk', 'doors', 'veil', 'decks', 'jar', 'sent', 'hunt', 'intro', 'drafts', 'duets', 'things', 'lamps', 'wish', 'keys'];
 // Half-written words stay on this phone until they are sent.
 export const draft = (k, v) => { if (v) S.drafts[k] = v; else delete S.drafts[k]; lazy('drafts', () => ({ ...S.drafts })); };
 export const persist = (...keys) => { changed(); for (const k of keys.length ? keys : SAVED) lazy(k, () => JSON.parse(JSON.stringify(S[k]))); };
@@ -41,19 +41,21 @@ export const persist = (...keys) => { changed(); for (const k of keys.length ? k
 export const tryDisk = async () => { try { const x = Date.now(); await db.put('kv', 'try', x); return await db.get('kv', 'try') === x && !S.memory; } catch { return false; } };
 export const flush = () => Promise.all(SAVED.map(k => save(k, JSON.parse(JSON.stringify(S[k])))));
 
+// A small mark next to the database: somebody lives here. If the database doesn't open one day, nobody is taken for a newcomer.
+let shed = ''; const lived = (n, set) => { try { const k = 'nekuno-lit' + (n ? '-' + n : ''); if (set) localStorage.setItem(k, '1'); if (set === 0) localStorage.removeItem(k); return localStorage.getItem(k) === '1'; } catch { return false; } };
 export async function start({ dbName, relays, net = true } = {}) {
-  db = await openDb(dbName); S.memory = !!db.memory; ent = await db.get('kv', 'ent'); if (!ent && native) await comeback(); if (!ent) { ent = rand(12); await save('ent', ent); } D = P.derive(ent); S.moved = (await db.get('kv', 'moved')) || null; sk = S.moved ? newSecret() : D.sk; pk = pub(sk); const box = call('device'); dev = box ? digest('dev' + box) : await db.get('kv', 'dev'); if (!dev) { dev = hex(rand(8)); await save('dev', dev); } woke = Date.now();
+  shed = dbName; db = await openDb(dbName); if (db.stuck && lived(dbName)) throw new Error('drawer'); /* there is a light here, so don't pretend to be new */ S.memory = !!db.memory; ent = await db.get('kv', 'ent'); if (!ent && native) await comeback(); if (!ent) { ent = rand(12); await save('ent', ent); } D = P.derive(ent); S.moved = (await db.get('kv', 'moved')) || null; sk = S.moved ? newSecret() : D.sk; pk = pub(sk); const box = call('device'); dev = box ? digest('dev' + box) : await db.get('kv', 'dev'); if (!dev) { dev = hex(rand(8)); await save('dev', dev); } woke = Date.now();
   for (const k of SAVED) { const v = await db.get('kv', k); if (v !== undefined && v !== null && Array.isArray(v) === Array.isArray(S[k])) S[k] = Array.isArray(v) ? v : { ...S[k], ...v }; }
-  if (!S.flags.on) S.flags.l0 = 1; m = E.newModel(); rebuild();
+  if (!S.flags.on) S.flags.l0 = 1; else if (!S.memory) lived(dbName, 1); m = E.newModel(); rebuild();
   G = new Gossip({ sk, pk, version: VERSION, hooks: { accept: grown, wary: Shelf.wary(), vecOf: u => Object.keys(u.ans).length ? Array.from(E.infer(m, u.ans, picks(u)).mu) : new Array(K).fill(0) } }); G.setDoors(keys());
   for (const [id] of Object.entries(S.chats)) G.pinned.add(id); for (const id of S.flags.blocked || []) G.blocked.add(id);
   G.on('light', (r, isNew) => { put(r); if (!r.quiet) db.put('lights', r.u.id, { b: r.bytes, first: r.first, met: r.met, got: r.got, v: r.vec }).catch(() => { }); if (isNew && S.ready) checkNets(r.u.id); });
   for (const e of ['gone', 'forget']) G.on(e, id => { S.people.delete(id); db.del('lights', id).catch(() => { }); bump(); });
   G.on('question', q => { if (!q.quiet) db.put('questions', q.h, q).catch(() => { }); bump(); }); G.on('envelope', (id, e) => { db.put('mail', id, e).catch(() => { }); if (board) board.post(id, e.to, e.b, Math.floor(Date.now() / 1000) + 14 * 86400); });
-  G.on('mail', receive); G.on('peer', (p, up) => { if (up && p.version > VERSION && p.version < 1e6) S.newer = { v: p.version, id: p.id }; S.peers = G.peers.size; S.lan = [...G.peers.values()].filter(p => p.link.kind === 'lan').length; bump(); }); G.on('live', (d, p) => fire('live', d, p.id)); G.on('direct', (p, d) => d && d.t === 'v' ? S.people.has(p.id) && fire('veil', p.id, d) : fire('direct', d, p.id)); G.on('peer', (p, up) => up && fire('near', p.id));
-  G.on('post', r => { if (r.quiet) return; if (r.id === myId()) hang(r); db.put('posts', r.i, G.wireP(r)).catch(() => { }); if (r.id !== myId()) { const d = S.doors.find(d => idOf(d) === r.d); if (d) { d.fresh = (d.fresh || 0) + 1; persist('doors'); fire('post', d, r); } } bump(); }); G.on('unpost', i => { db.del('posts', i).catch(() => { }); bump(); }); G.on('door', bump);
+  if (!S.moved) G.locks = new Keys(S.keys, { save: () => lazy('keys', () => JSON.parse(JSON.stringify(S.keys))) }); G.on('mail', receive); G.on('lost', lost); G.on('peer', (p, up) => { if (up && p.version > VERSION && p.version < 1e6) S.newer = { v: p.version, id: p.id }; S.peers = G.peers.size; S.lan = [...G.peers.values()].filter(p => p.link.kind === 'lan').length; bump(); }); G.on('live', (d, p) => fire('live', d, p.id)); G.on('direct', (p, d) => d && d.t === 'v' ? S.people.has(p.id) && fire('veil', p.id, d) : d && d.t === 'vk' ? heard(p.id, d.i) : fire('direct', d, p.id)); G.on('peer', (p, up) => up && fire('near', p.id));
+  G.on('post', r => { if (r.quiet) return; if (r.id === myId()) hang(r); db.put('posts', r.i, G.wireP(r)).catch(() => { }); if (r.id !== myId()) { const d = circles().find(d => idOf(d) === r.d); if (d) { d.fresh = (d.fresh || 0) + 1; persist('doors', 'lamps'); fire('post', d, r); } } bump(); }); G.on('unpost', i => { db.del('posts', i).catch(() => { }); bump(); }); G.on('door', bump);
   for (const [, v] of await db.all('lights')) { const r = G.addLight(v.b, null, { quiet: true, trusted: true, vec: v.v }); if (r && r.u && !r.u.gone) { r.first = v.first; r.met = v.met; } } for (const [, q] of await db.all('questions')) { const r = G.addQuestion(q); if (r) r.ok = !!S.me.extra[r.h] || q.ok; } for (const [id, e] of await db.all('mail')) if (e.x > mins()) G.mail.set(id, { ...e, own: true }); else db.del('mail', id); for (const [i, p] of await db.all('posts')) if (!G.addPost(p, null, true)) db.del('posts', i);
-  lend(); await album(); welcomeThings(); await keeping(); S.ready = true; relearn(); publish(); rankSoon(0); if (net) connect(relays); bump(); setInterval(() => { G.sweep(); publish(true); }, 600000);
+  lend(); await album(); await unsaid(); welcomeThings(); await keeping(); S.ready = true; relearn(); publish(); rankSoon(0); if (net) connect(relays); bump(); setInterval(() => { G.sweep(); publish(true); }, 600000);
 }
 export function connect(relays) {
   if (board) board.stop(); if (hub) hub.stop(); const list = relays || (S.set.relays && S.set.relays.length ? [...S.set.relays, ...RELAYS] : RELAYS);
@@ -62,7 +64,7 @@ export function connect(relays) {
   board.watch(G.myTags()); hub.start(rooms(), S.moved ? [] : [D.room]); for (const [id, e] of G.mail) if (e.own && e.x > mins()) board.post(id, e.to, e.b, Math.floor(toMs(e.x) / 1000), e.did); if (!S.moved) { board.find(D.pid, s => s && mineSeen(s)); if (own.length) board.keep(D.pid, own); shelves(); if (S.me.name && S.flags.on) { shelve(); stow(); } } if (S.set.net) board.start(); if (S.me.name && S.flags.on && !S.flags.l0) setTimeout(() => { if (board && board.up > 1) { board.take({ id: 'l0', sk, d: 'l0', old: hex(pk), xs: [] }); S.flags.l0 = 1; persist('flags'); } }, 20000); /* version 3 left a light there for 400 days */ if (!lan) { lan = new Lan(l => G.attach(l)); } if (S.set.lan) lan.start(); if (hosted && !home) home = new Home(`ws://${location.host}/mesh`, l => G.attach(l)); clearInterval(connect.t); connect.t = setInterval(() => { S.awake = hub.awake(); }, 20000);
 }
 // Everyone meets in one room; people with enough answers also gather in rooms with others like them.
-function rooms() { if (!S.flags.on && !hunting) return []; /* nobody is out there before they said they are an adult */ const r = S.doors.map(d => 'door:' + d.k); if (hunting) r.unshift(hunting.X.room); if (S.moved) return hunting ? [hunting.X.room] : []; if (sealed()) return r; r.push('all'); if (S.set.room) r.push('club:' + S.set.room); if (X && X.post.n >= 25) for (let t = 0; t < 2; t++) { let k = 0; const g = E.rng(900 + t); for (let i = 0; i < 6; i++) { let s = 0; for (let j = 0; j < K; j++) s += X.post.mu[j] * E.gauss(g); k = k * 2 + (s > 0); } r.push(`kin:${t}:${k}`); } return r; }
+function rooms() { if (!S.flags.on && !hunting) return []; /* nobody is out there before they said they are an adult */ const r = circles().map(d => 'door:' + d.k); if (hunting) r.unshift(hunting.X.room); if (S.moved) return hunting ? [hunting.X.room] : []; if (sealed()) return r; r.push('all'); if (S.set.room) r.push('club:' + S.set.room); if (X && X.post.n >= 25) for (let t = 0; t < 2; t++) { let k = 0; const g = E.rng(900 + t); for (let i = 0; i < 6; i++) { let s = 0; for (let j = 0; j < K; j++) s += X.post.mu[j] * E.gauss(g); k = k * 2 + (s > 0); } r.push(`kin:${t}:${k}`); } return r; }
 
 /* ---------- you ---------- */
 const picks = u => u.kept && Object.keys(u.kept).length ? { kept: u.kept } : null;
@@ -71,7 +73,7 @@ export function rebuild() { X = E.person(m, S.me.ans, { kept: S.me.kept, passed:
 export const publicAns = () => { const o = {}; for (const q in S.me.ans) if (!S.me.hidden[q]) o[q] = S.me.ans[q]; return o; };
 // A light is only signed again when something in it changed, or twice a day as a sign of life. Each new one gets a higher number than the last.
 const lit = {}; export function myLight(extra = {}) {
-  const p = { ...S.me, ans: publicAns(), letter: !!S.me.letter, lesson: S.me.taste, tags: marks(), sealed: sealed(), wear: S.things.wear, page: pageOut().id, line: short(S.me.line), prompts: S.me.prompts.map(([k, t]) => [k, short(t)]), ...extra }, { hidden, created, taste, more, ...pub_ } = p, key = JSON.stringify({ ...pub_, tags: hex(p.tags) }), slot = p.sealed ? 1 : 0, o = lit[slot];
+  const p = { ...S.me, ans: publicAns(), letter: !!S.me.letter, lesson: S.me.taste, tags: marks(), sealed: sealed(), wear: S.things.wear, page: pageOut().id, key: G.locks ? G.locks.open() : null, lamp: lampLight(), line: short(S.me.line), prompts: S.me.prompts.map(([k, t]) => [k, short(t)]), ...extra }, { hidden, created, taste, more, ...pub_ } = p, key = JSON.stringify({ ...pub_, tags: hex(p.tags) }), slot = p.sealed ? 1 : 0, o = lit[slot];
   if (o && o.key === key && Date.now() - o.at < 12 * 36e5) return o.b; const seq = Math.max(mins(), (S.flags.seq || 0) + 1); S.flags.seq = seq; persist('flags'); let b = pack(p, sk, seq); if (b.length > 1990) b = pack({ ...p, extra: {}, lesson: null }, sk, seq); lit[slot] = { key, at: Date.now(), b }; return b;
 }
 let pubTimer = null, lastPub = 0;
@@ -82,16 +84,16 @@ const short = t => { const b = new TextEncoder().encode(t || '').length; if (b <
 let pageMemo = { key: null, id: '', b: null }; const mineParts = new Map(), pics = () => S.me.more.p || [];
 // My page as strangers get it. The key to a photo is only inside if everyone may see it.
 export const shownFrom = l => l.map(p => ({ i: p.i, k: p.o ? unhex(p.k) : null, w: p.w, h: p.h, t: p.t ? unhex(p.t) : null, c: p.c || '' }));
-function pageOut() { const m = S.me.more, long = [S.me.line, ...S.me.prompts.map(x => x[1])].some(t => short(t) !== t), o = { l: long ? S.me.line : '', q: long ? S.me.prompts : [], a: m.a || '', b: m.b || [], c: m.c || 0, r: m.r || [], f: m.f || 0, p: shownFrom(pics()) }, key = JSON.stringify([m, long && [S.me.line, S.me.prompts]]); if (pageMemo.key === key) return pageMemo; if (!o.a && !o.b.length && !o.c && !o.p.length && !o.r.length && !long) return pageMemo = { key, id: '', b: null }; const x = A.packPage(A.clean({ ...o, p: o.p.map(q => ({ ...q, i: q.i.map(unhex) })) }), pk); return pageMemo = { key, id: x ? x.id : '', b: x && x.b }; }
+function pageOut() { const m = S.me.more, long = [S.me.line, ...S.me.prompts.map(x => x[1])].some(t => short(t) !== t), o = { l: long ? S.me.line : '', q: long ? S.me.prompts : [], a: m.a || '', b: m.b || [], c: m.c || 0, r: m.r || [], f: m.f || 0, v: m.v || null, p: shownFrom(pics()) }, key = JSON.stringify([m, long && [S.me.line, S.me.prompts]]); if (pageMemo.key === key) return pageMemo; if (!o.a && !o.b.length && !o.c && !o.p.length && !o.r.length && !o.v && !long) return pageMemo = { key, id: '', b: null }; const x = A.packPage(A.clean({ ...o, p: o.p.map(q => ({ ...q, i: q.i.map(unhex) })) }), pk); return pageMemo = { key, id: x ? x.id : '', b: x && x.b }; }
 // Exactly what others will see: packed and unpacked again, like on their phones.
 export const seenAs = me => { const u = unpack(pack({ ...S.me, ...me, line: short(me.line), prompts: me.prompts.map(([k, t]) => [k, short(t)]), ans: publicAns(), wear: S.things.wear, page: '', letter: !!S.me.letter }, sk), { check: false }); u.line = me.line; u.prompts = me.prompts.filter(x => x[1].trim()); return u; };
 export const cleanMore = m => { const o = A.clean({ ...m, p: [] }); return { ...o, p: (m.p || []).map(p => ({ ...p, c: A.cut(p.c || '', A.LIMIT.caption) })) }; };
-export const pageFits = more => { const had = S.me.more; S.me.more = more; pageMemo = { key: null }; const ok = pageOut(); S.me.more = had; pageMemo = { key: null }; return ok.b !== null || !ok.id && !(more.a || (more.b || []).length || (more.p || []).length); };
-const ownPart = id => pageOut().id === id ? pageMemo.b : mineParts.get(id) || null;
+export const pageFits = more => { const had = S.me.more; S.me.more = more; pageMemo = { key: null }; const ok = pageOut(); S.me.more = had; pageMemo = { key: null }; return ok.b !== null || !ok.id && !(more.a || (more.b || []).length || (more.p || []).length || more.v); };
+const ownPart = id => pageOut().id === id ? pageMemo.b : mineParts.get(id) || said.get(id) || null;
 // My own pieces rest on public boards for a month, sealed, like the light does. Boards that already have them aren't asked again for a week.
 function stow() {
-  if (!board || !S.flags.on || S.moved) return; const open = S.set.net && (S.set.found && !sealed() || S.doors.length), ids = open ? [...pics().flatMap(p => p.i), ...(pageOut().id ? [pageMemo.id] : [])] : [], F = S.flags.blobs = S.flags.blobs || {}, spot = blobSpot, day = Math.floor(Date.now() / 864e5);
-  for (const id of Object.keys(F)) if (!ids.includes(id)) { board.take(spot(id)); delete F[id]; persist('flags'); } for (const id of ids) { const box = ownPart(id); if (!box) continue; const f = F[id] = F[id] || {}; board.stand({ ...spot(id), box, life: 30 * 86400, key: id, half: 1, wait: 9000, had: Object.keys(f).filter(u => day - f[u] < 7), told: u => { f[u] = day; persist('flags'); } }); }
+  if (!board || !S.flags.on || S.moved) return; const open = S.set.net && (S.set.found && !sealed() || S.doors.length), ids = open ? [...pics().flatMap(p => p.i), ...(S.me.more.v ? S.me.more.v.i : []), ...(pageOut().id ? [pageMemo.id] : [])] : [], F = S.flags.blobs = S.flags.blobs || {}, spot = blobSpot, loud = S.set.net ? unheard() : [], day = Math.floor(Date.now() / 864e5);
+  ids.push(...loud); for (const id of Object.keys(F)) if (!ids.includes(id)) { board.take(spot(id)); delete F[id]; persist('flags'); } for (const id of ids) { const box = ownPart(id); if (!box) continue; const f = F[id] = F[id] || {}; board.stand({ ...spot(id), box, life: (loud.includes(id) ? 14 : 30) * 86400, key: id, half: 1, wait: loud.includes(id) ? 20000 : 9000, had: Object.keys(f).filter(u => day - f[u] < 7), told: u => { f[u] = day; persist('flags'); } }); }
 }
 let ksk_ = null; const blobSpot = id => ({ id: 'b' + id, sk: ksk_ || (ksk_ = P.derive(H('blob-key', sk).slice(0, 12)).ksk), d: 'b' + id.slice(0, 14), xs: [topic('blob:' + id)], seat: () => ['0'] });
 // Other people's pieces: from memory, from this phone, from their owner, or from a board. Calls back once, or never. Returns a way to stop asking.
@@ -112,8 +114,24 @@ export async function sweepPhotos() { const keep = new Set([...pics(), ...draftP
 // My photos on this device; on a new one they come back from the boards by themselves.
 const draftPics = () => { try { return JSON.parse(S.drafts.page || '{}').more.p || []; } catch { return []; } };
 async function album() { for (const p of draftPics()) fresh.set(p.i[0], p); for (const id of [...pics(), ...draftPics()].flatMap(p => p.i)) { const b = await db.get('kv', 'b:' + id).catch(() => null); if (b) mineParts.set(id, b); } setTimeout(() => { for (const id of pics().flatMap(p => p.i)) if (!mineParts.has(id)) part(id, myId(), b => { mineParts.set(id, b); db.put('kv', 'b:' + id, b).catch(() => { }); bump(); }); }, 2500); }
+/* ---------- voices ---------- */
+// A recording travels like a photo: in sealed pieces, whose key is inside the letter. It goes straight to the other phone if that one is awake.
+// Otherwise it waits on a few boards for two weeks, and is taken down as soon as it has been heard.
+const said = new Map(), FOR = 14 * 864e5, voices = () => Object.entries(S.chats).flatMap(([id, c]) => c.msgs.filter(m => m.t === 'voice').map(m => [id, m]));
+const unheard = () => voices().filter(([, m]) => m.me && !m.got && Date.now() - m.at < FOR).flatMap(([, m]) => m.v.i).filter(i => said.has(i));
+const wrapVoice = async ({ bytes, secs, wave, kind }) => { const s = A.sealPic(bytes); for (const i in s.parts) { said.set(i, s.parts[i]); await db.put('kv', 'v:' + i, s.parts[i]); } return { i: s.i, k: hex(s.k), d: secs, w: wave, m: kind }; };
+export async function sayVoice(id, o) { const m = send(id, { t: 'voice', v: await wrapVoice(o) }); setTimeout(stow, 300); return m; }
+// The hello on my page: the same thing, but everybody who finds me may hear it.
+export const helloVoice = wrapVoice; export function hearHello(id, v, f) { const got = [], off = [], done = () => { if (v.i.every((_, n) => got[n])) f(A.openRaw(got, unhex(v.k))); }; v.i.forEach((i, n) => { const b = said.get(i); if (b) { got[n] = b; done(); } else off.push(part(i, id, b => { got[n] = b; done(); })); }); return () => off.forEach(g => g()); }
+export function hear(id, m, f) { // calls back with the bytes, once they are all here
+  const got = [], v = m.v, off = [], done = () => { if (!v.i.every((_, n) => got[n])) return; f(A.openRaw(got, unhex(v.k))); if (!m.me && !m.got) { m.got = 1; persist('chats'); v.i.forEach((i, n) => db.put('kv', 'v:' + i, got[n]).catch(() => { })); const o = { t: 'vk', i: m.i }; if (!G.direct(id, o)) G.compose(id, o); } };
+  v.i.forEach((i, n) => db.get('kv', 'v:' + i).catch(() => null).then(b => { if (b) { got[n] = b; done(); } else off.push(part(i, m.me ? myId() : id, b => { got[n] = b; done(); })); })); return () => off.forEach(g => g());
+}
+const heard = (by, i) => { const m = ((S.chats[by] || {}).msgs || []).find(x => x.me && x.t === 'voice' && x.i === i); if (m && !m.got) { m.got = 1; persist('chats'); stow(); bump(); } };
+async function unsaid() { for (const i of (S.me.more.v || { i: [] }).i) { const b = await db.get('kv', 'v:' + i).catch(() => null) || await db.get('kv', 'b:' + i).catch(() => null); if (b) said.set(i, b); else setTimeout(() => part(i, myId(), b => { said.set(i, b); db.put('kv', 'v:' + i, b).catch(() => { }); }), 2500); } for (const [id, m] of voices()) if (m.me && !m.got && Date.now() - m.at < FOR) for (const i of m.v.i) { const b = await db.get('kv', 'v:' + i).catch(() => null); if (b) said.set(i, b); } else if (!m.me && !m.got && Date.now() - m.at < 2 * FOR) setTimeout(() => hear(id, m, () => bump()), 4000); }
+const hush = l => { for (const m of l) if (m.t === 'voice') for (const i of m.v.i) { said.delete(i); db.del('kv', 'v:' + i).catch(() => { }); } };
 const secretPics = () => pics().filter(p => !p.o).map(p => [unhex(p.i[0]), unhex(p.k)]);
-export function saveMore(more) { S.me.more = more; persist('me'); pageMemo = { key: null }; publish(true); sweepPhotos(); if (more.a || (more.b || []).length || (more.p || []).length) earn(62); bump(); }
+export function saveMore(more) { S.me.more = more; persist('me'); pageMemo = { key: null }; publish(true); sweepPhotos(); if (more.a || (more.b || []).length || (more.p || []).length || more.v) earn(62); bump(); }
 
 /* ---------- dew, cocoons and the things inside ---------- */
 // Whatever you do here leaves a little dew. Enough of it opens a cocoon, and whatever is inside comes twice: one to keep, one to give away.
@@ -134,7 +152,9 @@ export const knitted = id => !!S.things.knit[id]; export function knit(id, x = '
 export function unpackThing(id, m) { if (m.got || m.me) return; m.got = 1; S.things.bag = [...S.things.bag, [m.th[0], m.th[1], id, Date.now()]].slice(-500); persist('chats', 'things'); fire('dressed'); bump(); }
 /* ---------- being found while this phone sleeps ---------- */
 // My light on the public shelves, and behind every door I hold. Changes are gathered for a minute or so before they go out.
-const where_ = () => ({ pk, mu: X.post.mu, n: Object.keys(publicAns()).length, land: S.me.city != null && CITIES[S.me.city] ? CITIES[S.me.city].cc : '' });
+const where_ = () => { const l = lampLight(); return { pk, mu: X.post.mu, n: Object.keys(publicAns()).length, land: S.me.city != null && CITIES[S.me.city] ? CITIES[S.me.city].cc : '', lamp: l && !(l.f & 4) ? l.f & 1 ? 'hotel' : l.c : '', near: ['hotel', ...around(S.me.city)] }; };
+// My city and up to five others close enough for an evening.
+const around = c => c == null ? [] : [c, ...CITIES.filter(x => x.id !== c && km(c, x.id) < 90).sort((a, b) => km(c, a.id) - km(c, b.id)).slice(0, 5).map(x => x.id)];
 let shelfT = null, shelfAt = 0, working = 0; const shelveSoon = () => { if (!shelfT) shelfT = setTimeout(shelve, Math.max(1500, 75000 - (Date.now() - shelfAt))); }; 
 export async function shelve() {
   clearTimeout(shelfT); shelfT = null; if (!board || !S.set.net || !S.me.name || !S.flags.on || S.moved) return; shelfAt = Date.now(); const l = myLight(), B = board, turn = ++working; for (const d of S.doors) B.stand(Shelf.record.door(sk, d.k, l)); shelves(); const open = S.set.found && !sealed(); if (!open) { if (S.flags.shelf) { B.take(Shelf.spot.open(sk, S.flags.shelf)); S.flags.shelf = 0; persist('flags'); } return; }
@@ -143,10 +163,17 @@ export async function shelve() {
 }
 function shelves() {
   if (!board || S.moved) return; const from = { id: '', stranger: 1 }, known = { id: '' }, l = sealed() ? [] : [...Shelf.reads(where_()).map(([n, limit]) => ({ x: Shelf.at(n), name: Shelf.NAME, limit, f: o => { if (Shelf.worked(o)) G.queue(from, [o.l]); } })), { x: topic('room:all'), name: 'room:all', limit: 20, f: o => { if (o && o.l instanceof Uint8Array) G.queue(from, [o.l]); } }]; for (const d of S.doors) l.push({ x: topic('inside:' + d.k), name: 'inside:' + d.k, limit: 200, f: o => G.queue(known, [o.l]) }); board.read(l);
-  board.hear(new Map(S.doors.map(d => { const name = 'wall:' + d.k; return [topic(name), { name, f: p => G.addPost(p) }]; })));
+  board.hear(new Map([...circles().map(d => ['wall:' + d.k, { f: p => G.addPost(p) }]), ...(hooks.walls ? hooks.walls() : [])].map(([name, o]) => [topic(name), { name, ...o }])));
 }
+// Lanterns (lantern.js) and wishes (roof.js) hook in here, so that this file doesn't have to know them.
+export const hooks = {}, reread = () => shelves();
+export const lampsLive = () => S.lamps.filter(l => l.k && !l.off && (l.host === myId() || l.st === 'in') && Date.now() < l.w + 3 * 864e5), circles = () => [...S.doors, ...lampsLive()];
+const lampLight = () => { const a = S.lamps.filter(l => l.host === myId() && Date.now() < l.w + 6 * 36e5).reverse(), l = a.find(l => !l.off) || a[0]; return l ? { i: l.i, w: mins(l.w), c: l.h ? null : l.c, s: l.s, lo: l.lo, hi: l.hi, g: l.ids.length + 1, f: (l.h ? 1 : 0) | (l.lit ? 2 : 0) | (l.off ? 4 : 0) | (l.h === 2 ? 8 : 0), t: l.n } : null; };
+export function relamp() { G.setDoors(keys()); persist('lamps'); publish(true); shelve(); shelves(); if (hub) hub.setRooms(rooms()); bump(); }
+// Something that waits on the boards for a few days, for everybody who knows the name it is sealed with.
+export const pin = (id, name, o, days = 7) => { if (board) board.post(id, topic(name), topicSeal(name, o), Math.floor(Date.now() / 1000) + days * 86400, [], true); };
 // What is written on a wall also waits on the boards for a week, sealed with the door's key.
-function hang(r) { const d = S.doors.find(d => idOf(d) === r.d), name = d && 'wall:' + d.k; if (d && board) board.post('w' + r.i, topic(name), topicSeal(name, G.wireP(r)), Math.floor(toMs(r.at) / 1000) + 7 * 86400, [], true); }
+function hang(r) { const d = circles().find(d => idOf(d) === r.d), name = d && 'wall:' + d.k; if (d && board) board.post('w' + r.i, topic(name), topicSeal(name, G.wireP(r)), Math.floor(toMs(r.at) / 1000) + 7 * 86400, [], true); }
 export const setFound = v => { S.set.found = v; persist('set'); shelve(); stow(); bump(); };
 const FEEDBACK_PK = unhex('1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26');
 export function sendFeedback(msg, by = '') {
@@ -187,7 +214,7 @@ function put(rec) { const old = S.people.get(rec.u.id); S.people.set(rec.u.id, {
 const card = p => p.y || (p.y = Object.assign(E.person(m, p.u.ans, picks(p.u)), { extra: p.u.extra }));
 export function fit(p, seek = 'love') { const c = p.c[seek]; if (c && c.v === dirtyMatch) return c.r; const r = E.match(m, X, card(p), seek, taste()); p.c[seek] = { v: dirtyMatch, r }; return r; }
 // The few who probably fit best, without scoring thousands on the spot: what is already worked out counts, the rest is judged by a rough likeness first.
-export function promising(list, seek, n = 3) { const known = [], rough = []; for (const p of list) { const c = p.c[seek]; if (c && c.v === dirtyMatch) known.push([c.r.score, p]); else rough.push([G && p.rec && p.rec.vec ? G.near(p.rec, G.vec) : 0, p]); } rough.sort((a, b) => b[0] - a[0]); if (S.best && list.includes(S.best.p)) rough.unshift([0, S.best.p]); for (const [, p] of rough.slice(0, 30)) known.push([fit(p, seek).score, p]); return known.sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]); }
+export function promising(list, seek, n = 3) { const known = [], rough = []; for (const p of list) { const c = p.c[seek]; if (c && c.v === dirtyMatch) known.push([c.r.score, p]); else rough.push([G && p.rec && p.rec.vec ? G.near(p.rec, G.vec) : 0, p]); } rough.sort((a, b) => b[0] - a[0]); if (S.best && list.includes(S.best.p)) rough.unshift([0, S.best.p]); for (const [, p] of rough.slice(0, 30)) known.push([fit(p, seek).score, p]); return [...new Set(known.sort((a, b) => b[0] - a[0]).map(x => x[1]))].slice(0, n); }
 export const fitWith = (a, b, seek) => E.match(m, card(a), card(b), seek);
 export const cardOf = card;
 let lesson = null; const taste = () => { if (!S.me.taste && !lesson) return null; const t = new Float32Array(K); for (let k = 0; k < K; k++) t[k] = (S.me.taste ? S.me.taste[k] : 0) + (lesson ? .5 * lesson[k] : 0); if (!taste.c || taste.c.some((x, i) => x !== t[i])) taste.c = t; return taste.c; };
@@ -200,12 +227,12 @@ export async function relearn() { // each phone retrains the shared model on who
 let ranking = null; export function rankSoon(ms = 1200) { clearTimeout(ranking); ranking = setTimeout(() => { const seek = S.me.seek[0] || 'love', real_ = real(), L = real_.length ? real_ : [...S.people.values()]; let i = 0, best = null, last = Date.now(); const bite = () => { const t = Date.now(); while (i < L.length && Date.now() - t < 8) { const p = L[i++]; if (S.people.get(p.id) !== p) continue; try { const f = fit(p, seek); if (!best || f.score > best.f.score) best = { p, f }; } catch (e) { console.error('rank', e); } } if (i < L.length) { if (best && Date.now() - last > 700) { last = Date.now(); S.best = best; bump(); } ranking = setTimeout(bite, 4); } else { S.best = best; bump(); } }; bite(); }, ms); }
 let learnedAt = 0; setInterval(() => { if (S.ready && Math.abs(S.people.size - learnedAt) > Math.max(5, learnedAt * .15)) relearn(); }, 60000);
 let oddsCache = {}; export const odds = (seek = S.me.seek[0] || 'love') => oddsCache[seek] || (oddsCache[seek] = E.odds(m, X, seek));
-export function block(id) { G.blocked.add(id); S.flags.blocked = [...G.blocked]; S.people.delete(id); G.lights.delete(id); db.del('lights', id).catch(() => { }); delete S.chats[id]; const p = G.peers.get(id); if (p) p.drop(); persist('flags', 'chats'); bump(); }
+export function block(id) { G.blocked.add(id); S.flags.blocked = [...G.blocked]; S.people.delete(id); G.lights.delete(id); db.del('lights', id).catch(() => { }); hush((S.chats[id] || { msgs: [] }).msgs); delete S.chats[id]; if (G.locks) G.locks.forget(id); const p = G.peers.get(id); if (p) p.drop(); persist('flags', 'chats'); bump(); }
 export function unblock(id) { G.blocked.delete(id); S.flags.blocked = [...G.blocked]; persist('flags'); bump(); }
 
 /* ---------- meeting: QR codes, files, gifts ---------- */
 export function readCode(s) { // -> { kind: 'light'|'seed'|'gift'|'door', ... } or null. Works for codes and for links that carry one after the #
-  try { const t = String(s).trim().match(/(?:nekuno:|cocuyo:|#)([A-Za-z0-9_-]{16,})/); if (!t) return null; const b = unb64u(t[1]); if (b[0] === 1) return { kind: 'light', u: unpack(b.subarray(1)), bytes: b.slice(1) }; if (b[0] === 5) return b.length === 13 ? { kind: 'me', ent: b.slice(1) } : null; if (b[0] === 6) return readDuet(b.subarray(1)); const o = dec(b.subarray(1)); if (b[0] === 2) { const r = cleanSeed(o || {}); return r.a.length ? r : null; } if (b[0] === 3) { const r = cleanGift(o || {}); return r && (r.u || r.o || r.s) ? r : null; } if (b[0] === 4) { const d = cleanDoor(o); return d && { kind: 'door', ...d }; } } catch { } return null;
+  try { const t = String(s).trim().match(/(?:nekuno:|cocuyo:|#)([A-Za-z0-9_-]{16,})/); if (!t) return null; const b = unb64u(t[1]); if (b[0] === 1) return { kind: 'light', u: unpack(b.subarray(1)), bytes: b.slice(1) }; if (b[0] === 5) return b.length === 13 ? { kind: 'me', ent: b.slice(1) } : null; if (b[0] === 6) return readDuet(b.subarray(1)); if (b[0] === 7) return readOmen(b); const o = dec(b.subarray(1)); if (b[0] === 2) { const r = cleanSeed(o || {}); return r.a.length ? r : null; } if (b[0] === 3) { const r = cleanGift(o || {}); return r && (r.u || r.o || r.s) ? r : null; } if (b[0] === 4) { const d = cleanDoor(o); return d && { kind: 'door', ...d }; } } catch { } return null;
 }
 const token = x => typeof x === 'string' && /^[0-9a-f]{6,16}$/.test(x);
 const nat = (x, max) => Number.isInteger(x) && x >= 0 && x < max, cleanSeed = o => ({ kind: 'seed', n: text(o.n, 24), a: (Array.isArray(o.a) ? o.a : []).filter(x => Array.isArray(x) && nat(x[0], E.NQ) && nat(x[1], 4) && nat(x[2], 16) && nat(x[3], 5)).slice(0, 40) });
@@ -223,14 +250,21 @@ export function makeGift({ note = '', dare = true, short = false, ...more } = {}
   const pubA = publicAns(), ids = Object.keys(pubA).map(Number).sort((a, b) => entropy(b) - entropy(a)).slice(0, 14), r = E.rng(Date.now()), q = []; while (dare && q.length < 5 && ids.length) q.push(ids.splice(r() * ids.length | 0, 1)[0]); const l = myLight({ sealed: false }); return { l: short ? lite(l) : l, n: note, q, g: q.map(x => pubA[x].a), at: mins(), ...more };
 }
 // A link is the web address of Nekuno with everything after the #. Browsers never send that part to the server.
-export const webBase = () => !native && !hosted && typeof location !== 'undefined' && /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : S.set.web || WEB || '';
+// On a website, and not a file on disk, an app, or a copy that a phone nearby hands out.
+export const online = !native && !hosted && typeof location !== 'undefined' && /^https?:$/.test(location.protocol);
+// The website has a page per language (/, /es/, /zh/). A link starts at the sender's, because that is where the preview in the chat comes from. Who opens it reads it in their own.
+const page = () => { const home = document.documentElement.dataset.home; return home === undefined ? location.origin + location.pathname.replace(/index\.html$/, '') : new URL(home + (LANG === 'en' ? '' : LANG + '/'), location.origin + location.pathname).href; };
+export const webBase = () => !native && !hosted && typeof location !== 'undefined' && /^https?:$/.test(location.protocol) ? page() : S.set.web || (WEB ? WEB + (LANG === 'en' ? '' : LANG + '/') : '');
+// A link that carries nothing but somebody's light, and the lantern in it.
+export const omenLink = (n, i, s) => linkTo('nekuno:' + b64u(packOmen(n, i, s)));
+export const lightLink = b => linkTo('nekuno:' + b64u(cat(Uint8Array.of(1), lite(b))));
 export const linkTo = code => webBase() ? webBase() + '#' + code.replace(/^(?:nekuno|cocuyo):/, '') : '';
 const entropy = q => { let h = 0; for (let j = 0; j < 4; j++) { const p = m.P[q * 4 + j]; h -= p * Math.log(p + 1e-6); } return h; };
 
 /* ---------- duets: two people, the same six questions, one short link ---------- */
 // The first six are the same for everybody, so any two people who ever meet already have something to compare.
 export const SIX = [6, 48, 0, 74, 62, 22];
-const myDials = () => Array.from(E.infer(m, publicAns(), picks(S.me)).mu);
+export const myDials = () => Array.from(E.infer(m, publicAns(), picks(S.me)).mu);
 export const duetReady = () => Object.keys(publicAns()).length >= 6;
 // Questions worth daring somebody with: the ones where I said something few people say, from different corners of life.
 export function duetPick(again) {
@@ -264,27 +298,54 @@ const grown = u => u.born > 1900 && new Date().getFullYear() - u.born >= 18;
 // With no server in between, every phone has to be its own doorman. Anything that is not exactly a message we know is dropped.
 const five = (l, max) => Array.isArray(l) && l.length === 5 && l.every(x => Number.isInteger(x) && x >= 0 && x < max), text = (x, n) => typeof x === 'string' ? plain(x.slice(0, 8000).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '')).slice(0, n) : '', int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 export function clean(o, c) {
-  if (!o || typeof o !== 'object' || typeof o.i !== 'string' || o.i.length > 24) return null; const m = { i: o.i, t: o.t, at: Number.isFinite(o.at) ? Math.max(1.76e12, Math.min(o.at, Date.now())) : Date.now() }, first = !c.msgs.length;
-  if (first && !['flash', 'dare', 'bunch', 'thing'].includes(o.t) && !(o.t === 'see' && o.s === 2 && S.sent[o.g])) return null; const find = s => c.msgs.find(x => x.t === 'mind' && x.g === o.g && x.s === s), tok = token;
-  if (o.t === 'flash') { m.x = text(o.x, 240); return m.x.trim() ? m : null; } if (o.t === 'msg') { m.x = text(o.x, 4000); return m.x.trim() ? m : null; }
+  if (!o || typeof o !== 'object' || typeof o.i !== 'string' || o.i.length > 24) return null; const m = { i: o.i, t: o.t, at: Number.isFinite(o.at) ? Math.max(1.76e12, Math.min(o.at, Date.now())) : Date.now() }, first = !c.msgs.length && c.state !== 'open';
+  if (first && !['flash', 'dare', 'bunch', 'thing', 'lj', 'la', 'li', 'lo'].includes(o.t) && !(o.t === 'see' && o.s === 2 && S.sent[o.g])) return null; const find = s => c.msgs.find(x => x.t === 'mind' && x.g === o.g && x.s === s), tok = token;
+  if (o.t === 'flash' || o.t === 'msg') { m.x = text(o.x, o.t === 'msg' ? 4000 : 240); const ab = cleanAbout(o.ab), r = o.r; if (ab) m.ab = ab; if (r && typeof r === 'object' && tok(r.i)) m.r = { i: r.i, x: text(r.x, 160), me: r.me ? 0 : 1 }; return m.x.trim() || (ab && o.t === 'msg') ? m : null; }
+  if (o.t === 're') { if (!tok(o.to) || !(o.e === '' || isEmoji(o.e))) return null; m.to = o.to; m.e = o.e; return m; }
+  if (o.t === 'voice') { m.v = A.cleanVoice(o.v); return m.v ? m : null; }
   if (o.t === 'letter') { m.x = text(o.x, 4000); m.w = Number.isFinite(o.w) ? Math.max(1.76e12, Math.min(o.w, Date.now())) : Date.now(); return m.x.trim() ? m : null; }
   if (o.t === 'see') { if (!int(o.s, 0, 2) || !tok(o.g)) return null; m.g = o.g; m.s = o.s; m.x = text(o.x, 700); return m.x.trim() ? m : null; }
   if (o.t === 'deck') { if (!tok(o.g) || typeof o.d !== 'string' || o.d.length > 12) return null; m.g = o.g; m.d = o.d; return m; }
   if (o.t === 'bunch') { const f = Array.isArray(o.f) ? [...new Set(o.f.filter(x => nat(x, E.NF)))].slice(0, 12) : []; if (!f.length) return null; m.f = f; m.x = first ? '' : text(o.x, 240); return m; }
   if (o.t === 'thing') { if (!Array.isArray(o.th) || !isThing(o.th[0], o.th[1])) return null; m.th = [o.th[0], o.th[1]]; m.x = first ? '' : text(o.x, 240); return m; } if (o.t === 'room') return m;
+  // Lanterns. lj: may I come? la: would you come? li: you're in, and this is where. lo: I can't after all.
+  if (/^l[jioa]$/.test(o.t)) { if (typeof o.g !== 'string' || !/^[0-9a-f]{8}$/.test(o.g)) return null; m.g = o.g; if (o.t === 'lj') m.x = text(o.x, 140); if (o.t === 'la' || o.t === 'li') { if (!Number.isFinite(o.w) || Math.abs(o.w - Date.now()) > 90 * 864e5 || !int(o.s, 0, SEEK_KEYS.length - 1) || !int(o.lo, 2, 32) || !int(o.hi, o.lo, 32)) return null; Object.assign(m, { w: o.w, c: int(o.c, 0, CITIES.length - 1) ? o.c : null, s: o.s, lo: o.lo, hi: o.hi, h: o.h === 2 ? 2 : o.h ? 1 : 0, n: text(o.n, 120).trim(), d: text(o.d, 240), lit: o.lit ? 1 : 0, off: o.off ? 1 : 0 }); if (!m.n) return null; } if (o.t === 'li') { if (typeof o.k !== 'string' || !/^[0-9a-f]{32}$/.test(o.k)) return null; m.k = o.k; m.p = text(o.p, 160); m.ids = Array.isArray(o.ids) ? o.ids.filter(i => typeof i === 'string' && /^[0-9a-f]{64}$/.test(i)).slice(0, 32) : []; m.ls = Array.isArray(o.ls) ? o.ls.filter(b => b instanceof Uint8Array).slice(0, 12) : []; } return m; }
   if (o.t === 'dare') { if (!int(o.of, 1, 5) || !int(o.hit, 0, o.of)) return null; return { ...m, hit: o.hit, of: o.of, x: text(o.x, 240) }; }
   if (o.t === 'mind') { if (typeof o.g !== 'string' || o.g.length > 16 || !int(o.s, 1, 3) || find(o.s)) return null; m.g = o.g; m.s = o.s; if (o.s === 1) { if (!five(o.q, E.NQ) || !five(o.a, 4)) return null; m.q = o.q.slice(); m.a = o.a.slice(); return m; } const a = find(o.s - 1); if (!a || !a.me || !five(o.gs, 4)) return null; m.gs = o.gs.slice(); if (o.s === 2) { if (!five(o.a, 4)) return null; m.a = o.a.slice(); } return m; }
   return null;
 }
+// What a letter is about: a question with the answers of the one who gets it and the one who sends it (4: none), a line or a piece of a page, a flower. It is shown in the reader's own language.
+const cleanAbout = a => { if (!Array.isArray(a)) return null; const by = a[a.length - 1] ? 1 : 0; if (a[0] === 'q') return nat(a[1], E.NQ) && nat(a[2], 5) && nat(a[3], 5) && a[2] + a[3] < 8 ? ['q', a[1], a[2], a[3], by] : null; if (a[0] === 'i') return A.isId(a[1]) ? ['i', a[1], by] : null; if (a[0] === 'f') return nat(a[1], E.NF) ? ['f', a[1], by] : null; if (a[0] === 'p') return nat(a[1], PROMPTS.length) && text(a[2], 200).trim() ? ['p', a[1], text(a[2], 200), by] : null; if (a[0] === 't') return text(a[2], 240).trim() ? ['t', text(a[1], 80), text(a[2], 240), by] : null; return null; };
+export const isEmoji = e => typeof e === 'string' && e.length > 0 && e.length < 24 && /^(?:\p{Extended_Pictographic}|\p{Emoji_Component})+$/u.test(e) && /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(e);
+// Phones with an older Nek.uno don't know reactions, voices or answers to one particular letter. They get the same thing in words.
+export const modern = id => { const p = S.people.get(id); return !p || (p.u.ver || 0) > 6; };
+export const aboutText = a => !a ? '' : a[0] === 'q' ? `"${E.Q[a[1]].text}" "${E.Q[a[1]].a[a[2] < 4 ? a[2] : a[3]]}"` : a[0] === 'i' ? 'A photo' : a[0] === 'f' ? `"${E.FL[a[1]].text}"` : `"${a[0] === 'p' ? PROMPTS[a[1]] + ': ' : a[1] ? a[1] + ': ' : ''}${a[2]}"`;
+const plainly = w => { const top = w.r ? w.r.x : aboutText(w.ab); if (!top) return w; const { r, ab, ...rest } = w; return { ...rest, x: (A.cut(top, w.t === 'flash' ? 110 : 300).replace(/^/gm, '> ') + '\n' + (w.x || '')).slice(0, w.t === 'flash' ? 240 : 4000) }; };
 export const chat = id => S.chats[id] || (S.chats[id] = { msgs: [], unread: 0, state: 'new', at: 0 });
 export function send(id, body) { // body: {t, ...}
-  const c = chat(id), msg = { i: hex(rand(6)), at: Date.now(), ...body }; G.pinned.add(id); const wire = { ...msg }; if (c.state === 'new' || !c.msgs.length) { wire.me = myLight(); if (body.t !== 'ghost') dew(2); } const ph = secretPics(), phs = ph.map(x => hex(x[0])).join(); if (ph.length && ['got', 'open'].includes(c.state) && c.shown !== phs) { wire.ph = ph; c.shown = phs; } const { id: env } = G.compose(id, wire); if (body.t !== 'ghost') { c.msgs.push({ ...msg, me: 1, env, ok: G.peers.has(id) ? 2 : board && board.up ? 1 : 0 }); c.at = msg.at; if (c.state === 'new') c.state = 'sent'; else if (c.state === 'got') c.state = 'open'; } if (hub && !G.peers.has(id)) hub.knock(id); persist('chats'); bump(); return msg;
+  const c = chat(id), msg = { i: hex(rand(6)), at: Date.now(), ...body }; G.pinned.add(id); const wire = { ...msg }; if (c.state === 'new' || !c.msgs.length) { wire.me = myLight(); if (body.t !== 'ghost') dew(2); } const ph = secretPics(), phs = ph.map(x => hex(x[0])).join(); if (ph.length && ['got', 'open'].includes(c.state) && c.shown !== phs) { wire.ph = ph; c.shown = phs; } const { id: env } = G.compose(id, modern(id) ? wire : plainly(wire)); if (body.t !== 'ghost') { c.msgs.push({ ...msg, me: 1, env, ok: G.peers.has(id) ? 2 : board && board.up ? 1 : 0 }); c.at = msg.at; if (c.state === 'new') c.state = 'sent'; else if (c.state === 'got') c.state = 'open'; } if (hub && !G.peers.has(id)) hub.knock(id); persist('chats'); bump(); return msg;
 }
+// A heart on somebody's letter. One per person and letter, and an empty one takes it back.
+export function react(id, i, e) {
+  const c = chat(id), m = c.msgs.find(x => x.i === i); if (!m) return; const was = (m.re || {}).me || '', now = was === e ? '' : e, at = Date.now(); m.re = { ...m.re, me: now, mt: at }; if (!modern(id)) { persist('chats'); bump(); if (now && ['got', 'open'].includes(c.state)) send(id, { t: 'msg', x: now, r: { i, x: peekOf(m), me: m.me ? 1 : 0 } }); return; }
+  if (c.state === 'got') c.state = 'open'; G.compose(id, { i: hex(rand(6)), t: 're', at, to: i, e: now }); if (hub && !G.peers.has(id)) hub.knock(id); persist('chats'); bump();
+}
+function reacted(by, o) { const c = S.chats[by]; if (!c) return; const m = c.msgs.find(x => x.i === o.to); if (!m) { c.early = [...(c.early || []).filter(x => x.to !== o.to), { to: o.to, e: o.e, at: o.at }].slice(-20); return; } const r = m.re || {}; if (r.tt >= o.at) return; m.re = { ...r, them: o.e, tt: o.at }; if (c.state === 'sent') c.state = 'open'; c.at = Math.max(c.at, Date.now()); if (o.e) { c.hot = { i: m.i, e: o.e, at: o.at }; fire('react', by, m, o.e); } persist('chats'); bump(); }
+export const peekOf = m => A.cut(m.x || aboutText(m.ab) || '', 140);
+export function dropMsg(id, i) { const c = S.chats[id]; if (!c) return; hush(c.msgs.filter(m => m.i === i)); c.msgs = c.msgs.filter(m => m.i !== i); c.gone = [...(c.gone || []), i].slice(-60); persist('chats'); bump(); }
+export function dropChat(id) { const c = S.chats[id]; if (!c) return; hush(c.msgs); c.gone = [...(c.gone || []), ...c.msgs.filter(m => !m.me).map(m => m.i)].slice(-60); c.msgs = []; delete c.hot; c.unread = 0; persist('chats'); note(true); bump(); }
+// A letter that came for a key this phone no longer has, or never had: it was on its way while I moved. I ask for it again, with a new key.
+const asked = new Map(); function lost(by, env) { if (asked.size > 60) asked.clear(); const l = (asked.get(by) || []).filter(t => Date.now() - t < 864e5); if (l.length > 30 || asked.size > 59) return; asked.set(by, [...l, Date.now()]); whisper(by, { t: 'lk', e: env }); }
+const outbox = []; function again(by, env) { const c = S.chats[by], m = c && c.msgs.find(x => x.me && x.env === env), k = outbox.findIndex(x => x[0] === env && x[1] === by); if (m) { if ((m.tries || 0) > 4) return; m.tries = (m.tries || 0) + 1; const { me, env: _, ok, tries, re, got, ...wire } = m; m.env = G.compose(by, wire).id; persist('chats'); } else if (k >= 0) { const [, , o] = outbox.splice(k, 1)[0]; G.compose(by, o); } }
+// A sealed note between two phones that isn't part of a conversation.
+export function whisper(id, body) { const o = { i: hex(rand(6)), at: Date.now(), ...body, me: myLight() }, { id: env } = G.compose(id, o); if (body.t !== 'lk') { outbox.push([env, id, o]); if (outbox.length > 40) outbox.shift(); } if (hub && !G.peers.has(id)) hub.knock(id); }
 function receive(by, o, env) {
   if (!o || typeof o !== 'object') return; if (o.t === 'v') { if (o.me instanceof Uint8Array) G.addLight(o.me); if (S.people.has(by)) fire('veil', by, o); return; }
-  const known = S.chats[by] || { msgs: [], state: 'new', unread: 0, at: 0 }, msg = clean(o, known); if (!msg) return; if (o.me instanceof Uint8Array) G.addLight(o.me); if (msg.t === 'see' && msg.s === 2 && S.sent[msg.g] && !known.msgs.some(x => x.t === 'see' && x.g === msg.g)) { const c = chat(by), l = S.sent[msg.g]; c.state = 'open'; c.msgs.push({ i: 'l' + msg.g, t: 'see', s: 1, g: msg.g, x: l.x, at: l.at, me: 1, ok: 1 }); } if (!S.people.has(by)) return; const c = chat(by); if (Array.isArray(o.ph)) for (const x of o.ph.slice(0, 3)) if (Array.isArray(x) && x[0] instanceof Uint8Array && x[0].length === 16 && x[1] instanceof Uint8Array && x[1].length === 32) (c.ph = c.ph || {})[hex(x[0])] = hex(x[1]); if (c.msgs.some(x => x.i === o.i)) return;
+  if (o.t === 'lk') { if (o.me instanceof Uint8Array) G.addLight(o.me); if (typeof o.e === 'string') again(by, o.e); return; } if (o.t === 'vk') return heard(by, o.i); if (o.t === 're') { const msg = clean(o, { msgs: [], state: 'open' }); return msg && reacted(by, msg); }
+  if (/^l[jioa]$/.test(o.t)) { const msg = clean(o, { msgs: [] }); if (!msg) return; if (o.me instanceof Uint8Array) G.addLight(o.me); if (hooks.lamp && S.people.has(by)) hooks.lamp(by, msg); return; } // about a lantern: not part of any conversation
+  const known = S.chats[by] || { msgs: [], state: 'new', unread: 0, at: 0 }, msg = clean(o, known); if (!msg) return; if (o.me instanceof Uint8Array) G.addLight(o.me); if (msg.t === 'see' && msg.s === 2 && S.sent[msg.g] && !known.msgs.some(x => x.t === 'see' && x.g === msg.g)) { const c = chat(by), l = S.sent[msg.g]; c.state = 'open'; c.msgs.push({ i: 'l' + msg.g, t: 'see', s: 1, g: msg.g, x: l.x, at: l.at, me: 1, ok: 1 }); } if (!S.people.has(by)) return; const c = chat(by); if (Array.isArray(o.ph)) for (const x of o.ph.slice(0, 3)) if (Array.isArray(x) && x[0] instanceof Uint8Array && x[0].length === 16 && x[1] instanceof Uint8Array && x[1].length === 32) (c.ph = c.ph || {})[hex(x[0])] = hex(x[1]); if (c.msgs.some(x => x.i === o.i) || (c.gone || []).includes(o.i)) return; const e = (c.early || []).find(x => x.to === msg.i); if (e) { msg.re = { them: e.e, tt: e.at }; c.early = c.early.filter(x => x !== e); }
   if (c.state === 'got' && c.msgs.filter(x => !x.me).length >= 1 && !c.msgs.some(x => x.me)) return; // one flash until you answer: nobody can flood a stranger
-  c.msgs.push(msg); c.msgs.sort((a, b) => a.at - b.at); if (c.msgs.length > 2000) c.msgs = c.msgs.slice(-2000); c.at = Date.now(); c.unread++; if (c.state === 'new') c.state = 'got'; else if (c.state === 'sent') c.state = 'open'; G.pinned.add(by); S.flags.mailSince = Math.floor(Date.now() / 1000) - 3 * 86400; persist('chats', 'flags'); fire('message', by, msg); bump();
+  c.msgs.push(msg); c.msgs.sort((a, b) => a.at - b.at); if (c.msgs.length > 2000) c.msgs = c.msgs.slice(-2000); c.at = Date.now(); c.unread++; if (c.state === 'new') c.state = 'got'; else if (c.state === 'sent') c.state = 'open'; G.pinned.add(by); S.flags.mailSince = Math.floor(Date.now() / 1000) - 3 * 86400; persist('chats', 'flags'); if (msg.t === 'voice') setTimeout(() => hear(by, msg, () => bump()), 50); fire('message', by, msg); bump();
 }
 export function readChat(id) { const c = S.chats[id]; if (c && c.unread) { c.unread = 0; persist('chats'); bump(); } if (hub) hub.knock(id); }
 export const unread = () => Object.values(S.chats).reduce((s, c) => s + (c.unread ? 1 : 0), 0);
@@ -317,7 +378,7 @@ let own = [], sums = {}, noteT = null, lastNote = 0, dirty = false, hunting = nu
 export const mySentences = () => sentences(ent), myEnt = () => ent, myCode = () => 'nekuno:' + b64u(cat(Uint8Array.of(5), ent)), isMe = e => hex(e) === hex(ent), where = () => native ? 'phone' : typeof innerWidth !== 'undefined' && innerWidth < 720 ? 'phone browser' : 'computer';
 const lightOf = id => { const p = S.people.get(id); return p && !p.fake && p.rec ? p.rec.bytes : null; }, friends = () => real().filter(p => S.chats[p.id] || p.rec.met).map(p => p.rec.bytes), clock = () => Math.max(Math.floor(Date.now() / 1000), (S.flags.lead || 0) + 1, ...own.map(s => s.at + 1)), digest = s => hex(H('sum', s)).slice(0, 16);
 const steady = f => { const { seq, noted, keepers, lead, mailSince, sp, back, blobs, ...rest_ } = f; return rest_; }, coreNow = () => JSON.stringify(P.core({ ...S, flags: steady(S.flags) }));
-export const allOfMe = () => P.everything(S, D, friends(), dev, Object.fromEntries(mineParts));
+export const allOfMe = () => P.everything(S, D, friends(), dev, Object.fromEntries([...mineParts, ...((S.me.more.v || { i: [] }).i.map(i => [i, said.get(i)]).filter(x => x[1]))]));
 async function keeping() {
   for (const [k, s] of await db.all('slips')) G.slips.set(k, s); G.on('slip+', (k, s) => db.put('slips', k, s).catch(() => { })); G.on('slip-', k => db.del('slips', k).catch(() => { })); if (S.moved) return;
   own = ((await db.get('kv', 'own')) || []).filter(P.genuine); sums = (await db.get('kv', 'sums')) || {}; for (const id in S.flags.keepers || {}) G.keepers.set(id, S.flags.keepers[id]); S.safe.friends = G.keepers.size; S.safe.at = S.flags.noted || 0; G.setOwn(D, own);
@@ -372,7 +433,7 @@ async function adopt(e, o, at, claim) {
   for (const b of o.lights) try { const u = unpack(b); await db.put('lights', u.id, { b, first: mins(), met: (f.met || {})[u.id] || 0, got: mins() }); } catch { }
 }
 // The light lives on another device now, and this one starts with an empty page.
-export async function startOver() { asleep = true; if (board) board.stop(); if (hub) hub.stop(); await db.wipe(); call('keep', ''); }
+export async function startOver() { asleep = true; if (board) board.stop(); if (hub) hub.stop(); await db.wipe(); lived(shed, 0); call('keep', ''); }
 export function extinguish() {
   const b = pack({ name: '', ans: {}, gone: true }, sk, Math.max(mins(), S.flags.seq || 0) + 1), at = clock(), gone = own.map(s => P.slip(D, s.n, at, null)); G.relay({ k: 'lt', r: [b] }); if (gone.length) G.relay({ k: 'kc', o: 1, c: gone.map(P.wire) }); G.own = []; if (board) { board.take(Shelf.spot.open(sk, S.flags.shelf || undefined)); for (const d of S.doors) board.take(Shelf.spot.door(sk, d.k)); for (const id in S.flags.blobs || {}) board.take(blobSpot(id)); for (const r of board.r) if (r.up && r.kind === 'nostr') for (const s of gone) r.keep(s); board.forget(D); } clearTimeout(noteT); asleep = true;
   return new Promise(f => setTimeout(async () => { if (board) board.stop(); if (hub) hub.stop(); const pic = await db.get('kv', 'pic').catch(() => null); if (pic && pic.uri) call('dropPicture', pic.uri); call('keep', ''); await db.wipe(); f(); }, 1500));
@@ -392,7 +453,7 @@ const WILD = ['Pick it', 'Walk past']; export const isWild = q => q.a.length ===
 export function pickWild(h, yes) { if (yes) answerExtra(h, 0, 1, 1); else { S.passed[h] = Date.now(); persist('passed'); } }
 
 /* ---------- doors ---------- */
-const idOf = d => d.id || (d.id = doorId(unhex(d.k))), keys = () => S.doors.map(d => ({ id: idOf(d), key: unhex(d.k) })), sealed = () => !!(S.me.sealed && S.doors.length);
+const idOf = d => d.id || (d.id = doorId(unhex(d.k))), keys = () => circles().map(d => ({ id: idOf(d), key: unhex(d.k) })), sealed = () => !!(S.me.sealed && S.doors.length);
 // Four marks travel in every light: real ones for the doors you hold, steady filler for the rest, so nobody can count your doors.
 function marks() { return cat(...[0, 1, 2, 3].map(i => S.doors[i] ? doorTag(unhex(S.doors[i].k), pk) : H('filler', sk, String(i)).slice(0, 6))); }
 function redoor() { G.setDoors(keys()); persist('doors', 'me'); publish(true); shelve(); if (hub) hub.setRooms(rooms()); bump(); }
@@ -422,5 +483,5 @@ export function unwrap(g) {
   if (g.n && g.n.trim()) put({ i: 'n' + mark, t: 'msg', x: g.n }); if (g.b && g.b.length) put({ i: 'b' + mark, t: 'bunch', f: g.b, x: '' }); if (g.e) put({ i: 'e' + g.e.i, t: 'see', s: 1, g: g.e.i, x: g.e.x }); if (g.d) put({ i: 'c' + g.d.i, t: 'deck', g: g.d.i, d: g.d.k }); if (c.msgs.length) { if (c.state === 'new') c.state = 'open'; c.at = Date.now(); } else delete S.chats[id]; G.pinned.add(id); persist('chats', 'flags'); bump(); return id;
 }
 // The first words to someone who only knows you from a link have to be a flash, like any other hello.
-export const firstWord = id => { const c = S.chats[id]; return !c || !c.msgs.some(m => !['yes', 'cards'].includes(m.t)) || (c.gift && !c.msgs.some(m => m.me)); };
+export const firstWord = id => { const c = S.chats[id]; return !c || (c.state !== 'open' && !c.msgs.some(m => !['yes', 'cards'].includes(m.t))) || (c.gift && !c.msgs.some(m => m.me)); };
 export { native, call, onNative, E, b64, unb64, hex, unhex };

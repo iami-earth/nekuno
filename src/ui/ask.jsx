@@ -1,4 +1,4 @@
-import { useS, useNav, useShown, useState, useEffect, useRef, useMemo, buzz, snd, Potoo, Bug, Icon, Top, Backdrop, back, go, swap, pc, nf, toast, N, sheet, turn, quiet } from './kit.jsx';
+import * as L10 from '../lang.js'; import { useS, useNav, useShown, useState, useEffect, useRef, useMemo, buzz, snd, Potoo, Bug, Icon, Top, Backdrop, back, go, swap, pc, nf, toast, N, sheet, turn, quiet } from './kit.jsx';
 import * as K from '../core.js'; import { E } from '../core.js'; import * as W from '../words.js'; import { species } from '../art.js'; import { shareNight, shareMe } from './cards.js'; import { Crowd, lines, say as saying } from './rings.jsx'; import { HID } from '../bond.js'; import { useCrowd } from './ten.jsx';
 
 /* ---------- moving on by itself, in plain sight ---------- */
@@ -65,7 +65,7 @@ export function Deck() {
   if (q === undefined) return <div class="page full"><Top t="" /><div class="col mid" style="padding-top:60px"><Potoo mood="shock" size={150} /><h2>You answered all of it.</h2><p class="dim">Every question I have. I have nothing left. Write me new ones.</p><button class="btn" onClick={() => swap('forge')}>Write a question</button>{prev && <button class="btn ghost sm" onClick={prev}>Back</button>}</div></div>;
   if (card) return <div class="page full" key={'c' + i}>{head}<div class="col mid pop" style="padding-top:26px;gap:18px">
     {card.k === 'grow' ? <><Bug v={v} id={K.myId()} n={n} size={230} live /><h2>Your firefly grew.</h2><p class="dim">{nx ? `${nx - n} more answers until it changes again.` : 'Fully grown. It keeps shifting as you do.'}</p></>
-      : card.k === 'shift' ? <><Bug v={v} id={K.myId()} n={n} size={220} live /><p class="dim">You were {/^[AEIOU]/.test(card.was) ? 'an' : 'a'} {card.was}.</p><h1 class="mango">{card.now}</h1><p class="dim">Your last answers moved something. This fits better now.</p></>
+      : card.k === 'shift' ? <><Bug v={v} id={K.myId()} n={n} size={220} live /><p class="dim">You were {L10.kind(card.was)}.</p><h1 class="mango">{card.now}</h1><p class="dim">Your last answers moved something. This fits better now.</p></>
       : card.k === 'note' ? <><Potoo mood="glad" size={120} /><h2>New page in your field notes</h2><div class="paper" style="text-align:left;font-size:20px;line-height:1.38">{card.f.t}</div></>
         : <Odds />}
     <button class="btn" onClick={() => setCard(null)}>Keep going</button>{(card.k === 'grow' || card.k === 'shift') && <button class="btn ghost sm" onClick={() => shareMe('me')}>Show someone</button>}</div></div>;

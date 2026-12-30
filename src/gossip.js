@@ -1,7 +1,7 @@
 // How the swarm works: any two phones that meet compare notes and each leaves knowing more.
 // Every phone keeps the lights most like its owner's plus a random handful, so nobody needs to hold everyone.
 import { enc, dec, hex, unhex, rand, cat, eq } from './bytes.js';
-import { H, channel, seal, open, mailTag, verify, sign } from './crypto.js';
+import { H, channel, seal, open, sealFresh, openFresh, newSecret, pub, shared, mailTag, verify, sign } from './crypto.js';
 import { unpack, mins, tidy, DOORS, TAG } from './light.js'; import { genuine, wire, YEAR } from './keep.js';
 
 const WEEK = 7 * 1440, MAIL_TTL = 14 * 1440, FRAME = 60000;
@@ -71,12 +71,12 @@ export class Gossip {
   /* ----- mail: sealed letters, carried by whoever passes ----- */
   week() { return Math.floor(this.mins() / WEEK); }
   myTags() { const w = this.week(); return [w - 2, w - 1, w, w + 1].map(x => mailTag(this.pk, x)); }
-  compose(toId, obj) { const to = unhex(toId), box = seal(this.sk, to, obj), e = { to: mailTag(to, this.week()), x: this.mins() + MAIL_TTL, b: box }; const id = this.envId(e); this.mail.set(id, { ...e, own: true, by: this.id, at: this.mins() }); this.relay({ k: 'ml', e: [e] }); this.emit('envelope', id, e); return { id, e }; }
+  compose(toId, obj) { const to = unhex(toId), L = this.lights.get(toId), k = this.locks && L && L.u.ver > 6 ? this.locks.to(toId, L.u.key) : null, box = k ? sealFresh(this.sk, to, k, { ...obj, rk: this.locks.mine(toId) }) : seal(this.sk, to, obj), e = { to: mailTag(to, this.week()), x: this.mins() + MAIL_TTL, b: box }; const id = this.envId(e); this.mail.set(id, { ...e, own: true, by: this.id, at: this.mins() }); this.relay({ k: 'ml', e: [e] }); this.emit('envelope', id, e); return { id, e }; }
   envId(e) { return hex(H('env', e.b)).slice(0, 24); }
   addMail(e, from = null) {
     if (!e || !(e.b instanceof Uint8Array) || e.b.length > LIMITS.mailSize || e.b.length < 100 || typeof e.to !== 'string' || !(e.x > this.mins()) || e.x > this.mins() + MAIL_TTL + 60) return false;
     const id = this.envId(e); if (this.seenMail.has(id) || this.mail.has(id)) return false; this.seenMail.set(id, e.x);
-    if (this.myTags().includes(e.to)) { const got = open(this.sk, e.b); if (got) { const by = hex(got.from); if (!this.blocked.has(by)) this.emit('mail', by, got.obj, id); return true; } }
+    if (this.myTags().includes(e.to)) { const got = open(this.sk, e.b) || (this.locks && openFresh(this.sk, e.b, (by, tag) => this.locks.find(by, tag))); if (got) { const by = hex(got.from); if (this.blocked.has(by)) return true; if (got.lost) { this.emit('lost', by, id); return true; } if (this.locks && got.obj && got.obj.rk) this.locks.heard(by, got.tag, got.obj.rk, got.obj.at); this.emit('mail', by, got.obj, id); return true; } }
     this.mail.set(id, { to: e.to, x: e.x, b: e.b, at: this.mins() }); this.relay({ k: 'ml', e: [{ to: e.to, x: e.x, b: e.b }] }, from);
     if (this.mail.size > LIMITS.mail) { const k = [...this.mail].filter(([, m]) => !m.own).sort((a, b) => a[1].x - b[1].x); for (const [i] of k.slice(0, this.mail.size - LIMITS.mail)) this.mail.delete(i); } return true;
   }
@@ -111,12 +111,12 @@ export class Gossip {
   /* ----- links ----- */
   // link: { kind, send(Uint8Array), close(), onmessage, onclose }
   attach(link) {
-    const p = { link, nonce: rand(16), ready: false, id: null, since: this.now(), budget: 0 }; const drop = () => { if (p.dead) return; p.dead = true; clearInterval(p.timer); if (p.id && this.peers.get(p.id) === p) { this.peers.delete(p.id); this.emit('peer', p, false); } try { link.close(); } catch { } };
+    const once = newSecret(), p = { link, nonce: rand(16), ready: false, id: null, since: this.now(), budget: 0 }; const drop = () => { if (p.dead) return; p.dead = true; clearInterval(p.timer); if (p.id && this.peers.get(p.id) === p) { this.peers.delete(p.id); this.emit('peer', p, false); } try { link.close(); } catch { } };
     p.drop = drop; link.onclose = drop; const raw = o => { const b = enc(o); this.stats.out += b.length; link.send(b); };
     link.onmessage = b => { this.stats.in += b.length; if (b.length > FRAME * 4) return drop(); try {
-      if (!p.ch) { const m = dec(b); if (m.k !== 'hi' || !(m.p instanceof Uint8Array) || m.p.length !== 32 || eq(m.p, this.pk) || this.blocked.has(hex(m.p))) return drop(); p.pk = m.p; p.id = hex(m.p); p.version = m.v; p.theirNonce = m.n; p.ch = channel(this.sk, this.pk, m.p, p.nonce, m.n); this.push(p, { k: 'ok' }); return; }
+      if (!p.ch) { const m = dec(b); if (m.k !== 'hi' || !(m.p instanceof Uint8Array) || m.p.length !== 32 || eq(m.p, this.pk) || this.blocked.has(hex(m.p))) return drop(); p.pk = m.p; p.id = hex(m.p); p.version = m.v; p.theirNonce = m.n; p.ch = channel(this.sk, this.pk, m.p, p.nonce, m.n, m.e instanceof Uint8Array && m.e.length === 32 ? shared(once, m.e) : undefined); this.push(p, { k: 'ok' }); return; }
       const m = p.ch.open(b); if (!p.ready) { if (m.k !== 'ok') return drop(); this.settle(p); return; } this.handle(p, m); } catch (e) { drop(); } };
-    raw({ k: 'hi', p: this.pk, n: p.nonce, v: this.version }); setTimeout(() => { if (!p.ready) drop(); }, 15000); return p;
+    raw({ k: 'hi', p: this.pk, n: p.nonce, v: this.version, e: pub(once) }); setTimeout(() => { if (!p.ready) drop(); }, 15000); return p;
   }
   settle(p) {
     const other = this.peers.get(p.id), rank = { lan: 3, rtc: 2, relay: 1 }; // two routes to one person: both sides keep the same, better one

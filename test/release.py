@@ -1,7 +1,7 @@
 # The exact files from inside the signed APK, with their security policy switched on.
 import sys, time, subprocess, json, base64, shutil, zipfile; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from walk import *
 shutil.rmtree('/tmp/rel', ignore_errors=True); zipfile.ZipFile(ROOT+'/dist/Nekuno.apk').extractall('/tmp/rel'); srv = subprocess.Popen([sys.executable,'-m','http.server','8124','-d','/tmp/rel/assets/www'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.7); errs=[]
-SH="window.__opts={net:false}; window.NekunoNative={getGift(){return ''},vibrate(){},ready(){window.__rdy=1},version(){return '5.0'},device(){return 'x'},kept(){return ''},keep(){},savePicture(){return ''},lanInfo(){return 'null'},noteState(){return 'default'},shareImage(b,t){window.__img=b;window.__txt=t},shareText(t){window.__txt=t},shareFile(b,n,t,x){window.__film=[n,t,b.length,x];return 'ok'},watch(){},lanStart(){},lanStop(){},notify(){},setName(){},saveFile(n,b){window.__file=[n,b]},openFile(){return 'ok'},askNotify(){},keepOn(){},torch(){}}"
+SH="window.__opts={net:false}; window.NekunoNative={getGift(){return ''},vibrate(){},ready(){window.__rdy=1},version(){return '7.0'},device(){return 'x'},kept(){return ''},keep(){},savePicture(){return ''},lanInfo(){return 'null'},noteState(){return 'default'},shareImage(b,t){window.__img=b;window.__txt=t},shareText(t){window.__txt=t},shareFile(b,n,t,x){window.__film=[n,t,b.length,x];return 'ok'},watch(){},lanStart(){},lanStop(){},notify(){},setName(){},saveFile(n,b){window.__file=[n,b]},openFile(){return 'ok'},askNotify(){},keepOn(){},torch(){}}"
 def until(pg, e, ms=15000):
     for _ in range(ms//100):
         if pg.evaluate('!!('+e+')'): return

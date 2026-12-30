@@ -1,14 +1,39 @@
-# Nek.uno 5.0
+# Nek.uno 7.0
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
-**[Try live at nek.uno](https://nek.uno/)** · **[Versión en español](https://nek.uno/es/)** · **[Install on Zapstore (Android)](https://zapstore.dev/apps/app.nekuno)** · **[Download `Nekuno.html` (1.1 MB) & `Nekuno.apk` (0.6 MB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Zero servers, zero trackers**
+**[English](https://nek.uno/)** · **[Español](https://nek.uno/es/)** · **[中文](https://nek.uno/zh/)** · **[Install on Zapstore (Android)](https://zapstore.dev/apps/app.nekuno)** · **[Download `Nekuno.html` (1.5 MB) & `Nekuno.apk` (0.8 MB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Zero servers, zero trackers**
 
 Find people who would have answered like you. No account, no company in the middle, no backend server, no trackers, no cost. Adults (18+) only.
 
 Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
+
+## New in 7.0
+
+<p><img src="web/shot-10.jpg" width="31%" alt="A conversation: something from a page, a voice message, a reply with a quote"> <img src="web/shot-11.jpg" width="31%" alt="The first page in Chinese"> <img src="web/shot-12.jpg" width="31%" alt="Tonight, in Spanish"></p>
+
+* **English, Español, 中文.** The whole app in three languages from one build: 252 questions with their answers, 160 flowers, all games, the hotel, the films, the drawing game's words and the two sentences that bring a light back. People who read different languages still meet: answers travel as numbers, so everyone sees them in their own language.
+* **Letters that feel like a conversation.** React with an emoji, reply with a quote, send your voice. Hold a letter down, or pull it to the right.
+* **Talk about what you just read.** Hold any answer, sentence, flower or photo on somebody's page and it goes into the conversation as a quote, together with what you said yourself.
+* **Forward secrecy.** The keys of letters change with every answer and the old ones are thrown away. Whoever finds your two sentences one day still can't read what came before ([how](#how-letters-forget-their-keys-srcratchetjs)).
+* **A hello in your own voice** on your page, up to 20 seconds, and photos of up to 960 × 1200 pixels instead of 640 × 800.
+* **iPhone.** The app on the Home Screen fills the whole glass, and the text box stays on the keyboard in Safari.
+
+Letters to people with an older version arrive as before: a reaction or a quote becomes plain words for them.
+
+## New in 6.0
+
+<p><img src="web/shot-7.jpg" width="31%" alt="A lantern: a title, a time, a city, and how many people it still needs"> <img src="web/shot-8.jpg" width="31%" alt="The carousel: two people at a table, with something they both said"> <img src="web/shot-9.jpg" width="31%" alt="The roof of Hotel Potoo at midnight on New Year's Eve"></p>
+
+* **Lanterns.** The best thing about the old days was meeting in person. Pick a day, a place and what you'd like to do, and say how many people it takes. The lantern stays dark until that many have said yes, so nobody ever stands there alone. Title, time and city travel with your light. The exact place is sealed and only opens for people you let in, once the lantern is lit. Potoo looks for an evening when people near you are free and *everybody gets along with everybody*, not only with you. When you're there, all phones of the circle blink in the same colour and rhythm so you find each other, and *Who said that?* breaks the ice: one rare answer from everybody, go and find out whose it is. Afterwards you can say secretly whom you'd like to see again. Lanterns also hang in the hotel.
+* **The carousel.** A room in the hotel that turns as soon as four people are there. Everybody is seated two by two, best fits first and nobody twice, for three minutes. What is said at a table is sealed for the two at it. At the end you can say you'd like to meet again, and they only find out if they say it too. Its bell rings only on phones of people who fit somebody who is waiting.
+* **The roof.** Send up a wish as a paper lantern, catch somebody else's, and answer it. The moon is tonight's real moon. On New Year's Eve midnight arrives there once an hour, all around the Earth.
+* **The little one.** What two bugs would have together: it takes after both, has a name made from both, and habits to match. As a film to send. In a conversation it starts as an egg that grows on every day both of you write. Days without a word do nothing to it.
+* **An omen in two halves.** You get the first half of a sentence every night. The second half only opens on the phone of whoever you send it to.
+* **For groups:** awards night (everybody gets one, for whatever sets them apart from exactly these people), a photo booth in every room, and a song in which everybody present is one voice.
+* **This seat is free.** Your phone as a sign on a café table. A stranger scans it, answers six questions, and you both know how well you fit.
 
 ## New in 5.0
 
@@ -31,7 +56,7 @@ Fireflies find their own kind in the dark by answering each other's flash. Nek.u
 
 It ships in two forms that talk directly to each other peer to peer:
 
-* **Single-file web app (`Nekuno.html`, ~1.1 MB).** Everything (UI, Bayesian matching engine, WebAudio synth, procedural SVG artwork, secp256k1/ChaCha20 cryptography, Nostr/MQTT/WebRTC P2P mesh, and fonts) lives in one self-contained HTML file with zero external runtime dependencies. `dist/site/` adds a manifest and service worker so [https://nek.uno](https://nek.uno/) installs as an offline-capable PWA.
+* **Single-file web app (`Nekuno.html`, ~1.2 MB).** Everything (UI, Bayesian matching engine, WebAudio synth, procedural SVG artwork, secp256k1/ChaCha20 cryptography, Nostr/MQTT/WebRTC P2P mesh, and fonts) lives in one self-contained HTML file with zero external runtime dependencies. `dist/site/` adds a manifest and service worker so [https://nek.uno](https://nek.uno/) installs as an offline-capable PWA.
 * **Native Android app (`Nekuno.apk`, ~0.6 MB).** Android 8 or newer, built without Gradle bloat. Discovers nearby phones on the same Wi-Fi without internet and can serve Nek.uno directly to iPhones and laptops in the same room.
 
 ## What is inside
@@ -41,7 +66,7 @@ It ships in two forms that talk directly to each other peer to peer:
 | One person | **Ten thousand lights**: six questions, an invented crowd as varied as real people, and who is left. **Potoo**, a bug-eyed night bird that locks its prediction face down before you answer each of 252 questions, then reveals whether it called you right. *Who says what?*: who answers like you and who never would. Five shared questions a night, the same for everyone on Earth. **The night walk**: a scroll that ends, fifteen flowers, each a thought or feeling you pick or pass. A unique procedural firefly creature, synth tune, species name, and field notes grown from your answers. A letter to someone you have not met. A jar for what people see in you. | 1 person |
 | Two people | **Duets** by link: who knows whom, and how well you fit. **A secret yes** (six kinds, using private equality proofs so only mutual yeses ever open). **Secret cards** in four decks, in person, in chat, or as a `#` hash link. **What I see in you**, which opens only when both have written. Flowers. Read my mind. Two creatures as a musical duet and meshing gears. Hold your light together. | 2 people |
 | A room | **Campfire**: a party game that tells on everybody. **Doors**: private circles with a wall and a constellation, invisible from outside. **Set the tables**: seats up to 120 people where they will actually get along. Lights out: phones on a table fall into step. | 2 to 120 people, works offline around an Android phone |
-| Everyone | **Hotel Potoo**: live rooms to walk, talk and play in. **The hunt**: fly through the dark and find people by warmth. **Invitations**, free evenings you share, what you can give and what you could use. Search by fit, likeness, shared oddness, 24 hidden personality dials, any answer, age, distance, language, or doors. Nets: saved searches that keep watching. One introduction a night, and only for a rare reason. | Grows with the P2P swarm |
+| Everyone | **Lanterns**: gatherings in a real place or in the hotel, lit only once enough people have said yes. **Hotel Potoo**: live rooms to walk, talk and play in, with a carousel that seats you with your best fit and a roof full of wishes. **The hunt**: fly through the dark and find people by warmth. **Invitations**, free evenings you share, what you can give and what you could use. Search by fit, likeness, shared oddness, 24 hidden personality dials, any answer, age, distance, language, or doors. Nets: saved searches that keep watching. One introduction a night, and only for a rare reason. | Grows with the P2P swarm |
 
 There are no fake users. Optional "practice souls" are clearly labelled and can be switched off. The residents of the hotel are invented too, carry lilac names and a label, and make room as people arrive. Nobody is ever ranked by attractiveness; the engine only scores pairs, never individuals.
 
@@ -82,17 +107,42 @@ Simulated rank correlation against the full 252-question ground truth (`node tes
 * **Private equality (`veil.js`, `bond.js`):** For *A secret yes*, *Secret cards*, and hidden answers, two devices run a Diffie-Hellman private equality test on `secp256k1` over fixed-size padded slot vectors. Both devices blind their slots with ephemeral scalars and exchange double-blinded points; only matching slots collide. Unmatched slots are indistinguishable from "no", "unseen", or "never dealt".
 * **Private Doors (`gossip.js`):** A Door is a random secret key shared via link (`#` fragment, never sent to any HTTP server). Each light carries four keyed marks; holders of the Door key recognize members while outsiders see random noise. Sealed lights are only transmitted after mutual cryptographic proof of Door membership.
 
+## How letters forget their keys (`src/ratchet.js`)
+
+* Every phone keeps a small set of temporary keys. A new public one travels inside every sealed letter, and the next answer is sealed to it. The first letter to a stranger uses a key that rests in their light and changes every week.
+* Letters are sealed to the temporary key *and* the lasting one, so a wrong or old temporary key can never be weaker than before.
+* Old private keys are erased two days after their replacement was used. The two days are for letters that are still on their way.
+* The temporary keys never go into sealed copies or pictures. A light that comes back on a new phone starts with fresh ones; a letter that was sealed to a lost key is asked for again by itself.
+* What this doesn't do: it doesn't protect what a phone still shows. Settings can keep the words of your letters out of the copies.
+
 ## How the P2P network works (`src/board.js`, `src/rtc.js`, `src/gossip.js`, `native/`)
 
 * **Zero central server:** [https://nek.uno](https://nek.uno/) serves static files only. No database, no user accounts, no analytics scripts, and after the page has loaded only one kind of call back to it: a look at `version.json` every ten minutes, to offer newer versions.
 * **Cross-network discovery:** Devices announce encrypted presence on volunteer-run public Nostr relays (`kind 21077`) and MQTT-over-WebSocket brokers (`src/board.js`), then upgrade to direct encrypted WebRTC DataChannels (`src/rtc.js`). If strict NAT blocks WebRTC, encrypted frames fall back seamlessly over the relays.
 * **Being found while asleep (`src/shelf.js`):** With *Let people find me while I sleep* on, a light also rests on public boards for up to 30 days. There are many small shelves instead of one pile: one for everyone, one per country, a few for people who answer alike, sixteen by chance. A device reads five of them, at most about 500 lights, no matter how large the swarm is. On MQTT a shelf has 64 numbered places (256 on the one for everybody, two per light), so it cannot grow. Each light carries a proof of work (about a second on a phone, bound to its content and the day), and devices turn away lights from strangers that contain web addresses or repeat somebody else's line word for word.
 * **Copies and lights kept apart:** sealed copies are signed with a different key and placed at a different time, and only half of the boards ever get to see somebody's light.
-* **Pages and photos (`src/album.js`):** A light has to fit in a QR code, so it only carries 16 bytes: the fingerprint of the page behind it. Whoever has the light asks its owner, or a public board, for exactly those bytes and checks them. Pieces are at most 21 KB, sealed, signed with a key of their own, and expire after 30 days. Photos are WebP or JPEG up to 41 KB; anything that isn't a real picture of a sane size is not shown. The key of a private photo travels inside a letter once both people have written. **Devices never pass on other people's pages or photos, only their own.** Version 4 clients skip the new fields and keep working.
+* **Pages and photos (`src/album.js`):** A light has to fit in a QR code, so it only carries 16 bytes: the fingerprint of the page behind it. Whoever has the light asks its owner, or a public board, for exactly those bytes and checks them. Pieces are at most 24 KB, sealed, signed with a key of their own, and expire after 30 days. Photos are WebP or JPEG up to 71 KB; anything that isn't a real picture of a sane size is not shown. The key of a private photo travels inside a letter once both people have written. **Devices never pass on other people's pages or photos, only their own.** Version 4 clients skip the new fields and keep working.
 * **The hotel (`src/hotel.js`, `src/ui/room.js`):** A room is a topic on the boards, sealed with its name (public rooms) or a key its guests hold (private ones), and it also runs over direct links and Wi-Fi. Every message is signed with the sender's light. Phones draw the same room from the same few messages: "I walk there", "I say this". Games follow from the clock: which question is up, when the bird opens its eyes, whose turn it is to draw. In the drawing room only a hash of the word travels, so nobody can peek. Each open room holds 22 guests, then another one opens, and one guest per room tells the front desk how many are there. Guests who flood a room are ignored after 22 messages in 6 seconds.
 * **Offline local Wi-Fi:** Android phones discover nearby peers on the same LAN and can host a local hotspot doorway so iPhones and laptops join with zero internet.
 * **Bounded gossip:** Peers exchange missing lights biased toward mutual similarity plus random exploration. In a 5,000-peer simulation where each node stores only 3% of the network (`node test/scale.mjs`), nodes discover 97% of their true top-10 closest matches within 10 gossip rounds.
 * **Sealed letters:** End-to-end encrypted (`secp256k1` ECDH + `HKDF-SHA256` + `ChaCha20-Poly1305`) and queued up to 14 days on relays and peers when a recipient is offline.
+
+## Languages (`lang/`, `tools/lang.mjs`)
+
+The source stays readable English. While building, `tools/lang.mjs` finds every text a person can read and looks it up in `lang/es.txt` and `lang/zh.txt`: the English on one line, the translation on the next. What isn't translated yet stays English.
+
+```bash
+node tools/lang.mjs              # how complete each language is
+node tools/lang.mjs missing zh   # what is still missing, ready to be filled in
+node tools/lang.mjs strays       # translations whose English no longer exists
+NEK=zh python3 test/small.py     # every page in Chinese on two small phones: nothing cut off, no leftover English
+```
+
+`{0}` is filled in while the app runs, `<2>...</2>` has its own look; a translation may move them or leave a number out. `studio.jsx: Write` means only the *Write* in that file, `q31: Yes` only the *Yes* of question 31. Corrections from native speakers are very welcome.
+
+To add a language: a new `lang/xx.txt`, its code in `LANGS` (`tools/lang.mjs`), its name in `src/lang.js`, its entry page in `SAY` (`tools/web.mjs`) and its two-sentence words (`src/phrase.xx.txt`, five lists of 256).
+
+The website has one page per language: `/` follows the browser, `/es/` and `/zh/` open in their language and show the right preview in a chat. All three share the same light, because they share an address.
 
 ## Quick start (build & test locally)
 
@@ -102,8 +152,8 @@ Requires Node.js 20+.
 git clone https://github.com/iami-earth/nekuno.git
 cd nekuno
 npm install
-npm test            # runs all 8 Node test suites (net1, net2, keep, veil, seat, shelf, duet, page)
-npm run build:web   # outputs dist/Nekuno.html (~1.1 MB) and dist/site/
+npm test            # runs all 10 Node test suites
+npm run build:web   # outputs dist/Nekuno.html (~1.5 MB) and dist/site/ with /, /es/ and /zh/
 ```
 
 To also build the native Android APK (`dist/Nekuno.apk`), you need JDK 17+, Python 3 with Pillow, and Android SDK `android.jar` / `d8.jar` / `apksigner.jar`:
@@ -118,9 +168,9 @@ export APKSIG=$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar
 
 `build.sh` automatically generates a local PKCS12 signing key inside `signing/` (gitignored) if one is not present. Android only updates an installed app with a file signed by the **same** key, so releases must always be built where the release key lives. `web/.well-known/assetlinks.json` names the certificate of the released app, which lets links to nek.uno open in it.
 
-The browser tests in `test/*.py` need Python with Playwright and Chrome. They only ever talk to boards on the same machine: `test/duet.py` (first minutes, dare, reply, film), `test/found.py` (found while asleep), `test/page.py` (pages, photos, parcels, version 4 neighbours), `test/hotel.py` (the hotel and its games), `test/keep.py` (losing and finding a light), `test/hostile.py`, `test/small.py` and others.
+The browser tests in `test/*.py` need Python with Playwright and Chrome. They only ever talk to boards on the same machine: `test/duet.py` (first minutes, dare, reply, film), `test/found.py` (found while asleep), `test/page.py` (pages, photos, parcels, version 4 neighbours), `test/hotel.py` (the hotel and its games), `test/keep.py` (losing and finding a light), `test/talk.py` (reactions, replies, voice, keys), `test/keys.py` (iPhone screen and keyboard), `test/hostile.py`, `test/small.py` and others.
 
-**Compatibility invariant for contributors:** Never reorder or delete existing questions in `src/bank*.txt`, flowers in `src/flowers.txt`, or cards in `src/decks.js`, or numbers in `src/things.js` (stored by index; append only at the end). Never alter `src/phrase.txt` (users keep their two recovery sentences on paper).
+**Compatibility invariant for contributors:** Never reorder or delete existing questions in `src/bank*.txt`, flowers in `src/flowers.txt`, or cards in `src/decks.js`, or numbers in `src/things.js` (stored by index; append only at the end). Never alter `src/phrase.txt`, `src/phrase.es.txt` or `src/phrase.zh.txt` (users keep their two recovery sentences on paper).
 
 ## Honest limits
 
@@ -129,7 +179,11 @@ The browser tests in `test/*.py` need Python with Playwright and Chrome. They on
 * Proof of work and wary devices make spam more expensive, not impossible. Anybody can invent people. "Met in person" and doors are the answer to that.
 * **Photos.** A photo for everyone rests on public boards next to your light: whoever has the light can open it, and can keep a copy. Nobody checks photos, because there is nobody in the middle. That is why strangers' photos stay a haze until you tap them, and why hiding and blocking are one touch away.
 * **The open rooms of the hotel are open.** Nek.uno writes nothing down, but anybody could be listening, like in any lobby. Rooms behind doors and rooms for two are sealed.
+* **Meeting in person.** Nek.uno can't check who anybody is, and nobody in the middle could step in. Title, day and city of a lantern are public with the light of whoever called it; the exact place is sealed, but everyone you let in can pass it on. Meet where other people are, tell a friend, leave whenever you like.
+* **Wishes** are public for three days, with the light of whoever sent them. Guests at a carousel table can remember or copy what you say, like at any table.
 * Results of games are what each phone says about itself. Somebody with a changed copy could claim to be faster than they are.
+* **Forward secrecy** begins once both people have version 7, and it covers letters, not doors or rooms. A letter you were sent before that keeps its old seal.
+* **iPhone.** The screen and keyboard fixes were built and tested against a simulation of how iOS behaves, not on a real iPhone. An icon that was added before 7.0 keeps the old blurred strip at the top until it is removed and added again. **Save your two sentences first: removing the icon can erase the light in it.**
 * **How it was tested.** With simulated phones (Chrome, and WebKit, which is Safari's engine), relays of three kinds on one machine, and the real Android code in a mock Android. Matching numbers come from simulated people. Whether two real people like each other, nobody can predict.
 * A closed browser tab cannot listen in the background; letters wait encrypted on peers and relays and arrive when you reopen the page. The Android app checks periodically if permitted.
 * Browser storage can be cleared by OS cleanup. Your two sentences or saved JPEG picture restore your light anywhere.

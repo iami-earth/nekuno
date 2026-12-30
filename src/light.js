@@ -1,5 +1,5 @@
 // A "light": one person's signed public profile, packed into a few hundred bytes so it fits in a QR code.
-import { Writer, Reader, cat, hex, unhex, clip, te } from './bytes.js';
+import { Writer, Reader, cat, hex, unhex, clip, te, td } from './bytes.js';
 import { H, sign, verify, pub } from './crypto.js';
 import { NQ, NF } from './engine.js';
 import { SEEK_KEYS } from './facets.js';
@@ -13,9 +13,14 @@ const BM = 32; // bitmap room for 256 built-in questions
 export const MAX = 2000, DOORS = 4, TAG = 6, NSWAP = 48;
 const bits = (ids, n) => { const b = new Uint8Array(n); for (const i of ids || []) if (i >= 0 && i < n * 8) b[i >> 3] |= 1 << (i & 7); return b; }, ones = b => { const o = []; for (let i = 0; i < b.length * 8; i++) if (b[i >> 3] >> (i & 7) & 1) o.push(i); return o; }, trim = b => { let n = b.length; while (n && !b[n - 1]) n--; return b.subarray(0, n); };
 
+// A lantern in a light: when and where people could meet. Flags: 1 in the hotel, 2 lit, 4 called off, 8 on the carousel.
+const lampOut = l => cat(unhex(l.i), new Writer().u32(l.w).u16(l.c == null ? 65535 : l.c).u8(l.s).u8(l.lo).u8(l.hi).u8(l.g).u8(l.f).done(), te.encode(clip(l.t, 190)));
+const lampIn = b => { const r = new Reader(b), l = { i: hex(r.raw(4)), w: r.u32(), c: r.u16(), s: r.u8(), lo: r.u8(), hi: r.u8(), g: r.u8(), f: r.u8() }; l.t = tidy(td.decode(b.subarray(r.p)), 190); if (l.c === 65535) l.c = null; return l.t && l.s < SEEK_KEYS.length && l.lo > 1 && l.hi >= l.lo && l.hi < 33 ? l : null; };
+
 // p: {name, born, gender, wants (bitmask of genders), seek [keys], city, langs [], line, prompts [[id, text]], ans {q:{a,acc,w}}, extra {hash:{a,acc,w}}, letter, gone, lesson,
 //     free (21 bits: morning, afternoon, evening of seven days), give [], need [], kept {flower: 2|3}, tags (door marks), sealed, plans [[kind, text]],
-//     wear [[thing, dye]], page (32 hex digits: where to find the longer page with the photos, see page.js in core)}
+//     wear [[thing, dye]], page (32 hex digits: where to find the longer page with the photos, see album.js),
+//     key (32 bytes: locks the first letter to this person, see ratchet.js), lamp { i, w: minutes, c: city, s: what for, lo, hi, g: how many so far, f: flags, t: title } (a gathering this person has called, see lantern.js)}
 export function pack(p, sk, seq = mins()) {
   const text = new Writer(); text.str(p.line || '', 160); const pr = (p.prompts || []).filter(x => x[1]).slice(0, 3); text.u8(pr.length); for (const [i, t] of pr) text.u8(i).str(t, 160); const pl = (p.plans || []).filter(x => x[1]).slice(0, 2); if (pl.length && !p.gone) { text.u8(pl.length); for (const [k, t] of pl) text.u8(k).str(t, 100); }
   const texts = text.done(), c = new Writer(), les = p.lesson && p.lesson.some(x => x);
@@ -26,7 +31,7 @@ export function pack(p, sk, seq = mins()) {
   const ex = Object.entries(p.extra || {}).slice(0, 24); c.u8(ex.length); for (const [h, x] of ex) c.raw(Uint8Array.from({ length: 6 }, (_, i) => parseInt(h.substr(i * 2, 2), 16))).u8(x.a << 4 | x.acc).u8(x.w);
   if (les) c.raw(Int8Array.from(p.lesson, x => Math.max(-100, Math.min(100, Math.round(x * 100)))));
   // Everything newer comes last as [kind, length, bytes]. Copies that don't know a kind skip it, and the signature still covers it.
-  const more = (k, b) => { if (b && b.length && !p.gone) c.u8(k).u8(b.length).raw(b); }; if (p.free) more(1, Uint8Array.of(p.free >> 16 & 31, p.free >> 8 & 255, p.free & 255)); if ((p.give || []).length || (p.need || []).length) more(2, cat(bits(p.give, 6), bits(p.need, 6))); more(3, p.tags); const kp = Object.keys(p.kept || {}).map(Number); more(4, trim(bits(kp, 32))); more(5, trim(bits(kp.filter(i => p.kept[i] > 2), 32))); more(6, Uint8Array.from((p.wear || []).slice(0, 6).flatMap(([i, d]) => [i, d >> 8 & 255, d & 255]))); if (/^[0-9a-f]{32}$/.test(p.page || '')) more(7, unhex(p.page)); more(8, Uint8Array.of(5));
+  const more = (k, b) => { if (b && b.length && !p.gone) c.u8(k).u8(b.length).raw(b); }; if (p.free) more(1, Uint8Array.of(p.free >> 16 & 31, p.free >> 8 & 255, p.free & 255)); if ((p.give || []).length || (p.need || []).length) more(2, cat(bits(p.give, 6), bits(p.need, 6))); more(3, p.tags); const kp = Object.keys(p.kept || {}).map(Number); more(4, trim(bits(kp, 32))); more(5, trim(bits(kp.filter(i => p.kept[i] > 2), 32))); more(6, Uint8Array.from((p.wear || []).slice(0, 6).flatMap(([i, d]) => [i, d >> 8 & 255, d & 255]))); if (/^[0-9a-f]{32}$/.test(p.page || '')) more(7, unhex(p.page)); more(8, Uint8Array.of(7)); more(10, p.key); if (p.lamp) more(9, lampOut(p.lamp));
   const core = c.done(), th = H('text', texts), sig = sign(H('light', core, th), sk), n = Uint8Array.of(core.length >> 8, core.length & 255);
   return cat(n, core, sig, Uint8Array.of(1), texts);
 }
@@ -42,7 +47,7 @@ export function unpack(b, { check = true } = {}) {
   const bm = r.raw(BM), ids = []; for (let q = 0; q < BM * 8; q++) if (bm[q >> 3] >> (q & 7) & 1) ids.push(q); const v = r.bits(ids.flatMap(() => [2, 4, 3])); p.ans = {}; ids.forEach((q, i) => { if (q < NQ) p.ans[q] = { a: v[i * 3], acc: v[i * 3 + 1], w: Math.min(4, v[i * 3 + 2]) }; });
   p.extra = {}; for (let i = r.u8(); i > 0; i--) { const h = hex(r.raw(6)), z = r.u8(); p.extra[h] = { a: z >> 4 & 3, acc: z & 15, w: Math.min(4, r.u8()) }; }
   if (f & 4) p.lesson = Array.from(new Int8Array(r.raw(24).buffer), x => x / 100);
-  p.free = 0; p.give = []; p.need = []; p.kept = {}; p.tags = null; p.wear = []; p.page = ''; p.ver = 4; while (r.p + 2 <= core.length) { const k = r.u8(), v = r.raw(r.u8()); if (k === 1 && v.length === 3) p.free = (v[0] & 31) << 16 | v[1] << 8 | v[2]; else if (k === 2 && v.length === 12) { p.give = ones(v.subarray(0, 6)); p.need = ones(v.subarray(6)); } else if (k === 3 && v.length === DOORS * TAG) p.tags = v; else if (k === 4) for (const i of ones(v)) { if (i < NF) p.kept[i] = 2; } else if (k === 5) { for (const i of ones(v)) if (p.kept[i]) p.kept[i] = 3; } else if (k === 6) for (let i = 0; i + 2 < Math.min(v.length, 18); i += 3) p.wear.push([v[i], v[i + 1] << 8 | v[i + 2]]); else if (k === 7 && v.length === 16) p.page = hex(v); else if (k === 8) p.ver = v[0]; }
+  p.free = 0; p.give = []; p.need = []; p.kept = {}; p.tags = null; p.wear = []; p.page = ''; p.ver = 4; p.lamp = null; p.key = null; while (r.p + 2 <= core.length) { const k = r.u8(), v = r.raw(r.u8()); if (k === 1 && v.length === 3) p.free = (v[0] & 31) << 16 | v[1] << 8 | v[2]; else if (k === 2 && v.length === 12) { p.give = ones(v.subarray(0, 6)); p.need = ones(v.subarray(6)); } else if (k === 3 && v.length === DOORS * TAG) p.tags = v; else if (k === 4) for (const i of ones(v)) { if (i < NF) p.kept[i] = 2; } else if (k === 5) { for (const i of ones(v)) if (p.kept[i]) p.kept[i] = 3; } else if (k === 6) for (let i = 0; i + 2 < Math.min(v.length, 18); i += 3) p.wear.push([v[i], v[i + 1] << 8 | v[i + 2]]); else if (k === 7 && v.length === 16) p.page = hex(v); else if (k === 8) p.ver = v[0]; else if (k === 9 && v.length > 15) p.lamp = lampIn(v); else if (k === 10 && v.length === 32) p.key = v; }
   p.line = ''; p.prompts = []; p.plans = []; p.full = full; if (full) { const t = new Reader(rest); p.line = tidy(t.str(), 160); for (let i = t.u8(); i > 0; i--) { const k = t.u8(), x = tidy(t.str(), 160); if (k < PROMPTS.length && x) p.prompts.push([k, x]); } if (t.p < rest.length) for (let i = Math.min(2, t.u8()); i > 0; i--) { const k = t.u8(); p.plans.push([k % 6, tidy(t.str(), 100)]); } p.plans = p.plans.filter(x => x[1]); }
   return p;
 }

@@ -29,7 +29,13 @@ GOOD TO KNOW
 * To update, replace the files. Everyone keeps their light. Pages that are open show a small
   note that a newer version is ready.
 
-* The picture people see under a link in a chat is nekuno.jpg. Chat apps remember it for a
+* The page speaks English, Español and 中文 by itself and follows the browser. The folders es/
+  and zh/ are entry pages that always open in their language and show the right preview in a
+  chat. They come from the same build now: replace the old es/ folder with the new one. Every
+  language shares the same light, because they share the address. Other folders of your site
+  (for example /join/) are left alone.
+
+* The picture people see under a link in a chat is nekuno.jpg (nekuno.es.jpg, nekuno.zh.jpg). Chat apps remember it for a
   while, so a new one can take a day or two to show up.
 
 * If your server sends its own Content-Security-Policy header, it must allow
