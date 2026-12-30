@@ -4045,12 +4045,6 @@ Picture saved with your downloads.
 Foto guardada en tus descargas.
 That picture couldn't be made. Write the sentences down instead.
 No se ha podido crear la foto. Mejor apunta las dos frases.
-These two sentences are you.
-Estas dos frases eres tú.
-If this {0} breaks, or you just want another one, type them there and your light comes back, with your answers, your letters and the people you met.
-Si este {0} se rompe, o simplemente cambias a otro, escríbelas allí y tu luz vuelve contigo: tus respuestas, tus cartas y la gente que has conocido.
-Keep them to yourself. Whoever has them is you, and nobody can give you new ones.
-Guárdalas solo para ti. Quien las tenga eres tú, y nadie puede darte otras nuevas.
 Drawing...
 Dibujando...
 Save them as a picture
@@ -5407,8 +5401,6 @@ With every answer, the ones who'd say something else go dark. Who stays lit with
 Con cada respuesta, se apagan quienes dirían otra cosa. ¿Quién sigue encendido contigo?
 What is this?
 ¿Qué es esto?
-And who am I?
-¿Y quién soy yo?
 See the lantern
 Ver el farol
 Open what {0} sealed
@@ -5417,32 +5409,16 @@ Open what {0} sent
 Abrir lo que envió {0}
 Go into {0}
 Entrar en {0}
-When were you born?
-¿En qué año naciste?
-From here on it gets real: real people will be able to find you. That part is for adults only. They see your age, never the date.
-A partir de aquí va en serio: gente real podrá encontrarte. Esa parte es solo para adultos. Verán tu edad, nunca la fecha.
 Continue
 Continuar
-Last thing: who are you, out there?
-Lo último: ¿quién eres ahí fuera?
 Let people find me while I sleep
 Dejar que me encuentren mientras duermo
 Your light also rests on public boards for up to 30 days: name, year of birth, city and the answers you don't hide. Anyone could read it there. Off: only while Nek.uno is open.
 Tu luz también reposa en tablones públicos hasta 30 días: nombre, año de nacimiento, ciudad y las respuestas que no ocultes. Cualquiera podría leerla ahí. Desactivado: solo mientras Nek.uno esté abierto.
-Light up
-Encender mi luz
 No account and no company. Your light travels from phone to phone, and the answers you mark private never leave this device.
 Sin cuenta y sin empresa. Tu luz viaja de móvil en móvil, y las respuestas que marques como privadas nunca salen de este dispositivo.
-You are a {0}. {1}.
-Eres {0}. {1}.
-Light it up, so my people can find me
-Enciéndela, para que los míos me encuentren
 Send a picture of it
 Enviar una imagen
-Potoo guessed {0} of your six answers.
-Potoo ha acertado {0} de tus seis respuestas.
-Potoo guessed none of your answers and needs a moment.
-Potoo no ha acertado ni una y necesita un momento.
 What is Nek.uno?
 ¿Qué es Nek.uno?
 Fireflies find their own kind in the dark by answering each other's flashes. Here, you do. You answer strange questions, a creature grows out of them that is only yours, and people who'd have answered like you light up.
@@ -11660,18 +11636,10 @@ See how well each two of you fit.
 Mira cómo encaja cada pareja.
 Six questions, and you see who fits you in there. And who fits whom.
 Seis preguntas, y ves quién encaja contigo ahí dentro. Y quién encaja con quién.
-Your name is missing.
-Falta tu nombre.
-The year you were born is missing.
-Falta el año en que naciste.
-Choose what you are hoping to find.
-Elige qué te gustaría encontrar.
 Who is coming into {0}?
 ¿Quién entra en {0}?
 Inside, everyone sees everyone, and how well each two fit.
 Dentro, todo el mundo ve a todo el mundo, y cómo encaja cada pareja.
-Choose the year
-Elige el año
 For adults only. They see your age, never the date.
 Solo para personas adultas. Ven tu edad, nunca la fecha.
 Let people outside find me too
@@ -11732,3 +11700,55 @@ The ten letters are a key. What they open hangs sealed on the notice boards, and
 Las diez letras son una llave. Lo que abren cuelga sellado en los tablones, y solo lo abre quien tiene el enlace.
 Without a network the old long link still works: it carries everything itself.
 Sin conexión sigue valiendo el enlace largo de antes: lo lleva todo dentro.
+One short page, and you're in {0}.
+Una página corta y ya estás en {0}.
+One short page, and you can open what {0} sent.
+Una página corta y podrás abrir lo que envió {0}.
+One short page, and your people can find you.
+Una página corta y tu gente podrá encontrarte.
+Create my profile
+Crear mi perfil
+{0}Six questions
+{0}Seis preguntas
+Your profile
+Tu perfil
+You're in, {0}. Your light is on.
+Ya estás dentro, {0}. Tu luz está encendida.
+You are a {0}.
+Eres {0}.
+It grew out of your answers. This is how people will meet you.
+Ha crecido de tus respuestas. Así te va a conocer la gente.
+What year were you born?
+¿En qué año naciste?
+They'll see that you're {0}, never the date.
+Verán que tienes {0}, nunca la fecha.
+City and languages
+Ciudad e idiomas
+No city
+Sin ciudad
+{0}, and you're in.
+{0}, y ya estás dentro.
+The people behind this door will see {0}.
+La gente de esta puerta verá {0}.
+People will see {0}.
+La gente verá {0}.
+Finish and go in
+Terminar y entrar
+your name
+tu nombre
+the year you were born
+el año en que naciste
+what you hope to find
+lo que esperas encontrar
+your age
+tu edad
+your city
+tu ciudad
+the answers you keep open
+las respuestas que dejes abiertas
+Coming in is two steps now: six questions, then one short page. The button that takes you on is there from the first second and says where it goes.
+Entrar son ahora dos pasos: seis preguntas y una página corta. El botón que te lleva adelante está desde el primer segundo y dice adónde va.
+Whatever you have filled in stays while you look at something else, and the page shows you what is still open.
+Lo que ya has rellenado se queda ahí mientras miras otra cosa, y la página te enseña lo que queda por poner.
+Pictures and films can be sent again.
+Las imágenes y los vídeos se vuelven a enviar bien.

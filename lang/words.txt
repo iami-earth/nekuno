@@ -176,3 +176,9 @@ decks.js: peacekeepers
 decks.js: morning
 decks.js: afternoon
 decks.js: evening
+your name
+the year you were born
+what you hope to find
+your age
+your city
+the answers you keep open

@@ -72,11 +72,6 @@ export async function savePicture() {
 /* ---------- the two sentences ---------- */
 export const Lines = () => <div class="lines2">{K.mySentences().map(s => <p>{s}</p>)}</div>;
 export const saved = () => !!(K.S.flags.pic || K.S.flags.learned);
-// The last step of the beginning.
-export function Last({ done }) {
-  useS(); const [busy, setBusy] = useState(false), ok = saved(); return <div class="page full"><div class="col tall" style="gap:16px;padding-top:10px"><h1 style="font-size:36px">These two sentences are you.</h1><Lines /><p>If this {device} breaks, or you just want another one, type them there and your light comes back, with your answers, your letters and the people you met.</p><p class="dim small">Keep them to yourself. Whoever has them is you, and nobody can give you new ones.</p><div class="grow" />
-    {ok ? <button class="btn wide" onClick={done}>Go in</button> : <><button class="btn wide" disabled={busy} onClick={async () => { setBusy(true); await savePicture(); setBusy(false); }}>{busy ? 'Drawing...' : 'Save them as a picture'}</button><div class="row gap8"><button class="btn ghost sm grow" onClick={() => { K.S.flags.learned = Date.now(); K.persist('flags'); K.earn(81); done(); }}>I wrote them down</button><button class="btn ghost sm grow" onClick={done}>Later</button></div></>}</div></div>;
-}
 // You, never lost: where the copies are, the sentences, and the way to another phone.
 export function Safe() {
   const S = useS(), [show, setShow] = useState(false), [busy, setBusy] = useState(false), s = S.safe, w = [s.boards && `${s.boards} notice ${s.boards === 1 ? 'board' : 'boards'}`, s.friends && `${s.friends} ${s.friends === 1 ? 'phone' : 'phones'} you met`, S.flags.pic && 'a picture you saved'].filter(Boolean), say = L10.list(w);

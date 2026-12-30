@@ -1,6 +1,6 @@
 import sys, time, subprocess, json, base64; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from walk import *
 from PIL import Image; import io
-srv = subprocess.Popen([sys.executable,'-m','http.server','8124','-d','/tmp/dev'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.7); errs=[]; out=[]
+srv = subprocess.Popen([sys.executable,'-m','http.server',os.environ.get('NEKPORT','8124'),'-d','/tmp/dev'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.7); errs=[]; out=[]
 SEED = "(async()=>{const C=window.__K; const {synth,rng}=C.E; const a=synth(C.engine(),rng(%d),{share:.4}).ans; for(const q in a) if(!C.S.me.ans[q]) C.S.me.ans[q]={...a[q],w:Math.min(3,a[q].w)}; C.rebuild(); C.persist(); C.publish(true); C.bump(); await C.flush();})()"
 def shot(pg, n): f=f'/tmp/s/V-{n}.png'; pg.screenshot(path=f); out.append(f)
 try:
@@ -28,15 +28,15 @@ try:
         # a copy with a note, a dare and Ines's creature sealed inside
         g = A.evaluate("(()=>{const K=window.__K; const s={n:'Ines',a:[[0,1,3,2],[5,2,4,1],[9,0,1,1]]}; return K.b64(K.giftBytes({...K.makeGift({note:'You were right about the lighthouse.',dare:true}),s}))})()"); print('gift payload bytes', len(base64.b64decode(g)))
         code = A.evaluate("window.__K.myQr()")
-        c = b.new_context(viewport={'width':W,'height':H}, device_scale_factor=2, has_touch=True, is_mobile=True); I = c.new_page(); I.on('pageerror', lambda e: errs.append('PAGEERROR '+str(e)[:300])); I.add_init_script(f"window.__opts={{net:false}}; window.NekunoNative={{getGift(){{return '{g}'}},vibrate(){{}},ready(){{}},version(){{return '3.0'}},device(){{return ''}},kept(){{return ''}},keep(){{}},shareImage(b,t){{window.__img=b;window.__txt=t}},shareText(t){{window.__txt=t}},watch(){{}},lanStart(){{}},notify(){{}}}}"); I.goto('http://localhost:8124/index.html'); I.wait_for_selector('.ans'); I.wait_for_timeout(500); shot(I,'gift0')
-        light(I, I.wait_for_timeout, '1994'); print('name already filled from the campfire:', I.locator('input[type=text]').first.input_value()); I.click('button.btn:has-text("Light up")'); I.click('text=Later'); I.wait_for_timeout(700); shot(I,'gift1'); I.click('text=A dare')
+        c = b.new_context(viewport={'width':W,'height':H}, device_scale_factor=2, has_touch=True, is_mobile=True); I = c.new_page(); I.on('pageerror', lambda e: errs.append('PAGEERROR '+str(e)[:300])); I.add_init_script(f"window.__opts={{net:false}}; window.NekunoNative={{getGift(){{return '{g}'}},vibrate(){{}},ready(){{}},version(){{return '3.0'}},device(){{return ''}},kept(){{return ''}},keep(){{}},shareImage(b,t){{window.__img=b;window.__txt=t}},shareText(t){{window.__txt=t}},watch(){{}},lanStart(){{}},notify(){{}}}}"); I.goto(f"http://localhost:{os.environ.get('NEKPORT','8124')}/index.html"); I.wait_for_selector('.ans'); I.wait_for_timeout(500); shot(I,'gift0')
+        light(I, I.wait_for_timeout, '1994'); print('name already filled from the campfire:', I.locator('input[type=text]').first.input_value()); I.click(FIN); I.wait_for_timeout(700); shot(I,'gift1'); I.click('text=A dare')
         for i in range(5): I.wait_for_selector('.ans:not([disabled])'); I.locator('.ans').nth(i%4).click(); nx(I)
         I.wait_for_timeout(300); shot(I,'gift2'); I.fill('textarea','I knew it!'); I.click('text=Send the result to'); I.wait_for_timeout(300); print('inviter known on new phone:', I.evaluate("__K.real().map(p=>p.u.name).join()"), '| outgoing mail', I.evaluate("__K.gossip().mail.size"))
         # share cards as real images
         for kind in ['me','odds']:
             I.evaluate("window.__img=null")
         for kind,sel in [('me','You'),]:
-            I.evaluate("window.__back();window.__back()"); I.wait_for_timeout(300); I.click('nav >> text=Me'); I.click('text=Potoo\'s file'); I.wait_for_timeout(1200); I.click('text=Picture'); I.wait_for_function('window.__img', timeout=8000); open('/tmp/s/card-me.jpg','wb').write(base64.b64decode(I.evaluate('window.__img')))
+            I.evaluate("window.__back();window.__back()"); I.wait_for_timeout(300); I.click('nav >> text=Me'); I.click('text=Potoo\'s file'); I.wait_for_timeout(1200); I.click('text=Picture'); [I.wait_for_timeout(200) for _ in range(60) if not I.evaluate('!!window.__img')]; assert I.evaluate('!!window.__img'), 'no picture came out'; open('/tmp/s/card-me.jpg','wb').write(base64.b64decode(I.evaluate('window.__img')))
         A.evaluate("window.NekunoNative={shareImage(b,t){window.__img=b;window.__txt=t}}"); b.close()
         # camera scan: a fake camera shows Maya's code
         im = None; b2 = boot(p); pg = page(b2, errs); onboard(pg); pg.evaluate(SEED % 9); pg.click('nav >> text=Me'); pg.click('text=My code'); pg.wait_for_timeout(500); pg.locator('svg[role=img]').screenshot(path='/tmp/s/qr.png'); b2.close()

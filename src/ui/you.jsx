@@ -1,4 +1,4 @@
-import * as L10 from '../lang.js'; import { useS, useState, useMemo, useRef, Text, Bug, Potoo, Icon, Top, Toggle, Chips, go, back, sheet, closeSheet, ask, toast, snd, buzz, pc, nf, ago, call, native, device, tab, useKeep } from './kit.jsx';
+import * as L10 from '../lang.js'; import { useS, useState, useMemo, useRef, Text, Bug, Potoo, Icon, Top, Toggle, Chips, go, back, sheet, closeSheet, ask, toast, snd, buzz, pc, nf, ago, call, native, device, tab, useKeep, Qr } from './kit.jsx';
 import { saved } from './keep.jsx'; import * as K from '../core.js'; import { Tongues } from './tongue.jsx'; import { E } from '../core.js'; import * as W from '../words.js'; import { species } from '../art.js';  import { Dials } from './person.jsx'; import { Leaf, Ask, Weigh, Foot } from './ask.jsx'; import { practiceSouls } from '../practice.js'; import { RELAYS } from '../board.js'; import { b64, unb64 } from '../bytes.js'; import { inflateSync, strFromU8 } from 'fflate'; import { Keep, askNote, mustKeep, installed } from './web.jsx'; import { ExtLinks, BtcIcon } from './marks.jsx'; import { freeText } from './doors.jsx'; import { F } from './swarm.jsx'; import { HID } from '../bond.js'; import { FindBtn } from './find.jsx'; import { Thing } from './wardrobe.jsx'; import { bouquet } from '../flora.js'; import { Flower } from './walk.jsx';
 
 const Go = ({ t, d, to, a }) => <button class="item" onClick={() => typeof to === 'function' ? to() : go(to, a)}><div class="grow"><b style="font:700 19px/1.2 'Sansita'">{t}</b>{d && <div class="dim small">{d}</div>}</div><Icon n="chev" s={22} /></button>;
@@ -10,6 +10,10 @@ const openOrigin = () => sheet(() => <div class="col mid" style="gap:14px;text-a
 function tapSecret() { const now = Date.now(); secretN = now - secretAt < 2500 ? secretN + 1 : 1; secretAt = now; if (secretN >= 7) { secretN = 0; snd.ping(); buzz(16); openOrigin(); } }
 const buildId = () => (typeof document !== 'undefined' && (document.querySelector('meta[name="nekuno-build"]') || {}).content) || '';
 const CHANGES = [
+  ['7.4', '30 Dec 2026', [
+    'Coming in is two steps now: six questions, then one short page. The button that takes you on is there from the first second and says where it goes.',
+    'Whatever you have filled in stays while you look at something else, and the page shows you what is still open.',
+    'Pictures and films can be sent again.']],
   ['7.3', '30 Dec 2026', [
     "Links are short now: ten letters after the #, for your profile, your doors and everything else you send. Their codes are easier to scan too.",
     "A link to your profile always shows the newest you, and a link to your door stays the same.",

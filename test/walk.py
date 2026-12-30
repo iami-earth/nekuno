@@ -40,10 +40,16 @@ def six(q, wait, k=0):
     """The first six questions, on a page or inside a frame."""
     for i in range(6):
         q.locator('.ten:not(.did) >> visible=true').wait_for(); wait(80); q.locator('.ans >> visible=true').nth((i + k) % 4).click(); q.locator('.ten.did').wait_for(); wait(420); q.locator('.foot3 .nx >> visible=true').click()
+def profile(q, wait, born='1995', name=None, seek='A real friend'):
+    """The last page of the way in, filled in. The button that ends it is always the wide one at the bottom."""
+    q.locator('.join >> visible=true').wait_for(timeout=9000); wait(250); f = q.locator('.join input[type=text] >> visible=true')
+    if name: f.first.fill(name)
+    q.locator('.join input.year >> visible=true').fill(born)
+    if seek: q.locator(f'.join .chip:has-text("{seek}") >> visible=true').first.click()
 def light(q, wait, born='1995', name=None, k=0):
-    """From the first page to the last step before the two sentences."""
-    six(q, wait, k); q.locator('.acts.on >> text=And who am I? >> visible=true').click(timeout=25000); q.locator('.acts.on >> text=Dare a friend >> visible=true').wait_for(timeout=25000); wait(450); q.locator('.acts .btn.wide >> visible=true').first.click(); q.locator(f'text="{born}" >> visible=true').click(); q.locator('text=Continue >> visible=true').click(); wait(300)
-    if name: q.locator('input[type=text] >> visible=true').first.fill(name)
+    """From the first page to the last button."""
+    six(q, wait, k); q.locator('.acts.on >> text=Create my profile >> visible=true').click(timeout=25000); profile(q, wait, born, name)
+FIN = '.endbar .btn.wide >> visible=true'
 def onboard(pg, shots=None, name='Maya', born='1995', k=0, man=False, love=True, nav=True):
     s = (lambda n: pg.screenshot(path=f'/tmp/s/{n}.png')) if shots else (lambda n: None)
     pg.wait_for_timeout(500); s('01-start')
@@ -51,9 +57,10 @@ def onboard(pg, shots=None, name='Maya', born='1995', k=0, man=False, love=True,
         pg.wait_for_selector('.ten:not(.did)'); pg.wait_for_timeout(60); pg.locator('.ans').nth((i + k) % 4).click(); pg.wait_for_selector('.ten.did')
         if i in (0, 3): pg.wait_for_timeout(1500); s(f'0{2 + i}-ten')
         pg.locator('.foot3 .nx').click()
-    pg.wait_for_selector('.acts.on', timeout=20000); s('07-left'); pg.click('text=And who am I?'); pg.wait_for_selector('.acts.on >> text=Dare a friend', timeout=20000); pg.wait_for_timeout(600); s('08-hatch'); pg.locator('.acts .btn.wide').first.click()
-    pg.click(f'text="{born}"'); s('09-born'); pg.click('text=Continue'); pg.fill('input[type=text]', name)
+    pg.wait_for_selector('.acts.on', timeout=20000)
+    if shots: pg.wait_for_selector('.acts.hit', timeout=20000); s('07-left')
+    pg.click('text=Create my profile'); pg.wait_for_selector('.join'); pg.wait_for_timeout(300); s('08-profile'); profile(pg, pg.wait_for_timeout, born, name, None if love else 'A real friend')
     if love: pg.click('text=Someone to love'); pg.click('text="Man"' if man else 'text="Woman"'); pg.click('text="Women"' if man else 'text="Men"')
-    s('10-profile'); pg.click('button.btn:has-text("Light up")'); pg.wait_for_selector('.lines2'); pg.wait_for_timeout(250); s('11-lines'); pg.click('text=Later')
+    s('10-profile'); pg.click(FIN)
     if nav: pg.wait_for_selector('nav')
     pg.wait_for_timeout(500)

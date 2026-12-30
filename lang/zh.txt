@@ -4051,12 +4051,6 @@ Picture saved with your downloads.
 图片已保存到下载。
 That picture couldn't be made. Write the sentences down instead.
 这张图没能做出来。请把两句话写下来。
-These two sentences are you.
-这两句话就是你。
-If this {0} breaks, or you just want another one, type them there and your light comes back, with your answers, your letters and the people you met.
-如果这部{0}坏了，或者你想换一部，在新的上面输入它们，你的光就会回来，连同你的回答、你的信和你遇见的人。
-Keep them to yourself. Whoever has them is you, and nobody can give you new ones.
-请自己保管好。谁拿到它们，谁就是你，而且没有人能给你换新的。
 Drawing...
 正在绘制……
 Save them as a picture
@@ -5415,8 +5409,6 @@ With every answer, the ones who'd say something else go dark. Who stays lit with
 每回答一题，会说出别的答案的人就熄灭。谁会陪你亮到最后？
 What is this?
 这是什么？
-And who am I?
-那我是谁？
 See the lantern
 看看那盏灯笼
 Open what {0} sealed
@@ -5425,32 +5417,16 @@ Open what {0} sent
 打开{0}送来的东西
 Go into {0}
 进入{0}
-When were you born?
-你是哪一年出生的？
-From here on it gets real: real people will be able to find you. That part is for adults only. They see your age, never the date.
-从这里开始就是真的了：真实的人将能找到你。这部分只面向成年人。别人只看到你的年龄，绝不会看到日期。
 Continue
 继续
-Last thing: who are you, out there?
-最后一件事：在外面，你是谁？
 Let people find me while I sleep
 睡觉时也让别人找到我
 Your light also rests on public boards for up to 30 days: name, year of birth, city and the answers you don't hide. Anyone could read it there. Off: only while Nek.uno is open.
 你的光也会在公共公告板上停留最多30天：名字、出生年份、城市，以及你没有隐藏的回答。任何人都可能在那里读到它。关闭后：只有开着Nek.uno时才会显示。
-Light up
-点亮
 No account and no company. Your light travels from phone to phone, and the answers you mark private never leave this device.
 没有账号，也没有公司。你的光从手机传到手机，你标为私密的回答永远不会离开这台设备。
-You are a {0}. {1}.
-你是{0}。{1}。
-Light it up, so my people can find me
-点亮它，让我的同类找到我
 Send a picture of it
 发一张它的图片
-Potoo guessed {0} of your six answers.
-你的六个回答，波图猜中了{0}个。
-Potoo guessed none of your answers and needs a moment.
-你的回答波图一个都没猜中，它需要缓一缓。
 What is Nek.uno?
 Nek.uno是什么？
 Fireflies find their own kind in the dark by answering each other's flashes. Here, you do. You answer strange questions, a creature grows out of them that is only yours, and people who'd have answered like you light up.
@@ -11698,18 +11674,10 @@ See how well each two of you fit.
 看看每两个人有多合拍。
 Six questions, and you see who fits you in there. And who fits whom.
 六个问题，你就能看到里面谁和你合拍，还有谁和谁合拍。
-Your name is missing.
-还没填名字。
-The year you were born is missing.
-还没选出生年份。
-Choose what you are hoping to find.
-选一下你希望找到什么。
 Who is coming into {0}?
 是谁要进入{0}？
 Inside, everyone sees everyone, and how well each two fit.
 在里面，每个人都看得到每个人，也看得到每两个人有多合拍。
-Choose the year
-选择年份
 For adults only. They see your age, never the date.
 仅限成年人。别人看到的是年龄，不是日期。
 Let people outside find me too
@@ -11770,3 +11738,55 @@ The ten letters are a key. What they open hangs sealed on the notice boards, and
 这十个字符是一把钥匙。它打开的内容密封挂在公告板上，只有拿到链接的人能打开。
 Without a network the old long link still works: it carries everything itself.
 没有网络时，以前的长链接仍然可用：所有内容都在链接里。
+One short page, and you're in {0}.
+再填一页，很短，就进{0}了。
+One short page, and you can open what {0} sent.
+再填一页，很短，就能打开{0}送来的东西。
+One short page, and your people can find you.
+再填一页，很短，你的同类就能找到你。
+Create my profile
+创建我的资料
+{0}Six questions
+{0}六个问题
+Your profile
+你的资料
+You're in, {0}. Your light is on.
+{0}，你进来了。你的光亮着。
+You are a {0}.
+你是{0}。
+It grew out of your answers. This is how people will meet you.
+它是从你的回答里长出来的。别人会这样遇见你。
+What year were you born?
+你是哪一年出生的？
+They'll see that you're {0}, never the date.
+别人会看到你{0}岁，绝不会看到日期。
+City and languages
+城市和语言
+No city
+不显示城市
+{0}, and you're in.
+填好{0}，就进去了。
+The people behind this door will see {0}.
+这扇门里的人会看到{0}。
+People will see {0}.
+别人会看到{0}。
+Finish and go in
+完成，进去
+your name
+你的名字
+the year you were born
+你的出生年份
+what you hope to find
+你想找到什么
+your age
+你的年龄
+your city
+你的城市
+the answers you keep open
+你公开的回答
+Coming in is two steps now: six questions, then one short page. The button that takes you on is there from the first second and says where it goes.
+现在进来只有两步：六个问题，然后一页很短的资料。继续的按钮从第一秒就在，并写明它通向哪里。
+Whatever you have filled in stays while you look at something else, and the page shows you what is still open.
+去看别的东西时，填好的内容都还在，页面会告诉你还差什么。
+Pictures and films can be sent again.
+图片和影片又可以发送了。
