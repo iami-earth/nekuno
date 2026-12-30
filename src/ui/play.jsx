@@ -23,7 +23,6 @@ export function Play() {
     <T t="Questions from people" d="Answer strangers. Release your own." to="forge" a={<Leafs />} />
     <T t="The night walk" cls="lit" d={w ? 'You walked tonight. Your garden is growing.' : 'A scroll that ends. Pick what feels like yours.'} to={w >= 2 ? 'garden' : 'walk'} a={<div class="row" style="gap:0">{[66, 25, 105].map((i, k) => <div style={{ margin: k === 1 ? '0 -14px 12px' : '16px 0 0', zIndex: k === 1 ? 1 : 0 }}><Flower id={(i + n * 7) % 160} size={k === 1 ? 72 : 44} /></div>)}</div>} />
     <T t="The hunt" d={H.found.length ? `${H.found.length} found tonight.` : 'Find people by warmth, in the dark.'} to="hunt" a={<Eyes />} /></div>
-    {live > 0 && liveBlock}
     <h2 class="group">With someone you know</h2><div class="tiles">
     <T t="An omen in two halves" d="Yours is ready. The rest opens on their phone." cls="lit2" to="omen" a={<Halves />} />
     <T t="Dare a friend" d={C ? `${C} in your circle. Who knows you best?` : 'Six questions, one link. Do you two fit?'} cls="lit2" to="duets" a={<Pairing v={v} />} />
@@ -33,6 +32,6 @@ export function Play() {
     <h2 class="group">In the real world</h2><div class="tiles">
     <button class="tile lit2" onClick={() => { F.seg = 'plans'; tab('swarm'); }}><div class="ta"><Lamp lit size={84} /></div><h3>Light a lantern</h3><p class="dim small">A place, a time, people who fit. It only lights if enough of you come.</p></button>
     <T t="This seat is free" d="Turn your phone into a sign. Strangers scan it and see how you fit." cls="lit2" to="seat" a={<Chairs />} /></div>
-    {live === 0 && liveBlock}
+    {liveBlock}
   </div>;
 }
