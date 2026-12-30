@@ -3001,7 +3001,7 @@ You'd start arguing at hello. Neither of you would want to stop.
 Empezaríais a discutir nada más saludaros. Y ninguno querría parar.
 Somewhere they're reading this about you, and frowning.
 En algún sitio está leyendo esto sobre ti y frunciendo el ceño.
-I'm a {0}. Which one are you? {1}
+They call me {0}. Which one are you? {1}
 Soy {0}. ¿Cuál eres tú? {1}
 My warning label, written by a bird. Get yours: {0}
 Mi etiqueta de advertencia, escrita por un pájaro. Consigue la tuya: {0}
@@ -3011,11 +3011,11 @@ What a bird thinks of me. {0}
 Lo que piensa de mí un pájaro. {0}
 If Potoo had to build someone for you
 Si Potoo tuviera que construir a alguien para ti
-Looking for a {0}. Is that you? {1}
+Looking for: {0}. Is that you? {1}
 Busco a alguien tipo {0}. ¿Eres tú? {1}
 Your exact opposite
 Tu opuesto exacto
-My exact opposite is a {0}. Do you know one? {1}
+My exact opposite: {0}. Do you know one? {1}
 Mi opuesto exacto es {0}. ¿Conoces a alguien así? {1}
 My kind of person is 1 in {0}. What's yours? {1}
 Mi tipo de persona es 1 de cada {0}. ¿Y el tuyo? {1}
@@ -11714,8 +11714,8 @@ Your profile
 Tu perfil
 You're in, {0}. Your light is on.
 Ya estás dentro, {0}. Tu luz está encendida.
-You are a {0}.
-Eres {0}.
+This is you: {0}.
+Esto eres tú: {0}.
 It grew out of your answers. This is how people will meet you.
 Ha crecido de tus respuestas. Así te va a conocer la gente.
 What year were you born?

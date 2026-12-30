@@ -3007,7 +3007,7 @@ You'd start arguing at hello. Neither of you would want to stop.
 你们从打招呼开始就会吵起来，而且谁都不想停。
 Somewhere they're reading this about you, and frowning.
 在某个地方，TA正读着这段关于你的话，皱着眉。
-I'm a {0}. Which one are you? {1}
+They call me {0}. Which one are you? {1}
 我是{0}。你是哪一种？{1}
 My warning label, written by a bird. Get yours: {0}
 我的警告标签，一只鸟写的。你也来一张：{0}
@@ -3017,11 +3017,11 @@ What a bird thinks of me. {0}
 一只鸟对我的看法。{0}
 If Potoo had to build someone for you
 波图为你造的人
-Looking for a {0}. Is that you? {1}
+Looking for: {0}. Is that you? {1}
 正在寻找{0}。是你吗？{1}
 Your exact opposite
 和你完全相反的人
-My exact opposite is a {0}. Do you know one? {1}
+My exact opposite: {0}. Do you know one? {1}
 和我完全相反的是{0}。你认识一个吗？{1}
 My kind of person is 1 in {0}. What's yours? {1}
 我这种人，{0}个里才有一个。你呢？{1}
@@ -11752,8 +11752,8 @@ Your profile
 你的资料
 You're in, {0}. Your light is on.
 {0}，你进来了。你的光亮着。
-You are a {0}.
-你是{0}。
+This is you: {0}.
+这就是你：{0}。
 It grew out of your answers. This is how people will meet you.
 它是从你的回答里长出来的。别人会这样遇见你。
 What year were you born?

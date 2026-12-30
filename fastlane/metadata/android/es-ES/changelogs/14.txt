@@ -1,0 +1,4 @@
+Nek.uno 7.4.1:
+* Entrar son ahora dos pasos: seis preguntas y una página corta. El botón que te lleva adelante está desde el primer segundo.
+* Lo que ya has rellenado se queda ahí mientras miras otra cosa, y la página enseña lo que queda por poner.
+* Las imágenes y los vídeos se vuelven a enviar bien.
