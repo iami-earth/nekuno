@@ -3,13 +3,42 @@ import * as K from '../core.js'; import * as W from '../words.js'; import { spec
 
 // Press and hold. If anyone else in the swarm is holding at the same moment, both phones beat together. No words needed.
 export function Hold() {
-  const S = useS(), [on, setOn] = useState(false), [w, setW] = useState(0), others = useRef(new Map()), t0 = useRef(0), tm = useRef(), [felt, setFelt] = useState(0);
-  useEffect(() => K.on('live', (d, from) => { if (d.t === 'hold') others.current.set(d.s, Date.now()); else if (d.t === 'drop') others.current.delete(d.s); if (d.t === 'hold' && !(S.holds[0] && Date.now() - S.holds[0].at < 60000)) { S.holds = [{ at: Date.now() }, ...S.holds].slice(0, 12); K.persist('holds'); } }), []);
-  const count = () => { const n = Date.now(); for (const [k, t] of others.current) if (n - t > 2600) others.current.delete(k); return others.current.size; };
-  const sid = useRef(Math.random().toString(36).slice(2, 9)); const down = e => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { } setOn(true); setFelt(0); t0.current = Date.now(); snd.hum(0); let sec = 0; const beat = () => { K.gossip().live({ t: 'hold', s: sid.current }); const c = count(); setW(c); if (c) { sec++; setFelt(sec); buzz([28, 90, 28]); snd.hum(7); } else buzz(12); }; beat(); tm.current = setInterval(beat, 1000); };
-  const up = () => { clearInterval(tm.current); if (on) K.gossip().live({ t: 'drop', s: sid.current }); setOn(false); setW(0); }; useEffect(() => () => clearInterval(tm.current), []);
+  const S = useS(), [on, setOn] = useState(false), [w, setW] = useState(0), others = useRef(new Map()), holding = useRef(false), secRef = useRef(0), tm = useRef(), sub = useRef(null), [felt, setFelt] = useState(0);
+  const sid = useRef(Math.random().toString(36).slice(2, 9));
+  const count = () => { const n = Date.now(); for (const [k, t] of others.current) if (n - t > 4200) others.current.delete(k); return others.current.size; };
+  const hear = useRef();
+  hear.current = d => {
+    if (!d || typeof d.s !== 'string' || d.s === sid.current) return;
+    if (d.t === 'hold') {
+      const had = others.current.size;
+      others.current.set(d.s, Date.now());
+      if (!(S.holds[0] && Date.now() - S.holds[0].at < 60000)) { S.holds = [{ at: Date.now() }, ...S.holds].slice(0, 12); K.persist('holds'); }
+      if (holding.current) { const c = count(); setW(c); if (!had && c) { buzz([28, 90, 28]); snd.hum(7); } }
+    } else if (d.t === 'drop') {
+      others.current.delete(d.s);
+      if (holding.current) setW(count());
+    }
+  };
+  useEffect(() => K.on('live', d => hear.current(d)), []);
+  useEffect(() => { const b = K.network().board; if (b && sub.current !== b) { sub.current = b; b.sub('live:hold', d => hear.current(d)); } }, [S.boards]);
+  const send = t => { const m = { t, s: sid.current }; K.gossip().live(m); const b = K.network().board; if (b && b.up) b.pub('live:hold', m); };
+  const up = () => { clearInterval(tm.current); tm.current = null; if (holding.current) { holding.current = false; send('drop'); } setOn(false); setW(0); };
+  const down = e => {
+    e.preventDefault();
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { }
+    clearInterval(tm.current);
+    holding.current = true; secRef.current = 0; setOn(true); setFelt(0); snd.hum(0);
+    const beat = () => {
+      if (!holding.current) return;
+      send('hold');
+      const c = count(); setW(c);
+      if (c) { secRef.current++; setFelt(secRef.current); buzz([28, 90, 28]); snd.hum(7); } else buzz(12);
+    };
+    beat(); tm.current = setInterval(beat, 1000);
+  };
+  useEffect(() => { const off = () => up(); addEventListener('blur', off); return () => { removeEventListener('blur', off); up(); if (sub.current) sub.current.unsub('live:hold'); }; }, []);
   const last = S.holds[0];
-  return <div class="row panel" style="gap:16px"><button aria-label="Hold your light" onPointerDown={down} onPointerUp={up} onPointerCancel={up} onContextMenu={e => e.preventDefault()} style={{ width: 86, height: 86, flex: 'none', borderRadius: '40px 14px 40px 14px', touchAction: 'none', background: on ? w ? 'var(--glow)' : 'var(--mango)' : 'var(--leaf)', boxShadow: on ? `0 0 ${w ? 60 : 28}px ${w ? 22 : 6}px rgba(241,255,140,.45)` : 'none', transition: 'box-shadow .4s,background .3s', display: 'grid', placeItems: 'center' }}><span class={on ? '' : 'ember'} style={{ width: 30, height: 30, borderRadius: '50%', background: on ? 'transparent' : 'radial-gradient(circle,#FFFBD0 0,#F1FF8C 32%,rgba(255,181,46,.5) 60%,rgba(255,181,46,0) 72%)', transform: 'scale(1.5)' }} /></button><div class="grow"><h3>{on ? w ? w === 1 ? 'Someone is holding theirs too.' : `${w} others are holding theirs.` : 'You are holding your light.' : 'Hold your light'}</h3><p class="dim small">{on ? w ? `${felt} ${felt === 1 ? 'second' : 'seconds'} together. You can feel the beat.` : 'If anyone else holds now, you will both feel it.' : felt ? `You held on together for ${felt} seconds.` : last ? `Someone held theirs here ${ago(last.at)}.` : 'Press it when you want to know if anybody is out there.'}</p></div></div>;
+  return <div class="row panel" style="gap:16px"><button aria-label="Hold your light" onPointerDown={down} onPointerUp={up} onPointerCancel={up} onContextMenu={e => e.preventDefault()} style={{ width: 86, height: 86, flex: 'none', borderRadius: '40px 14px 40px 14px', touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none', background: on ? w ? 'var(--glow)' : 'var(--mango)' : 'var(--leaf)', boxShadow: on ? `0 0 ${w ? 60 : 28}px ${w ? 22 : 6}px rgba(241,255,140,.45)` : 'none', transition: 'box-shadow .4s,background .3s', display: 'grid', placeItems: 'center' }}><span class={on ? '' : 'ember'} style={{ width: 30, height: 30, borderRadius: '50%', background: on ? 'transparent' : 'radial-gradient(circle,#FFFBD0 0,#F1FF8C 32%,rgba(255,181,46,.5) 60%,rgba(255,181,46,0) 72%)', transform: 'scale(1.5)' }} /></button><div class="grow"><h3>{on ? w ? w === 1 ? 'Someone is holding theirs too.' : `${w} others are holding theirs.` : 'You are holding your light.' : 'Hold your light'}</h3><p class="dim small">{on ? w ? `${felt} ${felt === 1 ? 'second' : 'seconds'} together. You can feel the beat.` : !S.boards && !S.peers ? 'Connecting to the swarm...' : 'If anyone else holds now, you will both feel it.' : felt ? `You held on together for ${felt} ${felt === 1 ? 'second' : 'seconds'}.` : last ? `Someone held theirs here ${ago(last.at)}.` : 'Press it when you want to know if anybody is out there.'}</p></div></div>;
 }
 // Whatever is waiting for you, most personal first.
 function waiting(S) {

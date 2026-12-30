@@ -10,6 +10,10 @@ const openOrigin = () => sheet(() => <div class="col mid" style="gap:14px;text-a
 function tapSecret() { const now = Date.now(); secretN = now - secretAt < 2500 ? secretN + 1 : 1; secretAt = now; if (secretN >= 7) { secretN = 0; snd.ping(); buzz(16); openOrigin(); } }
 const buildId = () => (typeof document !== 'undefined' && (document.querySelector('meta[name="nekuno-build"]') || {}).content) || '';
 const CHANGES = [
+  ['5.0.2', '30 Dec 2026', [
+    'Fixed "Hold your light" on the home screen (thank you to whoever sent the encrypted bug report!): it now travels over ephemeral Nostr and MQTT boards in addition to direct peer links, responds immediately when someone else holds with you, and prevents mobile long-press cancellation.',
+    'Hardened iOS Safari and in-app browsers with isolated root/Spanish service workers, an IndexedDB open timeout/retry fallback, and an instant loading glow.',
+  ]],
   ['5.0.1', '29 Dec 2026', [
     'Phone and browser Back button now steps back through chats, pages, sheets, and tabs inside the installed PWA instead of quitting the app.',
   ]],
