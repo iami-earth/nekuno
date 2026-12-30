@@ -1,6 +1,6 @@
 """Assembles the unsigned APK. usage: pack.py res <outdir>   |   pack.py apk <classes.dex> <out.apk>"""
 import sys, os, io; sys.path.insert(0, os.path.dirname(__file__)); from respack import *; from PIL import Image
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); PKG = 'app.nekuno'; VERSION = (8, '7.0.1'); D = {'density': 640}
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); PKG = 'app.nekuno'; VERSION = (9, '7.0.2'); D = {'density': 640}
 def webp(n, **k): b = io.BytesIO(); Image.open(f'{ROOT}/native/res/{n}.png').save(b, 'WEBP', **k); return b.getvalue()
 night = Color(0xff07211f)
 table, ids = arsc(PKG, [
