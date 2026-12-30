@@ -3109,6 +3109,10 @@ Saved. Send it to whoever should see it.
 已保存。发给该看到它的人吧。
 
 # src/ui/find.jsx
+Search people by name
+按名字找人
+find somebody someone friend who is called
+找人 某人 朋友 叫什么 名字
 My page
 我的主页
 profile edit about me text bio description name city language gender
@@ -3195,10 +3199,10 @@ Nets
 网
 saved search alert notify new
 保存的搜索 提醒 通知 新的
-Scan somebody
-扫描某人
-qr camera add friend
-二维码 相机 加朋友 扫一扫
+Scan a code or show mine
+扫码，或出示我的码
+qr camera add friend somebody
+二维码 相机 加好友 某人 扫一扫
 Give Nek.uno to someone
 把Nek.uno送给某人
 invite share app apk install send friend
@@ -3303,8 +3307,8 @@ remove account erase sign out
 删除 账号 清除 退出 注销
 What are you looking for?
 你在找什么？
-Photo, backup, chat, hat...
-照片、备份、聊天、帽子……
+A name, photo, backup, hat...
+名字、照片、备份、帽子……
 Find something in Nek.uno
 在Nek.uno里找东西
 Nothing by that name. Try another word, or ask the makers under "Suggestions and feedback" on your own page.
@@ -3313,6 +3317,8 @@ Find anything
 找任何东西
 
 # src/ui/give.jsx
+Let them scan this.
+让对方扫这个。
 a copy
 一份副本
 What do you want to hand over?
@@ -3357,8 +3363,8 @@ They need to be on the same Wi-Fi as you.
 对方需要和你在同一个Wi-Fi里。
 Any phone camera opens it. Nothing to install.
 任何手机相机都能打开，不用安装。
-They need Nek.uno for this one: Swarm, then the scan button.
-这个需要对方有Nek.uno：打开“人们”，再点扫描按钮。
+They need Nek.uno for this one: People, then the code button at the top.
+这个需要对方有Nek.uno：打开“人们”，再点上方的二维码按钮。
 Let someone into {0}
 让某人进入{0}
 For {0}: {1}
@@ -3425,7 +3431,7 @@ This page cannot copy itself here.
 这个页面在这里没法复制自己。
 Saved as nekuno.html. Send that file.
 已保存为nekuno.html。把这个文件发出去吧。
-That's a light to meet, not yours to bring back. On your old phone: You, Never lose your light, Move.
+That's a light to meet, not yours to bring back. On your old phone: Me, Never lose your light, Move.
 那是一点等你去认识的光，不是你要找回的。请在旧手机上打开：我 > 永远不会丢掉你的光 > 搬家。
 Those answers are part of your light now.
 这些回答现在是你的光的一部分了。
@@ -3445,10 +3451,10 @@ Choose your saved picture instead
 改为选择你保存的图片
 Choose a picture with a code
 选择一张带码的图片
-It is on your old phone (You, Never lose your light, Move) and on the picture you saved.
+It is on your old phone (Me, Never lose your light, Move) and on the picture you saved.
 它在你的旧手机上（我 > 永远不会丢掉你的光 > 搬家），也在你保存的图片上。
-Ask them to open You, then My code.
-请对方打开“我”，再点“我的码”。
+On their phone: People, the code button at the top, then My code.
+在对方手机上：打开“人们”，点上方的二维码按钮，再点“我的码”。
 Or paste a link or a code
 或者粘贴链接或码
 That text is not a complete code.
@@ -4145,7 +4151,7 @@ Any one of these brings it here.
 下面任何一种都能把它带到这里。
 Scan the square
 扫描方块
-On your old phone: You, then Never lose your light, then Move. Or on the picture you saved.
+On your old phone: Me, then Never lose your light, then Move. Or on the picture you saved.
 在旧手机上：我 > 永远不会丢掉你的光 > 搬家。或者用你保存的图片。
 Open the picture
 打开图片
@@ -5709,6 +5715,18 @@ Move back
 往后移
 
 # src/ui/swarm.jsx
+Nobody called {0} here yet.
+这里还没有叫“{0}”的人。
+Is that person next to you? Scan each other's codes and you are both here.
+那个人就在你身边吗？互相扫一下码，你们就都在这里了。
+{0}Scan or show my code
+{0}扫码或出示我的码
+Fit {0}+
+合拍度{0}以上
+Like me {0}+
+像我{0}以上
+Odd {0}+
+怪得一样{0}以上
 Best fit
 最合拍
 Most like you
@@ -5721,16 +5739,16 @@ Nearest
 最近的
 Newest
 最新的
-Scan a code
-扫码
+Search by name
+按名字搜索
 Show map
 显示地图
 Show list
 显示列表
-Filters
+Filter
 筛选
-Scan someone's light
-扫描某人的光
+Clear the search
+清空搜索
 Your {0} knows {1} {2}.
 你的{0}认识{1}{2}。
 Nobody real has reached your {0} yet.
@@ -6369,6 +6387,12 @@ Get the app
 获取应用
 
 # src/ui/you.jsx
+Search people by name, right on the People page. It looks through everyone your phone knows, whatever your filters say.
+在“人们”页面直接按名字找人。不管筛选怎么设，你手机认识的每个人都会找一遍。
+The filter has a button with its name on it, and every filter that is on stands below it. Tap one to take it off.
+筛选有了带名字的按钮，开着的每个条件都排在下面。点一下就去掉。
+Scan a code or show your own from the same button at the top of People, so two phones find each other in one place.
+在“人们”上方同一个按钮里，既能扫码也能出示自己的码，两部手机在一处就能找到彼此。
 Bitcoin address copied
 比特币地址已复制
 Select and copy the address above
@@ -6833,8 +6857,8 @@ Open-source licences
 ，网页版
 Nek.uno {0}{1}{2}. Type by Omnibus-Type and Huerta Tipográfica. Cryptography by Paul Miller's noble libraries.
 Nek.uno {0}{1}{2}。字体来自Omnibus-Type和Huerta Tipográfica。加密使用Paul Miller的noble库。
-Scan each other.
-互相扫描。
+Scan each other
+互相扫码
 , and any phone camera can open it too
 ，任何手机相机也能打开它
 Your whole public light is inside this square. It works with no signal at all{0}.

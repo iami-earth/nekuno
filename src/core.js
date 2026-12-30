@@ -12,7 +12,7 @@ import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '7.0.2';
+export const VERSION = 7, RELEASE = '7.1';
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };

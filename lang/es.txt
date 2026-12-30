@@ -3103,6 +3103,10 @@ Saved. Send it to whoever should see it.
 Guardada. Envíala a quien deba verla.
 
 # src/ui/find.jsx
+Search people by name
+Buscar gente por nombre
+find somebody someone friend who is called
+encontrar alguien persona amigo amiga que se llama
 My page
 Mi página
 profile edit about me text bio description name city language gender
@@ -3189,10 +3193,10 @@ Nets
 Redes
 saved search alert notify new
 busqueda guardada alerta aviso notificar nuevo
-Scan somebody
-Escanear a alguien
-qr camera add friend
-qr camara añadir amigo amiga codigo
+Scan a code or show mine
+Escanear un código o enseñar el mío
+qr camera add friend somebody
+qr cámara añadir amigo amiga alguien escanear código
 Give Nek.uno to someone
 Pasar Nek.uno a alguien
 invite share app apk install send friend
@@ -3297,8 +3301,8 @@ remove account erase sign out
 eliminar cuenta borrar salir
 What are you looking for?
 ¿Qué estás buscando?
-Photo, backup, chat, hat...
-Foto, copia, chat, sombrero...
+A name, photo, backup, hat...
+Un nombre, foto, copia, gorro...
 Find something in Nek.uno
 Buscar algo en Nek.uno
 Nothing by that name. Try another word, or ask the makers under "Suggestions and feedback" on your own page.
@@ -3307,6 +3311,8 @@ Find anything
 Buscar cualquier cosa
 
 # src/ui/give.jsx
+Let them scan this.
+Enséñales este código.
 a copy
 una copia
 What do you want to hand over?
@@ -3351,8 +3357,8 @@ They need to be on the same Wi-Fi as you.
 Tienen que estar en el mismo Wi-Fi que tú.
 Any phone camera opens it. Nothing to install.
 Cualquier cámara de móvil lo abre. Sin instalar nada.
-They need Nek.uno for this one: Swarm, then the scan button.
-Para este hace falta Nek.uno: Enjambre y el botón de escanear.
+They need Nek.uno for this one: People, then the code button at the top.
+Para este hace falta Nek.uno: Gente y el botón del código, arriba.
 Let someone into {0}
 Dejar entrar a alguien en {0}
 For {0}: {1}
@@ -3419,7 +3425,7 @@ This page cannot copy itself here.
 Esta página no puede copiarse a sí misma aquí.
 Saved as nekuno.html. Send that file.
 Guardado como nekuno.html. Envía ese archivo.
-That's a light to meet, not yours to bring back. On your old phone: You, Never lose your light, Move.
+That's a light to meet, not yours to bring back. On your old phone: Me, Never lose your light, Move.
 Esa es una luz para conocer a alguien, no la tuya para recuperarla. En tu móvil anterior: Yo, Nunca pierdas tu luz, Pasar a otro móvil.
 Those answers are part of your light now.
 Esas respuestas ya forman parte de tu luz.
@@ -3439,10 +3445,10 @@ Choose your saved picture instead
 Elegir tu foto guardada
 Choose a picture with a code
 Elegir una foto con un código
-It is on your old phone (You, Never lose your light, Move) and on the picture you saved.
+It is on your old phone (Me, Never lose your light, Move) and on the picture you saved.
 Está en tu móvil anterior (Yo, Nunca pierdas tu luz, Pasar a otro móvil) y en la foto que guardaste.
-Ask them to open You, then My code.
-Pídele que abra Yo y luego Mi código.
+On their phone: People, the code button at the top, then My code.
+En su móvil: Gente, el botón del código arriba y luego Mi código.
 Or paste a link or a code
 O pega un enlace o un código
 That text is not a complete code.
@@ -4139,7 +4145,7 @@ Any one of these brings it here.
 Cualquiera de estas opciones la trae aquí.
 Scan the square
 Escanear el cuadrado
-On your old phone: You, then Never lose your light, then Move. Or on the picture you saved.
+On your old phone: Me, then Never lose your light, then Move. Or on the picture you saved.
 En tu móvil anterior: Yo, Nunca pierdas tu luz, Pasar a otro móvil. O en la foto que guardaste.
 Open the picture
 Abrir foto
@@ -5701,6 +5707,18 @@ Move back
 Retrasar
 
 # src/ui/swarm.jsx
+Nobody called {0} here yet.
+Aquí todavía no hay nadie que se llame {0}.
+Is that person next to you? Scan each other's codes and you are both here.
+¿Tienes a esa persona al lado? Escanead vuestros códigos y os tendréis aquí.
+{0}Scan or show my code
+{0}Escanear o enseñar mi código
+Fit {0}+
+Encaje {0}+
+Like me {0}+
+Como yo {0}+
+Odd {0}+
+Rareza {0}+
 Best fit
 Mejor encaje
 Most like you
@@ -5713,16 +5731,16 @@ Nearest
 Más cerca
 Newest
 Más nuevos
-Scan a code
-Escanear un código
+Search by name
+Buscar nombre
 Show map
 Ver mapa
 Show list
 Ver lista
-Filters
-Filtros
-Scan someone's light
-Escanear la luz de alguien
+Filter
+Filtrar
+Clear the search
+Borrar la búsqueda
 Your {0} knows {1} {2}.
 Tu {0} conoce a {1} {2}.
 Nobody real has reached your {0} yet.
@@ -6292,7 +6310,7 @@ Toca para abrirlo
 
 # src/ui/web.jsx
 , and it forgets you when it closes
-y te olvida al cerrarse
+, y te olvida al cerrarse
 <0>This window is only for looking around.</0> It isn't allowed to connect to anyone{1}. Open Nek.uno in your normal browser to meet people.
 <0>Esta ventana es solo para echar un vistazo.</0> No tiene permiso para conectar con nadie{1}. Abre Nek.uno en tu navegador normal para conocer gente.
 your browser
@@ -6361,6 +6379,12 @@ Get the app
 Descargar la app
 
 # src/ui/you.jsx
+Search people by name, right on the People page. It looks through everyone your phone knows, whatever your filters say.
+Busca gente por su nombre en la misma página de Gente. Mira entre todas las personas que conoce tu móvil, digan lo que digan tus filtros.
+The filter has a button with its name on it, and every filter that is on stands below it. Tap one to take it off.
+El filtro tiene un botón con su nombre, y debajo ves cada filtro que está puesto. Toca uno para quitarlo.
+Scan a code or show your own from the same button at the top of People, so two phones find each other in one place.
+Escanea un código o enseña el tuyo desde el mismo botón, arriba en Gente: así dos móviles se encuentran en un solo sitio.
 Bitcoin address copied
 Dirección de Bitcoin copiada
 Select and copy the address above
@@ -6825,10 +6849,10 @@ Licencias de código abierto
 , como página web
 Nek.uno {0}{1}{2}. Type by Omnibus-Type and Huerta Tipográfica. Cryptography by Paul Miller's noble libraries.
 Nek.uno {0}{1}{2}. Tipografías de Omnibus-Type y Huerta Tipográfica. Criptografía de las librerías noble de Paul Miller.
-Scan each other.
-Escaneaos.
+Scan each other
+Escaneaos
 , and any phone camera can open it too
-y cualquier cámara de móvil puede abrirlo también
+, y cualquier cámara de móvil puede abrirlo también
 Your whole public light is inside this square. It works with no signal at all{0}.
 Toda tu luz pública vive dentro de este cuadrado. Funciona sin cobertura{0}.
 Scan theirs
