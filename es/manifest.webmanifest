@@ -16,17 +16,17 @@
  ],
  "icons": [
   {
-   "src": "icon-192.png",
+   "src": "../icon-192.png",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icon-512.png",
+   "src": "../icon-512.png",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "icon-maskable.png",
+   "src": "../icon-maskable.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
@@ -38,29 +38,29 @@
    "url": "./?go=hotel",
    "icons": [
     {
-     "src": "icon-192.png",
+     "src": "../icon-192.png",
      "sizes": "192x192",
      "type": "image/png"
     }
    ]
   },
   {
-   "name": "Retar a alguien",
+   "name": "Quedar",
+   "url": "./?go=meet",
+   "icons": [
+    {
+     "src": "../icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Reta a un amigo",
    "url": "./?go=duets",
    "icons": [
     {
-     "src": "icon-192.png",
-     "sizes": "192x192",
-     "type": "image/png"
-    }
-   ]
-  },
-  {
-   "name": "Diez mil luces",
-   "url": "./?go=ten",
-   "icons": [
-    {
-     "src": "icon-192.png",
+     "src": "../icon-192.png",
      "sizes": "192x192",
      "type": "image/png"
     }
@@ -71,7 +71,7 @@
    "url": "./?go=night",
    "icons": [
     {
-     "src": "icon-192.png",
+     "src": "../icon-192.png",
      "sizes": "192x192",
      "type": "image/png"
     }
@@ -80,37 +80,49 @@
  ],
  "screenshots": [
   {
-   "src": "shot-1.jpg",
+   "src": "../shot-1.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow"
   },
   {
-   "src": "shot-4.jpg",
+   "src": "../shot-10.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow"
   },
   {
-   "src": "shot-5.jpg",
+   "src": "../shot-7.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow"
   },
   {
-   "src": "shot-6.jpg",
+   "src": "../shot-8.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow"
   },
   {
-   "src": "shot-2.jpg",
+   "src": "../shot-9.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow"
   },
   {
-   "src": "shot-3.jpg",
+   "src": "../shot-4.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "../shot-6.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "../shot-2.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow"

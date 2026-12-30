@@ -1,0 +1,131 @@
+{
+ "name": "Nek.uno",
+ "short_name": "Nek.uno",
+ "description": "每回答一题，会说出别的答案的人就熄灭。找到留下来的那些人。没有账号，没有公司，不花钱。",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#07211F",
+ "theme_color": "#07211F",
+ "lang": "zh-Hans",
+ "categories": [
+  "social",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "../icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "../icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "../icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "波图旅馆",
+   "url": "./?go=hotel",
+   "icons": [
+    {
+     "src": "../icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "见面吧",
+   "url": "./?go=meet",
+   "icons": [
+    {
+     "src": "../icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "向朋友下战书",
+   "url": "./?go=duets",
+   "icons": [
+    {
+     "src": "../icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "今晚的五题",
+   "url": "./?go=night",
+   "icons": [
+    {
+     "src": "../icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "../shot-1.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "../shot-10.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "../shot-7.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "../shot-8.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "../shot-9.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "../shot-4.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "../shot-6.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "../shot-2.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  }
+ ]
+}
