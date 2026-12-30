@@ -1,0 +1,11 @@
+Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
+
+No account, no company in the middle, no backend server, no trackers, no ads, and no cost. Adults (18+) only.
+
+Key features:
+* English, Español, and 中文 in one build: all 252 questions, 160 flowers, Hotel Potoo, films, and two-sentence recovery in three languages. People reading different languages still match directly.
+* Forward-secret letters: Double Ratchet keys rotate with every reply, with emoji reactions, quoted replies, and voice messages.
+* Private equality proofs: secp256k1 Diffie-Hellman proofs let mutual Secret Yeses open only when both people choose the same thing.
+* Lanterns (real-world meetups): pick a day, place, and minimum group size; exact details stay sealed until enough compatible people say yes.
+* Hotel Potoo, Carousel, and Rooftop: walk around live as your firefly, try 3-minute speed-matching in the Carousel, or send wishes from the Rooftop.
+* Two-sentence recovery and offline LAN: restore everything on any device with two memorable sentences or an encrypted backup picture, and discover nearby people over local Wi-Fi.

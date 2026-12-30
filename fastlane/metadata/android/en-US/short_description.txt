@@ -1,0 +1,1 @@
+Zero-server P2P compatibility matching over Nostr, MQTT, WebRTC and Wi-Fi.

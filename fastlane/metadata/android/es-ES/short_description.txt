@@ -1,0 +1,1 @@
+Compatibilidad P2P sin servidores sobre Nostr, MQTT, WebRTC y Wi-Fi local.

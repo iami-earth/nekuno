@@ -1,0 +1,5 @@
+Nek.uno 7.1.0:
+* Búsqueda por nombre en Gente por encima de los filtros activos.
+* Botón de Filtro etiquetado con contador y chips fáciles de quitar.
+* Botón único para Escanear / Mi código con códigos QR en píxeles enteros para lectura fiable con cámara.
+* Preguntas primero en Inicio y Jugar, contador de personas en directo en las salas, aviso al entrar alguien al hotel e invitaciones desde el chat a tu habitación o una sala privada.

@@ -1,0 +1,5 @@
+Nek.uno 7.1.0:
+* Search people by name on the People tab regardless of active filters.
+* Labelled Filter button with active count and removable filter chips.
+* Unified Scan theirs / My code button with whole-pixel QR rendering for reliable camera scanning.
+* Questions-first Home and Play layout, live headcount badges on rooms, smart room funneling, hotel entry ping notifications, and chat invites to your room or a private room for two.
