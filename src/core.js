@@ -6,13 +6,13 @@ import { hex, unhex, b64, unb64, b64u, unb64u, rand, enc, dec, cat } from './byt
 import { pub, H, newSecret, topic, topicSeal, seal as sealBox } from './crypto.js';
 import { pack, unpack, lite, mins, toMs, plain, PROMPTS } from './light.js';
 import { Gossip, packQuestion, questionHash, doorId, doorTag } from './gossip.js';
-import { Board, RELAYS } from './board.js'; import * as Shelf from './shelf.js'; import { CITIES, km } from './cities.js'; import * as P from './keep.js'; import { sentences } from './phrase.js';
+import { Board, RELAYS } from './board.js'; import * as Crowd from './crowd.js'; import * as Shelf from './shelf.js'; import { CITIES, km } from './cities.js'; import * as P from './keep.js'; import { sentences } from './phrase.js';
 import { Hub } from './rtc.js';
 import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '7.1';
+export const VERSION = 7, RELEASE = '7.2';
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -453,16 +453,20 @@ const WILD = ['Pick it', 'Walk past']; export const isWild = q => q.a.length ===
 export function pickWild(h, yes) { if (yes) answerExtra(h, 0, 1, 1); else { S.passed[h] = Date.now(); persist('passed'); } }
 
 /* ---------- doors ---------- */
-const idOf = d => d.id || (d.id = doorId(unhex(d.k))), keys = () => circles().map(d => ({ id: idOf(d), key: unhex(d.k) })), sealed = () => !!(S.me.sealed && S.doors.length);
+const idOf = d => d.id || (d.id = doorId(unhex(d.k))), keys = () => circles().map(d => ({ id: idOf(d), key: unhex(d.k) })), sealed = () => !!S.me.sealed;
 // Four marks travel in every light: real ones for the doors you hold, steady filler for the rest, so nobody can count your doors.
 function marks() { return cat(...[0, 1, 2, 3].map(i => S.doors[i] ? doorTag(unhex(S.doors[i].k), pk) : H('filler', sk, String(i)).slice(0, 6))); }
 function redoor() { G.setDoors(keys()); persist('doors', 'me'); publish(true); shelve(); if (hub) hub.setRooms(rooms()); bump(); }
 export function openDoor(n) { return joinDoor({ k: hex(rand(16)), n: text(n, 40).trim(), by: S.me.name, mine: 1 }); }
 export function joinDoor(d) { const had = S.doors.find(x => x.k === d.k); if (had) return had; if (S.doors.length >= 4) return null; const x = { k: d.k, n: d.n, by: d.by || '', mine: d.mine, at: Date.now(), fresh: 0 }; S.doors = [...S.doors, x]; redoor(); return x; }
-export function leaveDoor(k) { if (board) board.take(Shelf.spot.door(sk, k)); S.doors = S.doors.filter(d => d.k !== k); if (!S.doors.length) S.me.sealed = false; redoor(); } export function seal(v) { S.me.sealed = v; redoor(); }
+export function leaveDoor(k) { if (board) board.take(Shelf.spot.door(sk, k)); S.doors = S.doors.filter(d => d.k !== k); redoor(); } export function seal(v) { S.me.sealed = v; redoor(); }
 export const doorCode = d => 'nekuno:' + b64u(cat(Uint8Array.of(4), enc({ k: unhex(d.k), n: d.n, by: S.me.name }))), doorPart = d => ({ k: unhex(d.k), n: d.n, by: S.me.name });
 export const inside = (p, d) => !!(p.rec && p.rec.doors && p.rec.doors.includes(idOf(d))), members = d => real().filter(p => inside(p, d)); export const wall = d => [...G.posts.values()].filter(p => p.d === idOf(d)).sort((a, b) => a.at - b.at); export const post = (d, x) => G.say(idOf(d), x);
 export { idOf as doorIdOf };
+// The people behind a door as one list, me first. Only what everybody can see counts, and the model everybody starts with, so two people read the same number on both phones.
+let first_ = null; const rooms_ = new Map(); export const roomModel = () => first_ || (first_ = E.newModel()), CROWD = 60;
+export function roomOf(d) { const L = members(d).sort((a, b) => a.id < b.id ? -1 : 1), a = publicAns(), sig = JSON.stringify([a, S.me.name, S.me.seek, S.me.gender, S.me.wants, S.me.kept, L.map(p => [p.id, p.u.seq])]), had = rooms_.get(d.k); if (had && had.sig === sig) return had.P; const old = new Map(had ? had.P.map(p => [p.id, p]) : []), P = [{ id: myId(), me: 1, n: S.me.name, u: S.me, a }, ...L.slice(0, CROWD - 1).map(p => ({ id: p.id, n: p.u.name, u: p.u, a: p.u.ans }))]; for (const p of P) { const o = old.get(p.id), key = JSON.stringify([p.a, p.u.kept]); p.key = key; p.X = o && o.key === key ? o.X : E.person(roomModel(), p.a, picks(p.u)); } rooms_.set(d.k, { sig, P }); return P; }
+export const crowdOf = (P, seek) => Crowd.square(roomModel(), P, seek);
 
 /* ---------- reasons ---------- */
 // What two people share that is actually worth mentioning. "We both like music" is a census, not a reason.

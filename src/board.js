@@ -6,10 +6,10 @@ import { sha256 } from '@noble/hashes/sha2.js';
 import { b64, unb64, hex, unhex, te, td, rand, cat, enc, dec } from './bytes.js';
 import { H, topic, topicSeal, topicOpen, newSecret, pub } from './crypto.js'; import { KIND, PARTS, toEvent, fromEvent, genuine } from './keep.js';
 
-// The order matters: everyone starts at the top. The two EMQX brokers come early because one of them runs inside China,
-// so phones there and phones elsewhere always have a board in common. Relays keep letters and copies for as long as they like, brokers until the date we write on them.
+// The order matters: everyone starts at the top. The first one is a small board of our own (see board/): where this page opens, it opens too,
+// also in countries that block the public ones, so phones there and phones elsewhere always have a board in common. Relays keep letters and copies for as long as they like, brokers until the date we write on them.
 export const RELAYS = [
-  'wss://relay.primal.net', 'mqtt+wss://broker.emqx.io:8084/mqtt', 'wss://nostr-pub.wellorder.net', 'mqtt+wss://broker-cn.emqx.io:8084/mqtt', 'wss://nostr.data.haus', 'wss://relay.snort.social', 'wss://nostr.azzamo.net', 'wss://relay.nostr.net', 'wss://nostrelay.circum.space', 'wss://yabu.me',
+  'wss://nek.uno/board', 'wss://relay.primal.net', 'mqtt+wss://broker.emqx.io:8084/mqtt', 'wss://nostr-pub.wellorder.net', 'mqtt+wss://broker-cn.emqx.io:8084/mqtt', 'wss://nostr.data.haus', 'wss://relay.snort.social', 'wss://nostr.azzamo.net', 'wss://relay.nostr.net', 'wss://nostrelay.circum.space', 'wss://yabu.me',
   'mqtt+wss://broker.hivemq.com:8884/mqtt', 'mqtt+wss://test.mosquitto.org:8081/mqtt',
   'wss://relay.wavlake.com', 'wss://nostr.sathoarder.com', 'wss://relay.ditto.pub', 'wss://soloco.nl', 'wss://nostr.overmind.lol', 'wss://relay.fundstr.me', 'wss://nostr.liberty.fans',
 ];

@@ -1,0 +1,4 @@
+Nek.uno 7.2.0:
+* Doors open with a code: show it on your phone, print the poster or send the link. Whoever scans it answers six questions and is inside.
+* Everyone with everyone: behind a door you see how well each two people fit, the closest pairs, the whole grid, and the room through anybody's eyes.
+* Questions for the room, who said what, and what makes this group different from any other. Send the result to the group as a picture or a film.

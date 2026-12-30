@@ -4111,8 +4111,8 @@ Bring in a light from elsewhere
 从别处带来一点光
 Replaces the one on this {0}.
 会替换这部{0}上现有的光。
-Boards are run by volunteers and may clean up. That's why there are several, and why the picture is worth having.
-公告板由志愿者运营，可能会清理内容。所以要有好几个，也所以那张图片值得留着。
+Most boards are run by volunteers and may clean up. That's why there are several, and why the picture is worth having.
+大多数公告板由志愿者运营，可能会清理内容。所以要有好几个，也所以那张图片值得留着。
 Or point its camera at the square.
 或者把它的相机对准方块。
 Open Nek.uno on the other phone.{0}
@@ -11538,3 +11538,217 @@ Live headcount badges on every room before you enter, smart room funneling when 
 进入前可先查看每个房间的实时人数，人少时自动收拢开放房间，一键开启“有人进来时提醒我”手机通知，并在聊天中直接邀请对方进入自己的房间或新建双人私密房间。
 Fixed "Hold your light" to travel over ephemeral Nostr and MQTT boards as well as direct peer links.
 修复了“按住你的光”，现在除点对点直连外也会通过临时 Nostr 与 MQTT 公告板同步。
+Scan it. Six questions.
+扫一扫，六个问题。
+See who fits whom in here.
+看看这里谁和谁最合拍。
+A door is a circle only people with the link can enter: a class, a hostel, a festival, a wedding. Nobody outside can see who is in it, or that it exists. Show the code or drop the link into a group chat, and see how well everyone fits everyone.
+门是一个圈子，有链接的人才能进来：一个班级、一间青旅、一场音乐节、一场婚礼。外面的人看不到里面有谁，也不知道它存在。出示二维码，或把链接发到群里，看看每个人和每个人有多合拍。
+Until you open another door or let everyone find you, nobody sees you.
+在你打开另一扇门或允许所有人找到你之前，没有人会看到你。
+You stop seeing who is inside, and they stop seeing that you were.{0}
+你不再看到里面有谁，他们也不再看到你来过。{0}
+{0}Let people in with a code
+{0}用二维码请人进来
+Questions for this room
+给这个房间的问题
+The same ones for everybody. See who said what.
+每个人的题目都一样。看看谁说了什么。
+{0}. {1} people, {2} pairs.
+{0}。{1} 个人，{2} 种配对。
+Who fits best in here?
+这里谁和谁最合拍？
+{0}: a better fit than {1} of 100 strangers.
+{0}：比 100 个陌生人里的 {1} 个更合拍。
+One of the two has a must that the other doesn't meet.
+其中一人有一条必须满足的要求，另一人不符合。
+You'd both say
+你们都会说
+They'd both say
+两个人都会说
+Something to talk about
+可以聊聊这个
+Something for them to talk about
+两个人可以聊聊这个
+Open {0}'s light
+打开 {0} 的光
+One person has answered this.
+有一个人答过这题。
+{0} people in here have answered this.
+这里有 {0} 个人答过这题。
+{0} Answer it too and see who said what.
+{0}你也答一下，看看谁说了什么。
+{0} answer the most alike.
+{0}的回答最像。
+You have the best numbers across the whole room.
+整个房间里，你和大家的分数最高。
+{0} has the best numbers across the whole room.
+整个房间里，{0} 和大家的分数最高。
+Nobody in here answers like you.
+这里没有人像你这样回答。
+Nobody in here answers like {0}.
+这里没有人像 {0} 这样回答。
+Opposites, and it works
+截然相反，却很合拍
+{0} say very different things, and still fit: {1}.
+{0}说的很不一样，却依然合拍：{1}。
+This room agrees
+这个房间意见一致
+{0} of {1} said "{2}". Out there it is {3} in 100.
+{1} 个人里有 {0} 个说"{2}"。在外面，100 个人里有 {3} 个。
+This one splits the room
+这一题让房间分成几派
+The spirit of this room
+这个房间的气质
+The 24 closest to you. Everybody is in the lists.
+和你最合拍的 24 个人。列表里有所有人。
+{0} just came in.
+{0} 刚刚进来了。
+{0} people just came in.
+刚刚进来了 {0} 个人。
+Show the code
+出示二维码
+You're the first one in.
+你是第一个进来的。
+Everybody who scans the code appears here, with how well each two of you fit.
+扫码的每个人都会出现在这里，还有每两个人的合拍程度。
+{0}Show the code
+{0}出示二维码
+Potoo is comparing everybody with everybody.
+Potoo 正在把每个人和每个人作比较。
+The closest two in here
+这里最合拍的两个人
+Nobody in here is looking for this together yet.
+这里还没有两个人一起在找这个。
+Try another one above. People can look for several things at once.
+试试上面的其他选项。一个人可以同时找好几样。
+You and everyone
+你和大家
+{0} and everyone
+{0} 和大家
+Tap a face to see the room through their eyes.
+点一张脸，用那个人的眼睛看这个房间。
+You're here for something else, so nobody is shown to you for this.
+你来这里找的是别的，所以这一项没有显示任何人。
+Nobody in here is looking for this with {0} yet.
+这里还没有人想和{0}一起找这个。
+Added to what you are looking for.
+已加入你想找的。
+I'm open to this too
+这个我也愿意
+Everyone with everyone
+每个人和每个人
+Closest pairs
+最合拍的两人
+The whole grid
+完整表格
+The first 200
+前 200 对
+All {0} pairs
+全部 {0} 对
+Everybody gets the same ones. See who said what, and watch the numbers get sharper.
+每个人的题目都一样。看看谁说了什么，数字也会越来越准。
+What this room is like
+这个房间是什么样的
+What the room said
+这个房间怎么说
+All {0} questions
+全部 {0} 个问题
+Send it to the group
+发到群里
+{0}: {1} people, and who fits whom. {2}
+{0}：{1} 个人，看看谁和谁合拍。{2}
+The picture shows names, and the link lets people in. They are for the people in here.
+图片上有名字，链接能让人进来。它们只给这里的人。
+93 means: a better fit than 93 of 100 strangers. After six answers it is a first guess, and every answer makes it sharper. It counts what people let others see.
+93 的意思是：比 100 个陌生人里的 93 个更合拍。答六题只是初步猜测，每多答一题就更准。只计算大家愿意公开的回答。
+You have answered all of them.
+你已经全部答完了。
+The numbers in here just got sharper.
+这里的数字刚刚变得更准了。
+See everyone with everyone
+看每个人和每个人
+One other person has answered this so far.
+目前还有一个人答过这题。
+{0} others have answered this so far.
+目前还有 {0} 个人答过这题。
+You're the first to answer this one. The others will see it.
+这题你是第一个答的，其他人会看到。
+{0} lets you into "{1}". Six questions, then you see who fits whom.
+{0} 请你进入"{1}"。六个问题，然后你就能看到谁和谁合拍。
+Other ways
+其他方式
+{0} is in!
+{0} 进来了！
+Scan it. Six questions. See who fits whom.
+扫一扫，六个问题，看看谁和谁合拍。
+Waiting for the first one...
+等第一个人进来……
+You and one more inside
+里面有你和另一个人
+You and {0} more inside
+里面有你和另外 {0} 个人
+{0}Send the link
+{0}发送链接
+{0}Poster
+{0}海报
+Any phone camera opens it, nothing to install. Whoever has it can come in.
+任何手机相机都能打开，无需安装。有码的人都可以进来。
+{0} are the closest so far: {1}.
+目前最合拍的是{0}：{1}。
+See how well each two of you fit.
+看看每两个人有多合拍。
+Six questions, and you see who fits you in there. And who fits whom.
+六个问题，你就能看到里面谁和你合拍，还有谁和谁合拍。
+Your name is missing.
+还没填名字。
+The year you were born is missing.
+还没选出生年份。
+Choose what you are hoping to find.
+选一下你希望找到什么。
+Who is coming into {0}?
+是谁要进入{0}？
+Inside, everyone sees everyone, and how well each two fit.
+在里面，每个人都看得到每个人，也看得到每两个人有多合拍。
+Choose the year
+选择年份
+For adults only. They see your age, never the date.
+仅限成年人。别人看到的是年龄，不是日期。
+Let people outside find me too
+让外面的人也能找到我
+Your light also rests on public boards for up to 30 days: name, year of birth and the answers you don't hide. Anyone could read it there.
+你的光也会在公共公告板上停留最多 30 天：名字、出生年份和你没有隐藏的回答。任何人都能在那里看到。
+Off: only the people behind this door see you.
+关闭：只有这扇门里的人看得到你。
+No account and no company. The answers you mark private never leave this device.
+没有账号，没有公司。你标为私密的回答永远不会离开这台设备。
+Only the people behind your doors see you, and you see them.
+只有你门里的人看得到你，你也只看得到他们。
+Let everyone find you?
+让所有人都能找到你？
+Your light then travels to everybody on Nek.uno and rests on public boards for up to 30 days: name, year of birth, city and the answers you don't hide.
+你的光会传到 Nek.uno 上的每个人，并在公共公告板上停留最多 30 天：名字、出生年份、城市和你没有隐藏的回答。
+Let them find me
+让他们找到我
+Everyone can meet you now.
+现在所有人都能认识你了。
+Open up
+对外开放
+Looking who is inside...
+看看里面有谁……
+Doors open with a code: show it on your phone, print the poster or send the link. Whoever scans it answers six questions and is inside.
+门可以用二维码打开：在手机上出示、打印海报或发送链接。扫码的人回答六个问题就进来了。
+Everyone with everyone: behind a door you see how well each two people fit, the closest pairs, the whole grid, and the room through anybody's eyes.
+每个人和每个人：在门里，你能看到每两个人有多合拍、最合拍的几对、完整表格，还能用任何人的眼睛看这个房间。
+Questions for the room, who said what, and what makes this group different from any other. Send the result to the group as a picture or a film.
+给房间的问题、谁说了什么，以及这群人的与众不同之处。结果可以作为图片或影片发到群里。
+Whoever comes in by a door is seen only by the people behind it, until they choose to open up.
+从门进来的人只会被门里的人看到，直到自己选择对外开放。
+A notice board of our own, so phones also find each other in countries that block the public ones.
+我们自己的公告板，让手机在屏蔽公共公告板的国家也能找到彼此。
+Only pairs who could both want this are here.
+这里只有双方都可能想要的组合。
+Only pairs who both came for this are here.
+这里只有双方都为此而来的组合。
+See everybody with everybody
+看看每个人和每个人

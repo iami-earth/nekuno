@@ -32,7 +32,7 @@ def page(b, errs, opts="{net:false}", w=W, h=H, extra=''):
     if LANG: opts = opts.rstrip()[:-1] + f",lang:'{LANG}'}}"
     c = b.new_context(viewport={'width':w,'height':h}, device_scale_factor=2, has_touch=True, is_mobile=True, permissions=['camera'] if extra=='cam' else [])
     pg = c.new_page(); pg.on('console', lambda m: errs.append(m.text[:300]) if m.type=='error' else None); pg.on('pageerror', lambda e: errs.append('PAGEERROR '+str(e)[:400]))
-    pg.add_init_script(f"window.__opts={opts}"); pg.goto('http://localhost:8124/index.html'); pg.wait_for_selector('.ans, .btn'); return pg
+    pg.add_init_script(f"window.__opts={opts}"); pg.goto(f'http://localhost:{os.environ.get("NEKPORT","8124")}/index.html'); pg.wait_for_selector('.ans, .btn'); return pg
 def hold(pg, sel, ms):
     bb = pg.locator(sel).first.bounding_box(); pg.mouse.move(bb['x']+bb['width']*.6, bb['y']+bb['height']/2); pg.mouse.down(); pg.wait_for_timeout(ms); 
 def nx(pg, wait=250): (pg.locator('.lamps button').nth(1).click() if pg.locator('.weigh.lit').count() else None); pg.click('.foot3 .nx'); pg.wait_for_timeout(wait)

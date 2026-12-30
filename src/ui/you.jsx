@@ -10,6 +10,13 @@ const openOrigin = () => sheet(() => <div class="col mid" style="gap:14px;text-a
 function tapSecret() { const now = Date.now(); secretN = now - secretAt < 2500 ? secretN + 1 : 1; secretAt = now; if (secretN >= 7) { secretN = 0; snd.ping(); buzz(16); openOrigin(); } }
 const buildId = () => (typeof document !== 'undefined' && (document.querySelector('meta[name="nekuno-build"]') || {}).content) || '';
 const CHANGES = [
+  ['7.2', '30 Dec 2026', [
+    "Doors open with a code: show it on your phone, print the poster or send the link. Whoever scans it answers six questions and is inside.",
+    "Everyone with everyone: behind a door you see how well each two people fit, the closest pairs, the whole grid, and the room through anybody's eyes.",
+    "Questions for the room, who said what, and what makes this group different from any other. Send the result to the group as a picture or a film.",
+    "Whoever comes in by a door is seen only by the people behind it, until they choose to open up.",
+    "A notice board of our own, so phones also find each other in countries that block the public ones.",
+  ]],
   ['7.1', '30 Dec 2026', [
     'Search people by name, right on the People page. It looks through everyone your phone knows, whatever your filters say.',
     'The filter has a button with its name on it, and every filter that is on stands below it. Tap one to take it off.',

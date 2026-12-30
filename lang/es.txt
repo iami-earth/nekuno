@@ -4105,8 +4105,8 @@ Bring in a light from elsewhere
 Traer una luz de otro sitio
 Replaces the one on this {0}.
 Sustituye la de este {0}.
-Boards are run by volunteers and may clean up. That's why there are several, and why the picture is worth having.
-Los tablones los mantienen voluntarios y a veces hacen limpieza. Por eso hay varios y por eso merece la pena guardar la foto.
+Most boards are run by volunteers and may clean up. That's why there are several, and why the picture is worth having.
+La mayoría de los tablones los mantienen voluntarios, que a veces hacen limpieza. Por eso hay varios y por eso merece la pena guardar la foto.
 Or point its camera at the square.
 O apunta su cámara al cuadrado.
 Open Nek.uno on the other phone.{0}
@@ -5326,7 +5326,7 @@ Enviar una foto
 
 # src/ui/stars.jsx
 Fits almost everyone
-Encaja con casi todos
+Encaja con casi todo el mundo
 Practically twins
 Casi gemelos
 One of a kind
@@ -11500,3 +11500,217 @@ Live headcount badges on every room before you enter, smart room funneling when 
 Contador de personas en directo en cada sala antes de entrar, agrupación inteligente cuando hay poca gente conectada, avisos al teléfono con un toque cuando entra alguien e invitaciones desde el chat tanto a tu propia habitación como a una sala privada nueva para dos.
 Fixed "Hold your light" to travel over ephemeral Nostr and MQTT boards as well as direct peer links.
 Se ha corregido «Mantén tu luz» para que viaje también por tablones efímeros de Nostr y MQTT además de enlaces directos.
+Scan it. Six questions.
+Escanéalo. Seis preguntas.
+See who fits whom in here.
+Mira quién encaja con quién aquí.
+A door is a circle only people with the link can enter: a class, a hostel, a festival, a wedding. Nobody outside can see who is in it, or that it exists. Show the code or drop the link into a group chat, and see how well everyone fits everyone.
+Una puerta es un círculo donde solo entra quien tiene el enlace: una clase, un hostal, un festival, una boda. Desde fuera nadie ve quién hay dentro, ni que existe. Enseña el código o deja el enlace en un grupo, y mira cómo encaja cada persona con las demás.
+Until you open another door or let everyone find you, nobody sees you.
+Hasta que abras otra puerta o dejes que te encuentre todo el mundo, nadie te ve.
+You stop seeing who is inside, and they stop seeing that you were.{0}
+Dejas de ver quién está dentro, y dejan de ver que estuviste.{0}
+{0}Let people in with a code
+{0}Abrir con un código
+Questions for this room
+Preguntas para esta sala
+The same ones for everybody. See who said what.
+Las mismas para todo el mundo. Mira quién dijo qué.
+{0}. {1} people, {2} pairs.
+{0}. {1} personas, {2} parejas.
+Who fits best in here?
+¿Quién encaja mejor aquí?
+{0}: a better fit than {1} of 100 strangers.
+{0}: encaja mejor que {1} de cada 100 desconocidos.
+One of the two has a must that the other doesn't meet.
+Hay algo imprescindible para una de las partes que la otra no cumple.
+You'd both say
+Coincidís en
+They'd both say
+Coinciden en
+Something to talk about
+Algo de lo que hablar
+Something for them to talk about
+Algo de lo que podrían hablar
+Open {0}'s light
+Abrir la luz de {0}
+One person has answered this.
+Una persona ha respondido a esto.
+{0} people in here have answered this.
+{0} personas de aquí han respondido a esto.
+{0} Answer it too and see who said what.
+{0} Responde tú también y mira quién dijo qué.
+{0} answer the most alike.
+{0}: quienes responden más parecido.
+You have the best numbers across the whole room.
+Tienes los mejores números de toda la sala.
+{0} has the best numbers across the whole room.
+{0} tiene los mejores números de toda la sala.
+Nobody in here answers like you.
+Nadie aquí responde como tú.
+Nobody in here answers like {0}.
+Nadie aquí responde como {0}.
+Opposites, and it works
+Polos opuestos, y funciona
+{0} say very different things, and still fit: {1}.
+{0}: respuestas muy distintas, y aun así encajan. {1}.
+This room agrees
+Aquí hay acuerdo
+{0} of {1} said "{2}". Out there it is {3} in 100.
+{0} de {1} dijeron "{2}". Ahí fuera son {3} de cada 100.
+This one splits the room
+Esta divide a la sala
+The spirit of this room
+El espíritu de esta sala
+The 24 closest to you. Everybody is in the lists.
+Las 24 personas más afines a ti. En las listas están todas.
+{0} just came in.
+{0} acaba de entrar.
+{0} people just came in.
+Acaban de entrar {0} personas.
+Show the code
+Enseñar el código
+You're the first one in.
+Llegas antes que nadie.
+Everybody who scans the code appears here, with how well each two of you fit.
+Quien escanee el código aparece aquí, con lo bien que encaja cada pareja.
+{0}Show the code
+{0}Enseñar el código
+Potoo is comparing everybody with everybody.
+Potoo está comparando a todo el mundo con todo el mundo.
+The closest two in here
+La pareja más afín de aquí
+Nobody in here is looking for this together yet.
+Aquí todavía no hay dos personas que busquen esto juntas.
+Try another one above. People can look for several things at once.
+Prueba otra de arriba. Se pueden buscar varias cosas a la vez.
+You and everyone
+Tú y el resto
+{0} and everyone
+{0} y el resto
+Tap a face to see the room through their eyes.
+Toca una cara y mira la sala con sus ojos.
+You're here for something else, so nobody is shown to you for this.
+Has venido buscando otra cosa, así que aquí no te sale nadie.
+Nobody in here is looking for this with {0} yet.
+Aquí todavía nadie busca esto con {0}.
+Added to what you are looking for.
+Añadido a lo que buscas.
+I'm open to this too
+También me apetece esto
+Everyone with everyone
+Quién encaja con quién
+Closest pairs
+Más afines
+The whole grid
+Toda la tabla
+The first 200
+Las primeras 200
+All {0} pairs
+Las {0} parejas
+Everybody gets the same ones. See who said what, and watch the numbers get sharper.
+Son las mismas para todo el mundo. Mira quién dijo qué, y cómo los números se afinan.
+What this room is like
+Cómo es esta sala
+What the room said
+Lo que dijo la sala
+All {0} questions
+Las {0} preguntas
+Send it to the group
+Envíalo al grupo
+{0}: {1} people, and who fits whom. {2}
+{0}: {1} personas, y quién encaja con quién. {2}
+The picture shows names, and the link lets people in. They are for the people in here.
+La imagen muestra nombres y el enlace abre la puerta. Son para la gente de aquí.
+93 means: a better fit than 93 of 100 strangers. After six answers it is a first guess, and every answer makes it sharper. It counts what people let others see.
+93 significa: encaja mejor que 93 de cada 100 desconocidos. Con seis respuestas es una primera intuición, y cada respuesta la afina. Cuenta lo que cada quien deja ver.
+You have answered all of them.
+Las has respondido todas.
+The numbers in here just got sharper.
+Los números de aquí acaban de afinarse.
+See everyone with everyone
+Ver quién encaja con quién
+One other person has answered this so far.
+De momento, otra persona ha respondido a esto.
+{0} others have answered this so far.
+De momento, otras {0} personas han respondido a esto.
+You're the first to answer this one. The others will see it.
+Eres la primera respuesta a esta. El resto la verá.
+{0} lets you into "{1}". Six questions, then you see who fits whom.
+{0} te abre la puerta de "{1}". Seis preguntas, y ves quién encaja con quién.
+Other ways
+Otras formas
+{0} is in!
+¡Ha entrado {0}!
+Scan it. Six questions. See who fits whom.
+Escanéalo. Seis preguntas. Mira quién encaja con quién.
+Waiting for the first one...
+Esperando a la primera persona...
+You and one more inside
+Tú y una persona más dentro
+You and {0} more inside
+Tú y {0} más dentro
+{0}Send the link
+{0}Enviar enlace
+{0}Poster
+{0}Cartel
+Any phone camera opens it, nothing to install. Whoever has it can come in.
+Se abre con la cámara de cualquier móvil, sin instalar nada. Quien lo tenga puede entrar.
+{0} are the closest so far: {1}.
+De momento, la pareja más afín: {0}, {1}.
+See how well each two of you fit.
+Mira cómo encaja cada pareja.
+Six questions, and you see who fits you in there. And who fits whom.
+Seis preguntas, y ves quién encaja contigo ahí dentro. Y quién encaja con quién.
+Your name is missing.
+Falta tu nombre.
+The year you were born is missing.
+Falta el año en que naciste.
+Choose what you are hoping to find.
+Elige qué te gustaría encontrar.
+Who is coming into {0}?
+¿Quién entra en {0}?
+Inside, everyone sees everyone, and how well each two fit.
+Dentro, todo el mundo ve a todo el mundo, y cómo encaja cada pareja.
+Choose the year
+Elige el año
+For adults only. They see your age, never the date.
+Solo para personas adultas. Ven tu edad, nunca la fecha.
+Let people outside find me too
+Que también me encuentre gente de fuera
+Your light also rests on public boards for up to 30 days: name, year of birth and the answers you don't hide. Anyone could read it there.
+Tu luz queda también hasta 30 días en tablones públicos: nombre, año de nacimiento y las respuestas que no ocultes. Ahí podría leerla cualquiera.
+Off: only the people behind this door see you.
+Apagado: solo te ve la gente de detrás de esta puerta.
+No account and no company. The answers you mark private never leave this device.
+Sin cuenta y sin empresa. Las respuestas que marques como privadas nunca salen de este dispositivo.
+Only the people behind your doors see you, and you see them.
+Solo te ve la gente de detrás de tus puertas, y tú a ella.
+Let everyone find you?
+¿Que te encuentre todo el mundo?
+Your light then travels to everybody on Nek.uno and rests on public boards for up to 30 days: name, year of birth, city and the answers you don't hide.
+Tu luz viajará a todo el mundo en Nek.uno y quedará hasta 30 días en tablones públicos: nombre, año de nacimiento, ciudad y las respuestas que no ocultes.
+Let them find me
+Que me encuentren
+Everyone can meet you now.
+Ahora puede conocerte todo el mundo.
+Open up
+Abrirme
+Looking who is inside...
+Mirando quién hay dentro...
+Doors open with a code: show it on your phone, print the poster or send the link. Whoever scans it answers six questions and is inside.
+Las puertas se abren con un código: enséñalo en tu móvil, imprime el cartel o envía el enlace. Quien lo escanea responde a seis preguntas y ya está dentro.
+Everyone with everyone: behind a door you see how well each two people fit, the closest pairs, the whole grid, and the room through anybody's eyes.
+Quién encaja con quién: detrás de una puerta ves lo bien que encaja cada pareja, las más afines, la tabla completa y la sala con los ojos de cualquiera.
+Questions for the room, who said what, and what makes this group different from any other. Send the result to the group as a picture or a film.
+Preguntas para la sala, quién dijo qué y qué hace distinto a este grupo. Envía el resultado al grupo como imagen o como película.
+Whoever comes in by a door is seen only by the people behind it, until they choose to open up.
+A quien entra por una puerta solo le ve la gente de detrás, hasta que decida abrirse.
+A notice board of our own, so phones also find each other in countries that block the public ones.
+Un tablón propio, para que los móviles también se encuentren en países que bloquean los públicos.
+Only pairs who could both want this are here.
+Aquí solo salen las parejas que podrían quererlo a la vez.
+Only pairs who both came for this are here.
+Aquí solo salen las parejas que han venido a esto a la vez.
+See everybody with everybody
+Ver a todo el mundo con todo el mundo

@@ -1,0 +1,4 @@
+Nek.uno 7.2.0:
+* Las puertas se abren con un código: enséñalo en tu móvil, imprime el cartel o envía el enlace. Quien lo escanea responde a seis preguntas y ya está dentro.
+* Quién encaja con quién: detrás de una puerta ves lo bien que encaja cada pareja, las más afines, la tabla completa y la sala con los ojos de cualquiera.
+* Preguntas para la sala, quién dijo qué y qué hace distinto a este grupo. Envía el resultado al grupo como imagen o como película.
