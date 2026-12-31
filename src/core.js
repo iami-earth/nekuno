@@ -12,7 +12,7 @@ import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import * as Brief from './brief.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '7.4';
+export const VERSION = 7, RELEASE = '7.5';
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -47,7 +47,7 @@ export async function start({ dbName, relays, net = true } = {}) {
   shed = dbName; db = await openDb(dbName); if (db.stuck && lived(dbName)) throw new Error('drawer'); /* there is a light here, so don't pretend to be new */ S.memory = !!db.memory; ent = await db.get('kv', 'ent'); if (!ent && native) await comeback(); if (!ent) { ent = rand(12); await save('ent', ent); } D = P.derive(ent); S.moved = (await db.get('kv', 'moved')) || null; sk = S.moved ? newSecret() : D.sk; pk = pub(sk); const box = call('device'); dev = box ? digest('dev' + box) : await db.get('kv', 'dev'); if (!dev) { dev = hex(rand(8)); await save('dev', dev); } woke = Date.now();
   for (const k of SAVED) { const v = await db.get('kv', k); if (v !== undefined && v !== null && Array.isArray(v) === Array.isArray(S[k])) S[k] = Array.isArray(v) ? v : { ...S[k], ...v }; }
   if (!S.flags.on) S.flags.l0 = 1; else if (!S.memory) lived(dbName, 1); m = E.newModel(); rebuild();
-  G = new Gossip({ sk, pk, version: VERSION, hooks: { accept: grown, wary: Shelf.wary(), vecOf: u => Object.keys(u.ans).length ? Array.from(E.infer(m, u.ans, picks(u)).mu) : new Array(K).fill(0) } }); G.setDoors(keys());
+  G = new Gossip({ sk, pk, version: VERSION, hooks: { accept: u => grown(u) && !TESTS.has(u.id.slice(0, 12)), wary: Shelf.wary(), vecOf: u => Object.keys(u.ans).length ? Array.from(E.infer(m, u.ans, picks(u)).mu) : new Array(K).fill(0) } }); G.setDoors(keys());
   for (const [id] of Object.entries(S.chats)) G.pinned.add(id); for (const id of S.flags.blocked || []) G.blocked.add(id);
   G.on('light', (r, isNew) => { put(r); if (!r.quiet) db.put('lights', r.u.id, { b: r.bytes, first: r.first, met: r.met, got: r.got, v: r.vec }).catch(() => { }); if (isNew && S.ready) checkNets(r.u.id); });
   for (const e of ['gone', 'forget']) G.on(e, id => { S.people.delete(id); db.del('lights', id).catch(() => { }); bump(); });
@@ -210,7 +210,9 @@ const OPEN = E.Q.filter(q => !q.priv).map(q => q.id), perms = {};
 export function nightly(n) { const per = Math.floor(OPEN.length / 5), c = Math.floor(n / per); if (!perms[c]) { const r = E.rng(7919 * (c + 3)), a = OPEN.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } perms[c] = a; } const i = (n - c * per) * 5; return perms[c].slice(i, i + 5); }
 
 /* ---------- everyone else ---------- */
-function put(rec) { const old = S.people.get(rec.u.id); S.people.set(rec.u.id, { id: rec.u.id, u: rec.u, rec, y: null, c: {}, fake: !!rec.fake, chat: old && old.chat }); if (S.ready) rankSoon(S.people.size < 60 ? 60 : 1500); bump(); }
+const FEW = 5; // this many real people, and the invented ones have done their work
+const alone = () => { let n = 0; for (const p of S.people.values()) if (!p.fake && ++n >= FEW) return false; return true; }, dismiss = () => { for (const [id, p] of S.people) if (p.fake) S.people.delete(id); };
+function put(rec) { const old = S.people.get(rec.u.id); S.people.set(rec.u.id, { id: rec.u.id, u: rec.u, rec, y: null, c: {}, fake: !!rec.fake, chat: old && old.chat }); if (!rec.fake && !old && !S.set.troupe && !alone()) dismiss(); if (S.ready) rankSoon(S.people.size < 60 ? 60 : 1500); bump(); }
 const card = p => p.y || (p.y = Object.assign(E.person(m, p.u.ans, picks(p.u)), { extra: p.u.extra }));
 export function fit(p, seek = 'love') { const c = p.c[seek]; if (c && c.v === dirtyMatch) return c.r; const r = E.match(m, X, card(p), seek, taste()); p.c[seek] = { v: dirtyMatch, r }; return r; }
 // The few who probably fit best, without scoring thousands on the spot: what is already worked out counts, the rest is judged by a rough likeness first.
@@ -320,6 +322,8 @@ export const duetReply = (d, r) => duetCode(d.q.map(x => x[0]), { to: d.pk, hit:
 
 /* ---------- letters and conversations ---------- */
 // Adults only: phones refuse to store or pass on a light without an adult birth year.
+// Phones that only ever existed to test this app. They were left on the public boards on 29 and 30 December, and nobody lives in them.
+const TESTS = new Set('0165286a0040 403b518a0ca6 25002763d799 e3099416cd38 c1ddf1ee19bb 30e0d73f40ee f37aff732ec9 0e5fce3e3ad3 5c5f67b16a8b a4383092bdda f9cbf3161946 ac71789a8a56 41dee66b3fb5 a53cf1b8b28d'.split(' '));
 const grown = u => u.born > 1900 && new Date().getFullYear() - u.born >= 18;
 // With no server in between, every phone has to be its own doorman. Anything that is not exactly a message we know is dropped.
 const five = (l, max) => Array.isArray(l) && l.length === 5 && l.every(x => Number.isInteger(x) && x >= 0 && x < max), text = (x, n) => typeof x === 'string' ? plain(x.slice(0, 8000).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '')).slice(0, n) : '', int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
@@ -391,7 +395,7 @@ export function tally(h) { const n = [0, 0, 0, 0]; for (const p of S.people.valu
 export let netTest = null; export const setNetTest = f => { netTest = f; }; function checkNets(id) { if (!netTest) return; const p = S.people.get(id); if (!p || p.fake) return; for (const n of S.nets) if (netTest(p, n.f)) { n.hits = [...(n.hits || []), id].slice(-20); persist('nets'); fire('net', n, p); break; } }
 
 /* ---------- practice souls: invented, labelled, never shared with anyone ---------- */
-export function practice(make) { for (const [id, p] of S.people) if (p.fake) S.people.delete(id); if (S.set.practice) for (const u of make(m)) S.people.set(u.id, { id: u.id, u, rec: { u, met: 0, first: 0 }, y: null, c: {}, fake: true }); rankSoon(30); bump(); }
+export function practice(make) { for (const [id, p] of S.people) if (p.fake) S.people.delete(id); if (S.set.practice && (S.set.troupe || alone())) for (const u of make(m)) S.people.set(u.id, { id: u.id, u, rec: { u, met: 0, first: 0 }, y: null, c: {}, fake: true }); rankSoon(30); bump(); }
 export const real = () => [...S.people.values()].filter(p => !p.fake);
 
 // Another tab took over: write everything down, hang up, and touch nothing any more.

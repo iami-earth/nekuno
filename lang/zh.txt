@@ -2184,13 +2184,13 @@ Going somewhere together
 you'd both go somewhere together
 你们都愿意一起去个地方
 What would you secretly say yes to with {0}?
-你会对{0}悄悄点头答应什么？
+你会悄悄答应{0}什么？
 {0} finds out only about the ones they say yes to as well. Until then nobody knows, not even their phone.
 只有{0}也点头的那些，TA才会知道。在那之前没有人知道，连TA的手机也不知道。
 You both said yes to this.
 这一条你们俩都点了头。
 Sealed. If they say it too, both your phones will light up.
-封好了。如果TA也点头，你们俩的手机都会亮起来。
+记下了。如果TA也答应，你们俩的手机都会亮起来。
 Taken back. Nobody ever knew.
 收回了。没有人知道过。
 Seal it
@@ -2470,7 +2470,7 @@ Keep mine
 Give {0} a copy with this inside
 给{0}一份副本，里面装着这些
 Already has Nek.uno? On the first screen: "I already have a light", then "Scan the square".
-已经有Nek.uno了？在第一个画面选“我已经有光了”，再选“扫描方块”。
+已经有Nek.uno了？在第一个画面选“我来过，找回我的光”，再选“扫描方块”。
 
 # src/ui/cards.js
 What I picked tonight
@@ -2492,7 +2492,7 @@ My way back into Nek.uno
 New phone? App gone?
 换了手机？应用没了？
 At nek.uno (or in Nek.uno) choose "I already have a light" and open this picture. Or scan the square, or type the two sentences.
-在nek.uno（或Nek.uno里）选“我已经有光了”，然后打开这张图。也可以扫描方块，或输入那两句话。
+在nek.uno（或Nek.uno里）选“我来过，找回我的光”，然后打开这张图。也可以扫描方块，或输入那两句话。
 Don't share it: whoever has this is me.
 别分享它：谁拿到它，谁就是我。
 Copied
@@ -3562,9 +3562,9 @@ both
 About 1 in {0} people share {1} with you.
 大约{0}个人里才有一个和你有{1}相同。
 Your secret yes is sealed. If {0} says it too, you'll both know.
-你的悄悄点头已经封好。如果{0}也点头，你们俩都会知道。
+你悄悄答应了。如果{0}也答应，你们俩都会知道。
 Secret yes
-悄悄点头
+悄悄答应
 Not tonight
 今晚不了
 Answer ten questions
@@ -4110,7 +4110,7 @@ Or point its camera at the square.
 Open Nek.uno on the other phone.{0}
 在另一部手机上打开Nek.uno。{0}
 Tap <0>I already have a light</0>, then <1>Scan</1>.
-点<0>我已经有光了</0>，再点<1>扫描</1>。
+点<0>我来过，找回我的光</0>，再点<1>扫描</1>。
 Keep this page open until it's there.
 在搬完之前请不要关掉这个页面。
 Only for your own other phone. Whoever scans this is you.
@@ -4138,7 +4138,7 @@ I don't know "{0}". Here goes {1}.
 {0} words to go. Next: {1}.
 还差{0}个词。接下来：{1}。
 I already have a light
-我已经有光了
+我来过，找回我的光
 Any one of these brings it here.
 下面任何一种都能把它带到这里。
 Scan the square
@@ -5657,8 +5657,6 @@ Furnish my room
 {0}添加内容
 Colours
 颜色
-The basics
-基本信息
 No name
 没有名字
 Preview
@@ -5750,7 +5748,7 @@ Cast this net
 Net cast. You'll hear about it when someone fits.
 网撒下去了。有合适的人出现时你会知道。
 You sealed a secret yes
-你封好了一个悄悄点头
+你悄悄答应过TA
 Awake
 醒着
 a no for you
@@ -6348,7 +6346,7 @@ Save my light
 Put Nek.uno on your Home Screen.
 把Nek.uno放到主屏幕上。
 Tap the share button, then "Add to Home Screen". Otherwise Safari may forget you after a week without a visit. The icon starts empty: choose "I already have a light" there and type your sentences.
-点分享按钮，然后选“添加到主屏幕”。否则一个星期不来，Safari可能就会忘记你。新图标打开时是空的：在那里选“我已经有光了”，输入你的两句话。
+点分享按钮，然后选“添加到主屏幕”。否则一个星期不来，Safari可能就会忘记你。新图标打开时是空的：在那里选“我来过，找回我的光”，输入你的两句话。
 Keep Nek.uno on this device.
 把Nek.uno留在这台设备上。
 It opens like an app, also without internet.
@@ -6860,7 +6858,7 @@ Go on. Pretend to think.
 I've written it down.
 我写下来了。
 Sealed.
-封好了。
+我已经写好，塞进信封了。
 Don't rush. I already know.
 别急，我已经知道了。
 I'd bet a moth on it.
@@ -11751,7 +11749,7 @@ Create my profile
 Your profile
 你的资料
 You're in, {0}. Your light is on.
-{0}，你进来了。你的光亮着。
+{0}，欢迎你。你的光已经亮了，别人能看见你了。
 This is you: {0}.
 这就是你：{0}。
 It grew out of your answers. This is how people will meet you.
@@ -11790,3 +11788,153 @@ Whatever you have filled in stays while you look at something else, and the page
 去看别的东西时，填好的内容都还在，页面会告诉你还差什么。
 Pictures and films can be sent again.
 图片和影片又可以发送了。
+Change my name
+改名字
+From now on you're {0}.
+从现在起，你就是{0}。
+Everything else stays: your answers, your letters and the people you met. They'll see the new name the next time their phones hear from yours.
+其他一切都不变：你的回答、你的信，还有你认识的人。下次他们的手机收到你的消息时，就会看到新名字。
+Save my name
+保存名字
+My name
+我的名字
+Name, city and what I hope to find
+名字、城市和我想找到什么
+Somebody says hello.
+有人向你打招呼了。
+Somebody says hello
+有人向你打招呼了
+Let Potoo guess five answers
+让波图猜你五个答案
+The same five for everyone on Earth tonight. After them, the numbers start to mean something.
+今晚全世界都是这五题。答完以后，分数才开始有意义。
+Say one thing about yourself
+说一句关于你自己的话
+One sentence, and people have something to write to you about.
+只要一句，别人就知道该怎么跟你开口。
+Start here
+从这里开始
+Do it now
+现在就做
+Closest to you
+和你最合拍的人
+See everyone
+看看所有人
+More for tonight
+今晚还有这些
+Your file, an omen in two halves, something to wear, a wish.
+你的档案、一半的预兆、一件可以穿的小东西、一个愿望。
+{0} answers so far. Every one sharpens who you find.
+已经答了{0}题。每多答一题，找到的人就更准一点。
+Copied. A password manager is a good place for it.
+复制好了。放进密码管理器里最稳妥。
+Copying is not possible here. Write them down.
+这里没法复制，请抄下来。
+Copy them
+复制这两句
+The picture carries your whole light inside, letters too, so it even works with no internet{0}. Don't send it to anyone. If your gallery copies itself to a cloud, the picture goes along.
+这张图里装着你全部的光，连信也在里面，所以没有网络也能用{0}。不要发给任何人。如果你的相册会自动备份到云端，这张图也会一起上传。
+{0} says hello.
+{0}向你打招呼了。
+Your hello is on its way.
+你的招呼已经发出去了。
+of 100 for answers like yours
+满分100，答案有多像你
+of 100 for odd in the same way
+满分100，怪得有多像
+Say hello to {0}
+跟{0}打个招呼
+A secret yes stays sealed until {0} says it too.
+悄悄答应只有你知道，直到{0}也答应。
+Say hello to {0}.
+跟{0}打个招呼。
+One message, and your page comes with it. When {0} answers, you two are talking. Everybody gets one hello, so make it a good one.
+只发一条，你的主页会一起送到。{0}一回复，你们就聊起来了。每个人只有一次打招呼的机会，好好说。
+Your hello is on its way to {0}.
+你的招呼正在去找{0}的路上。
+With somebody
+和别人一起
+Fewer games
+收起一些
+All the games
+全部玩法
+It's on your page. Now they have something to ask you about.
+已经放在你的主页上了。现在别人知道可以问你什么了。
+Finish this sentence. It goes on your page, and it's what people will write to you about.
+把这句话说完。它会出现在你的主页上，别人就从这里跟你聊起。
+Another one
+换一个
+Something only you would say
+说点只有你才会说的
+Shall I tell you when {0} answers?
+{0}回复的时候要告诉你吗？
+Your phone looks for letters every half hour or so, even while Nek.uno is closed.
+你的手机大约每半小时看一次有没有新信，关掉Nek.uno也一样。
+You get a sign as long as Nek.uno is open somewhere, even in the background.
+只要Nek.uno还开着，哪怕在后台，你都会收到提醒。
+{0}Yes, tell me
+{0}好，告诉我
+I'll look myself
+我自己来看
+Find friends, love or company through the way you answer. With every question, the ones who'd say something else go dark. Who stays lit with you?
+用你的答案，找到朋友、恋人，或者一个能陪你说话的人。每答一题，选了别的答案的人就会暗下去。到最后，谁还为你亮着？
+This is me: {0}.
+这就是我：{0}。
+Who are you?
+你会是谁？
+This is you
+这就是你
+{0} of 10,000 people stayed with you to the end.
+10,000人里，有{0}人陪你亮到了最后。
+{0} of 10,000 people came closest: {1} of 6 answers like yours.
+10,000人里，有{0}人离你最近：6题里有{1}题和你一样。
+They'll see that you're {0}. Only the year travels with your light.
+别人会看到你{0}岁。随你的光传出去的只有年份。
+For adults only. People see your age, and only the year travels with your light.
+仅限成年人。别人看到的是你的年龄，随你的光传出去的只有年份。
+You both said "{0}".
+你们都选了“{0}”。
+Said "{0}". You didn't.
+TA选了“{0}”，你没有。
+alike
+相像
+odd alike
+怪得像
+fit
+合拍
+The number says how well you two fit. 60 means better than 60 of 100 strangers.
+数字表示你们有多合拍。60的意思是：比100个陌生人里的60个都更合拍。
+Who is near you?
+你附近有谁？
+Pick your nearest big city, and the people around it come first.
+选一个离你最近的大城市，附近的人就会排在最前面。
+You're the first light in {0}.
+你是{0}的第一束光。
+The nearest one is in {0}. Whoever you bring makes two of you.
+离你最近的一位在{0}。你带来一个人，就有两束光了。
+In and around {0}
+{0}和附近
+Further away
+更远的地方
+came closest: {0} of {1} answers like yours.
+人离你最近：{1}题里有{0}题和你一样。
+See who I am
+看看我是谁
+24 invented profiles for trying out the search. They leave by themselves once five real people have reached you.
+24个虚构的人，用来试试搜索。等有五个真人来到你这里，他们就会自己离开。
+Erases this {0}, blanks your encrypted backups on the notice boards, and asks every board and every phone it reaches to forget you. What somebody has already saved for themselves stays with them.
+清空这部{0}，抹掉公告板上你的加密备份，并请求联系得到的每块公告板、每部手机忘记你。别人已经自己存下来的东西，会留在他们那里。
+Your creature, your answers and your letters go for good, here and on every board and phone that can be reached. To sign out on this {0} only, use "Log out of this {1}" above.
+你的小虫、你的答案和你的信都会永远消失，包括这里，也包括联系得到的每块公告板和每部手机。如果只想在这部{0}上退出，请用上面的“在这部{1}上退出登录”。
+People come first now: the three who fit you best stand right under your creature, and whoever lives near your city comes before the rest.
+现在人排在最前面：和你最合拍的三个人就在你的小虫下面，住在你城市附近的人排在其他人之前。
+After the sixth question you meet your creature, with the lights that stayed circling around it.
+答完第六题，你会见到自己的小虫，留下来的光围着它转。
+Change your name whenever you like: tap it on your own page, or in Settings. Your answers, your letters and your people stay.
+随时可以改名字：在自己的页面上点一下名字，或者到设置里改。你的答案、信和认识的人都会留下。
+The six questions wait for you, the pages are calmer, and the words are plainer. When you say hello to somebody, Nek.uno offers to tell you as soon as they answer.
+六个问题会等你慢慢答，页面更清爽，说法也更直白。你跟别人打招呼之后，Nek.uno会问要不要在对方回复时告诉你。
+Everybody you see is a person. The invented ones leave as soon as five real people have reached you.
+你看到的每个人都是真人。只要有五个真人来到你这里，虚构的人就会离开。
+31 Dec 2026
+2026年12月31日

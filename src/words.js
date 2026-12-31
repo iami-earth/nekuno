@@ -13,7 +13,8 @@ const L = {
   again: ['Back here? Take your time.', 'This one again.', 'Go on, change it. I saw nothing.'], swap: ['Changed. My guess stays as it was.', 'Oh. That instead?', 'Fine. I had my eyes closed anyway.'],
   late: ["It's late. You too?", 'Everyone sensible is asleep. Hello.'], poke: ['Hey.', 'I was pretending to be a branch.', 'My eyes are closed. Still watching.', "Do that again and I'll sing.", 'What.'],
 };
-export const say = (k, n) => pick(L[k]).replace('{n}', n);
+// The bird never says the same thing twice in one sitting, as long as it has anything else to say.
+const told = {}; export const say = (k, n) => { const all = L[k], was = told[k] && told[k].length < all.length ? told[k] : (told[k] = told[k] ? told[k].slice(-1) : []), i = pick(all.map((_, i) => i).filter(i => !was.includes(i))); was.push(i); return all[i].replace('{n}', n); };
 export const before = sure => say(sure > .56 ? 'sure' : sure < .34 ? 'foggy' : 'mid');
 export const after = (hit, streak) => hit ? streak >= 3 ? say('hits', streak) : say('hit') : streak <= -3 ? say('misses', -streak) : say('miss');
 

@@ -28,7 +28,7 @@ export function rhythm(v) { const o = Array.from(v, (x, k) => [Math.abs(x), k, x
 let uid = 0;
 // Top view of a cocuyo (a click beetle with two glowing spots that look like eyes). Similar answers give similar creatures.
 export function bug(v, { id = '', n = 240, size = 120, live = false, dim = false, wing = 0, wear = null } = {}) {
-  const u = 'b' + (++uid), h = hashn(id), g = k => clamp(v[FI[k]] || 0, -1.8, 1.8), stage = n < 6 ? 0 : n < 20 ? 1 : n < 45 ? 2 : n < 80 ? 3 : n < 140 ? 4 : 5;
+  const u = 'b' + (++uid), h = hashn(id), g = k => clamp(v[FI[k]] || 0, -1.8, 1.8), stage = n < 6 ? 0 : n < 45 ? 2 : n < 80 ? 3 : n < 140 ? 4 : 5;
   const [sh, dk, mk, lt] = PAL[palette(v)];
   if (stage === 0) return `<svg viewBox="0 0 200 220" width="${size}" height="${size * 1.1}" aria-hidden="true"><defs><radialGradient id="${u}g"><stop offset="0" stop-color="${C.glow}"/><stop offset=".45" stop-color="${C.mango}" stop-opacity=".55"/><stop offset="1" stop-color="${C.mango}" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="120" r="92" fill="url(#${u}g)" opacity=".5"/><path d="M100 48c34 0 52 48 52 82s-22 56-52 56-52-22-52-56 18-82 52-82z" fill="${C.coco}"/><path d="M100 48c34 0 52 48 52 82s-22 56-52 56c24-20 30-90 0-138z" fill="#E9CFA0"/><circle cx="84" cy="112" r="6" fill="${C.mango}"/><circle cx="110" cy="142" r="8" fill="${C.guava}"/><circle cx="86" cy="156" r="5" fill="${C.hoja}"/><circle cx="118" cy="98" r="5" fill="${C.hoja}"/></svg>`;
   const w = 41 + 7 * g('sen') * .5 + 4 * g('ten') - 3 * g('dri'), L = 70 - 3 * g('ten') + 3 * g('dri') + (h % 5), top = 78, open = (stage < 2 ? 3 : 7 + 4 * (g('crw') + 1.2)) + wing * 40, sy = .12 * g('lea');

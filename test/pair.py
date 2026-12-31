@@ -7,8 +7,8 @@ try:
     with sync_playwright() as p:
         b = boot(p); A = page(b, errs, R); B = page(b, errs, R); onboard(A, name='Maya', born='1994'); onboard(B, name='Leo', born='1994', k=1, man=True); A.evaluate(SEED % 5); B.evaluate(SEED % 6)
         A.click('nav >> text=People'); A.wait_for_selector('text=Leo', timeout=30000); A.wait_for_timeout(400); shot(A,'swarm'); print('Maya sees Leo; link kinds', A.evaluate("[...__K.gossip().peers.values()].map(p=>p.link.kind).join()"))
-        A.locator('.item', has_text='Leo').first.click(); A.wait_for_timeout(500); shot(A,'leo'); A.click('text=Flash at Leo'); A.wait_for_timeout(200); shot(A,'flash'); A.fill('textarea', 'You also answered the lighthouse one. Why?'); A.click('button.btn:has-text("Flash")')
-        B.wait_for_selector('text=Somebody flashed at you.', timeout=10000); shot(B,'toast'); B.locator('.toast').click(); B.wait_for_timeout(400); shot(B,'got'); B.fill('textarea','Because nobody rings the bell at a lighthouse.'); B.click('[aria-label="Send"]'); 
+        A.locator('.item', has_text='Leo').first.click(); A.wait_for_timeout(500); shot(A,'leo'); A.click('text=Say hello to Leo'); A.wait_for_timeout(200); shot(A,'flash'); A.fill('textarea', 'You also answered the lighthouse one. Why?'); A.click('button.btn:has-text("Send it")')
+        B.wait_for_selector('text=Somebody says hello.', timeout=10000); shot(B,'toast'); B.locator('.toast').click(); B.wait_for_timeout(400); shot(B,'got'); B.fill('textarea','Because nobody rings the bell at a lighthouse.'); B.click('[aria-label="Send"]'); 
         A.wait_for_timeout(600); A.click('text=Open the conversation'); A.wait_for_selector('text=nobody rings the bell'); 
         # read my mind, both ways
         A.click('[aria-label="Ideas and games"]'); A.wait_for_timeout(300); shot(A,'tools'); A.click('text=Read my mind'); A.wait_for_timeout(200); A.click('text=Send the dare'); B.wait_for_selector('text=Take the dare'); B.click('text=Take the dare'); B.wait_for_timeout(300); shot(B,'mind')
@@ -23,7 +23,7 @@ try:
         B.wait_for_timeout(500); shot(B,'chat'); B.evaluate("[...document.querySelectorAll('.msg.letter')].find(e=>e.offsetWidth).scrollIntoView({block:'center'})"); B.wait_for_timeout(200); shot(B,'letter'); print('asks how close it feels:', B.locator('text=How close do you two feel').count()); B.locator('input[type=range]').evaluate("e=>{e.value=5;e.dispatchEvent(new Event('input',{bubbles:true}))}"); B.click('button:has-text("That\'s it")'); print('taste learned:', B.evaluate("__K.S.me.taste.filter(x=>x).length"), 'dials')
         # hold the light together
         for x in (A,B): x.evaluate("window.__back();window.__back();window.__back()"); x.click('nav >> text=Tonight')
-        for x in (A,B): x.locator('[aria-label="Hold your light"]').scroll_into_view_if_needed(); bb=x.locator('[aria-label="Hold your light"]').bounding_box(); x.mouse.move(bb['x']+40,bb['y']+40); x.mouse.down()
+        for x in (A,B): x.evaluate("(__K.S.flags.more=1,__K.bump())"); x.wait_for_timeout(200); x.locator('[aria-label="Hold your light"]').scroll_into_view_if_needed(); bb=x.locator('[aria-label="Hold your light"]').bounding_box(); x.mouse.move(bb['x']+40,bb['y']+40); x.mouse.down()
         A.wait_for_timeout(2600); shot(A,'hold'); print('hold:', A.locator('text=Someone is holding theirs too').count(), B.locator('text=Someone is holding theirs too').count()); A.mouse.up(); B.mouse.up()
         # in sync
         for x in (A,B): x.click('nav >> text=Play'); x.locator('text=Lights out').click()

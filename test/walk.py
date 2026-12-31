@@ -48,7 +48,7 @@ def profile(q, wait, born='1995', name=None, seek='A real friend'):
     if seek: q.locator(f'.join .chip:has-text("{seek}") >> visible=true').first.click()
 def light(q, wait, born='1995', name=None, k=0):
     """From the first page to the last button."""
-    six(q, wait, k); q.locator('.acts.on >> text=Create my profile >> visible=true').click(timeout=25000); profile(q, wait, born, name)
+    six(q, wait, k); q.locator('.endbar >> text=Create my profile >> visible=true').click(timeout=25000); profile(q, wait, born, name)
 FIN = '.endbar .btn.wide >> visible=true'
 def onboard(pg, shots=None, name='Maya', born='1995', k=0, man=False, love=True, nav=True):
     s = (lambda n: pg.screenshot(path=f'/tmp/s/{n}.png')) if shots else (lambda n: None)
@@ -57,8 +57,8 @@ def onboard(pg, shots=None, name='Maya', born='1995', k=0, man=False, love=True,
         pg.wait_for_selector('.ten:not(.did)'); pg.wait_for_timeout(60); pg.locator('.ans').nth((i + k) % 4).click(); pg.wait_for_selector('.ten.did')
         if i in (0, 3): pg.wait_for_timeout(1500); s(f'0{2 + i}-ten')
         pg.locator('.foot3 .nx').click()
-    pg.wait_for_selector('.acts.on', timeout=20000)
-    if shots: pg.wait_for_selector('.acts.hit', timeout=20000); s('07-left')
+    pg.wait_for_selector('.reveal', timeout=20000)
+    if shots: pg.wait_for_timeout(2200); s('07-reveal')
     pg.click('text=Create my profile'); pg.wait_for_selector('.join'); pg.wait_for_timeout(300); s('08-profile'); profile(pg, pg.wait_for_timeout, born, name, None if love else 'A real friend')
     if love: pg.click('text=Someone to love'); pg.click('text="Man"' if man else 'text="Woman"'); pg.click('text="Women"' if man else 'text="Men"')
     s('10-profile'); pg.click(FIN)

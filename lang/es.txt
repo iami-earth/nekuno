@@ -5649,8 +5649,6 @@ Amueblar mi habitación
 {0}Añadir algo
 Colours
 Colores
-The basics
-Lo básico
 No name
 Sin nombre
 Preview
@@ -11752,3 +11750,153 @@ Whatever you have filled in stays while you look at something else, and the page
 Lo que ya has rellenado se queda ahí mientras miras otra cosa, y la página te enseña lo que queda por poner.
 Pictures and films can be sent again.
 Las imágenes y los vídeos se vuelven a enviar bien.
+Change my name
+Cambiar mi nombre
+From now on you're {0}.
+A partir de ahora eres {0}.
+Everything else stays: your answers, your letters and the people you met. They'll see the new name the next time their phones hear from yours.
+Todo lo demás sigue igual: tus respuestas, tus cartas y la gente que has conocido. Verán el nombre nuevo la próxima vez que su móvil sepa del tuyo.
+Save my name
+Guardar mi nombre
+My name
+Mi nombre
+Name, city and what I hope to find
+Nombre, ciudad y lo que espero encontrar
+Somebody says hello.
+Alguien te saluda.
+Somebody says hello
+Alguien te saluda
+Let Potoo guess five answers
+Deja que Potoo adivine cinco respuestas
+The same five for everyone on Earth tonight. After them, the numbers start to mean something.
+Las mismas cinco para toda la Tierra esta noche. Después, los números empiezan a decir algo.
+Say one thing about yourself
+Di una cosa sobre ti
+One sentence, and people have something to write to you about.
+Una frase, y la gente ya tiene de qué escribirte.
+Start here
+Empieza por aquí
+Do it now
+Hazlo ahora
+Closest to you
+Más afines a ti
+See everyone
+Ver a todo el mundo
+More for tonight
+Más para esta noche
+Your file, an omen in two halves, something to wear, a wish.
+Tu ficha, un presagio en dos mitades, algo que ponerte, un deseo.
+{0} answers so far. Every one sharpens who you find.
+{0} respuestas hasta ahora. Cada una afina a quién encuentras.
+Copied. A password manager is a good place for it.
+Copiado. Un gestor de contraseñas es un buen sitio.
+Copying is not possible here. Write them down.
+Aquí no se puede copiar. Apúntalas a mano.
+Copy them
+Copiarlas
+The picture carries your whole light inside, letters too, so it even works with no internet{0}. Don't send it to anyone. If your gallery copies itself to a cloud, the picture goes along.
+La imagen lleva dentro toda tu luz, también las cartas, así que funciona hasta sin internet{0}. No se la mandes a nadie. Si tu galería se copia sola en una nube, la imagen va con ella.
+{0} says hello.
+{0} te saluda.
+Your hello is on its way.
+Tu saludo va de camino.
+of 100 for answers like yours
+de 100 en respuestas como las tuyas
+of 100 for odd in the same way
+de 100 en rarezas compartidas
+Say hello to {0}
+Saluda a {0}
+A secret yes stays sealed until {0} says it too.
+Un sí secreto sigue sellado hasta que {0} también lo diga.
+Say hello to {0}.
+Saluda a {0}.
+One message, and your page comes with it. When {0} answers, you two are talking. Everybody gets one hello, so make it a good one.
+Un mensaje, y tu página va con él. Cuando {0} responda, ya estáis hablando. Cada persona tiene un solo saludo, así que haz que valga.
+Your hello is on its way to {0}.
+Tu saludo va de camino a {0}.
+With somebody
+Con alguien
+Fewer games
+Menos juegos
+All the games
+Todos los juegos
+It's on your page. Now they have something to ask you about.
+Ya está en tu página. Ahora tienen algo que preguntarte.
+Finish this sentence. It goes on your page, and it's what people will write to you about.
+Termina esta frase. Va en tu página, y es de lo que la gente te escribirá.
+Another one
+Otra
+Something only you would say
+Algo que solo dirías tú
+Shall I tell you when {0} answers?
+¿Te aviso cuando {0} responda?
+Your phone looks for letters every half hour or so, even while Nek.uno is closed.
+Tu móvil mira si hay cartas cada media hora más o menos, también con Nek.uno cerrado.
+You get a sign as long as Nek.uno is open somewhere, even in the background.
+Te llega un aviso mientras Nek.uno siga abierto en algún sitio, aunque sea de fondo.
+{0}Yes, tell me
+{0}Sí, avísame
+I'll look myself
+Ya miro yo
+Find friends, love or company through the way you answer. With every question, the ones who'd say something else go dark. Who stays lit with you?
+Encuentra amistad, amor o compañía por tu forma de responder. Con cada pregunta se apagan quienes dirían otra cosa. ¿Quién sigue encendido contigo?
+This is me: {0}.
+Así soy yo: {0}.
+Who are you?
+¿Y tú, qué eres?
+This is you
+Así eres
+{0} of 10,000 people stayed with you to the end.
+{0} de 10.000 personas siguieron contigo hasta el final.
+{0} of 10,000 people came closest: {1} of 6 answers like yours.
+{0} de 10.000 personas fueron las más cercanas: {1} de 6 respuestas como las tuyas.
+They'll see that you're {0}. Only the year travels with your light.
+Verán que tienes {0}. Con tu luz viaja solo el año.
+For adults only. People see your age, and only the year travels with your light.
+Solo para mayores de edad. La gente ve tu edad, y con tu luz viaja solo el año.
+You both said "{0}".
+Dijisteis lo mismo: «{0}».
+Said "{0}". You didn't.
+Dijo «{0}». Tú no.
+alike
+parecido
+odd alike
+rareza
+fit
+encaje
+The number says how well you two fit. 60 means better than 60 of 100 strangers.
+El número dice cuánto encajáis. 60 significa mejor que 60 de cada 100 desconocidos.
+Who is near you?
+¿Quién hay cerca de ti?
+Pick your nearest big city, and the people around it come first.
+Elige tu ciudad grande más cercana y la gente de alrededor saldrá primero.
+You're the first light in {0}.
+Eres la primera luz en {0}.
+The nearest one is in {0}. Whoever you bring makes two of you.
+La más cercana está en {0}. Con quien traigas ya seréis dos.
+In and around {0}
+En {0} y alrededores
+Further away
+Más lejos
+came closest: {0} of {1} answers like yours.
+fueron las más cercanas: {0} de {1} respuestas como las tuyas.
+See who I am
+Ver quién soy
+24 invented profiles for trying out the search. They leave by themselves once five real people have reached you.
+24 perfiles inventados para probar la búsqueda. Se van por su cuenta cuando te han llegado cinco personas reales.
+Erases this {0}, blanks your encrypted backups on the notice boards, and asks every board and every phone it reaches to forget you. What somebody has already saved for themselves stays with them.
+Borra este {0}, deja en blanco tus copias cifradas en los tablones y pide a cada tablón y a cada móvil que alcance que te olviden. Lo que alguien ya haya guardado por su cuenta se queda con esa persona.
+Your creature, your answers and your letters go for good, here and on every board and phone that can be reached. To sign out on this {0} only, use "Log out of this {1}" above.
+Tu criatura, tus respuestas y tus cartas se van para siempre, aquí y en cada tablón y móvil que se pueda alcanzar. Para salir solo en este {0}, usa «Cerrar sesión en este {1}», más arriba.
+People come first now: the three who fit you best stand right under your creature, and whoever lives near your city comes before the rest.
+Ahora la gente va primero: las tres personas que más encajan contigo están justo debajo de tu criatura, y quien vive cerca de tu ciudad sale antes que el resto.
+After the sixth question you meet your creature, with the lights that stayed circling around it.
+Después de la sexta pregunta conoces a tu criatura, con las luces que se quedaron girando a su alrededor.
+Change your name whenever you like: tap it on your own page, or in Settings. Your answers, your letters and your people stay.
+Cambia de nombre cuando quieras: tócalo en tu página o en Ajustes. Tus respuestas, tus cartas y tu gente se quedan.
+The six questions wait for you, the pages are calmer, and the words are plainer. When you say hello to somebody, Nek.uno offers to tell you as soon as they answer.
+Las seis preguntas te esperan, las páginas están más tranquilas y las palabras son más claras. Cuando saludas a alguien, Nek.uno se ofrece a avisarte en cuanto responda.
+Everybody you see is a person. The invented ones leave as soon as five real people have reached you.
+Todas las personas que ves son de verdad. Las inventadas se van en cuanto te han llegado cinco personas reales.
+31 Dec 2026
+31 dic 2026

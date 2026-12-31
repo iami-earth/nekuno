@@ -1,3 +1,4 @@
+import { hearBack } from './say.jsx';
 import * as L10 from '../lang.js'; import { useS, useState, useEffect, useRef, Icon, Text, go, back, sheet, closeSheet, ask, toast, snd, buzz, quiet, Toggle, useShown } from './kit.jsx';
 import * as K from '../core.js'; import { E } from '../core.js'; import { PROMPTS } from '../light.js'; import { cut } from '../album.js'; import { Flower } from './walk.jsx'; import { Thumb } from './studio.jsx'; import { Recorder, canRecord, player, quietAll, LONGEST, BARS } from './voice.js';
 
@@ -38,7 +39,7 @@ export function Ask({ p, a, children, cls = '', style }) {
 }
 export function Say({ p, a, ph }) {
   const c = K.S.chats[p.id], hi = K.firstWord(p.id), wait = c && c.state === 'sent', [t, setT] = useState(''), max = hi ? 240 : 600; if (wait) return <div class="col"><h2>{p.u.name} hasn't answered yet.</h2><p class="dim">You can write again once they do. Then hold this again.</p><button class="btn wide" onClick={closeSheet}>All right</button></div>;
-  const send = () => { K.send(p.id, { t: hi ? 'flash' : 'msg', x: t.trim(), ab: a }); K.S.flags.asked = 1; K.persist('flags'); closeSheet(); snd.ping(); buzz([20, 40, 60]); hi ? toast('Flashed. Now it is up to them.') : go('chat', { id: p.id }); };
+  const send = () => { K.send(p.id, { t: hi ? 'flash' : 'msg', x: t.trim(), ab: a }); K.S.flags.asked = 1; K.persist('flags'); closeSheet(); snd.ping(); buzz([20, 40, 60]); hi ? (toast(`Your hello is on its way to ${p.u.name}.`), hearBack(p.u.name)) : go('chat', { id: p.id }); };
   return <div class="col" style="gap:14px"><h2>{hi ? `Say hello to ${p.u.name} with this` : `Talk to ${p.u.name} about this`}</h2><About a={a} me={1} name={p.u.name} id={p.id} /><Text v={t} max={max} set={setT} rows={3} area="Your words" ph={ph || (a[0] === 'q' ? 'Why do you think so?' : 'I have to ask about this...')} /><button class="btn wide" disabled={!t.trim()} onClick={send}>{hi ? 'Flash' : 'Send'}</button>{hi && <p class="dim small">One message until they answer. That keeps the dark quiet.</p>}</div>;
 }
 
