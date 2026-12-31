@@ -25,8 +25,8 @@ public class MainActivity extends Activity {
     /** The only places a tap may lead to. They open in the real browser, never in here. */
     private static final List<String> OUT = Arrays.asList("github.com", "iami.earth", "nek.uno", "zapstore.dev");
     WebView web; private FrameLayout root; private Bridge bridge; private PermissionRequest camera; private boolean ready, away; private final List<String> waiting = new ArrayList<>(); private byte[] toSave; private String insets = "";
-    final Handler ui = new Handler(Looper.getMainLooper());
-    private final Runnable rest = () -> { if (web != null) { away = true; bridge.lanPause(); web.onPause(); web.pauseTimers(); } };
+    final Handler ui = new Handler(Looper.getMainLooper()); /** The page is running and hears its letters itself. */ static volatile boolean awake, front;
+    private final Runnable rest = () -> { if (web != null) { away = true; awake = false; bridge.lanPause(); web.onPause(); web.pauseTimers(); } };
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state); Window w = getWindow(); w.setStatusBarColor(Color.TRANSPARENT); w.setNavigationBarColor(Color.TRANSPARENT);
@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(0xFF07211F); web.setOverScrollMode(View.OVER_SCROLL_NEVER); web.setHapticFeedbackEnabled(false); web.setOnLongClickListener(v -> { WebView.HitTestResult h = web.getHitTestResult(); return h == null || h.getType() != WebView.HitTestResult.EDIT_TEXT_TYPE; });
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return HOST.equals(r.getUrl().getHost()) ? asset(r.getUrl().getPath()) : null; }
-            @Override public void onPageStarted(WebView v, String url, android.graphics.Bitmap icon) { ready = false; bridge.lanPause(); }
+            @Override public void onPageStarted(WebView v, String url, android.graphics.Bitmap icon) { ready = false; awake = false; bridge.lanPause(); }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if (HOST.equals(u.getHost())) return false; if (r.hasGesture() && ("bitcoin".equals(u.getScheme()) || "mailto".equals(u.getScheme()) || ("https".equals(u.getScheme()) && OUT.contains(String.valueOf(u.getHost()))))) try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (RuntimeException ignored) { } return true; }
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { root.removeView(v); v.destroy(); web = null; build(); return true; }
         });
@@ -66,7 +66,7 @@ public class MainActivity extends Activity {
     /** Runs a line of script in the page. Safe to call from any thread. */
     void js(String code) { ui.post(() -> { if (web != null) web.evaluateJavascript(code, null); }); }
     static String quote(String s) { return org.json.JSONObject.quote(s).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"); }
-    void pageReady() { ui.post(() -> { ready = true; js(insets); for (String w : waiting) js(w); waiting.clear(); }); }
+    void pageReady() { ui.post(() -> { ready = true; awake = !away; js(insets); for (String w : waiting) js(w); waiting.clear(); }); }
     private void open(String name, String data) { String c = "window.__open&&window.__open(" + quote(name) + "," + quote(data) + ")"; if (ready) js(c); else waiting.add(c); }
 
     private void take(Intent i) { // a code, or a backup file, handed over by another app
@@ -92,12 +92,12 @@ public class MainActivity extends Activity {
     @Override protected void onActivityResult(int code, int result, Intent data) {
         if (result != RESULT_OK || data == null || data.getData() == null) return; Uri u = data.getData(); if (code == PICK) read(u); else if (code == PHOTO) photo(u); else if (code == SAVE && toSave != null) { byte[] b = toSave; toSave = null; new Thread(() -> { try (OutputStream o = getContentResolver().openOutputStream(u)) { if (o != null) o.write(b); } catch (IOException | RuntimeException ignored) { } }).start(); }
     }
-    @Override public void onRequestPermissionsResult(int code, String[] names, int[] got) { if ((code == ASK_CAMERA || code == ASK_MIC) && camera != null) { PermissionRequest r = camera; camera = null; if (got.length > 0 && got[0] == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{code == ASK_MIC ? PermissionRequest.RESOURCE_AUDIO_CAPTURE : PermissionRequest.RESOURCE_VIDEO_CAPTURE}); else r.deny(); } }
+    @Override public void onRequestPermissionsResult(int code, String[] names, int[] got) { if (code == ASK_NOTIFY) { js("window.__noted&&window.__noted()"); return; } if ((code == ASK_CAMERA || code == ASK_MIC) && camera != null) { PermissionRequest r = camera; camera = null; if (got.length > 0 && got[0] == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{code == ASK_MIC ? PermissionRequest.RESOURCE_AUDIO_CAPTURE : PermissionRequest.RESOURCE_VIDEO_CAPTURE}); else r.deny(); } }
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); take(i); }
     @Override public void onBackPressed() { if (web == null || !ready) { super.onBackPressed(); return; } web.evaluateJavascript("!!(window.__back&&window.__back())", v -> { if (!"true".equals(v)) moveTaskToBack(true); }); }
 
     // Stay reachable for a few minutes after leaving the screen, then sleep to spare the battery.
-    @Override protected void onStop() { super.onStop(); ui.postDelayed(rest, 5 * 60000); }
-    @Override protected void onStart() { super.onStart(); ui.removeCallbacks(rest); if (away && web != null) { away = false; web.resumeTimers(); web.onResume(); bridge.lanResume(); } }
-    @Override protected void onDestroy() { ui.removeCallbacksAndMessages(null); if (bridge != null) bridge.close(); if (web != null) { root.removeView(web); web.destroy(); web = null; } super.onDestroy(); }
+    @Override protected void onStop() { super.onStop(); front = false; ui.postDelayed(rest, 5 * 60000); }
+    @Override protected void onStart() { super.onStart(); front = true; ui.removeCallbacks(rest); if (away && web != null) { away = false; awake = ready; web.resumeTimers(); web.onResume(); bridge.lanResume(); } }
+    @Override protected void onDestroy() { awake = false; ui.removeCallbacksAndMessages(null); if (bridge != null) bridge.close(); if (web != null) { root.removeView(web); web.destroy(); web = null; } super.onDestroy(); }
 }

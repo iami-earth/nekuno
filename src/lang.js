@@ -29,7 +29,7 @@ export const gap = LANG === 'zh' ? '' : ' '; // between two sentences
 export const comma = LANG === 'zh' ? '、' : ', ', clause = LANG === 'zh' ? '，' : ', '; // between things, and between pieces of a description
 export const kind = w => LANG === 'en' ? (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w : w, one = w => LANG === 'en' ? (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w : LANG === 'es' ? `«${w}»` : `“${w}”`; // a Hopeful Monk, an apple
 // Big numbers and time left, in the units people count in: 3.2 million, 3,2 millones, 320万; 1 day 12 h, 1 día 12 h, 1天12小时.
-export const million = n => { const r = x => x >= 10 ? Math.round(x) : Math.round(x * 10) / 10; if (LANG === 'zh') return n >= 1e8 ? r(n / 1e8) + '亿' : Math.round(n / 1e4) + '万'; const m = r(n / 1e6); return LANG === 'es' ? num(m) + (m === 1 ? ' millón' : ' millones') : m + ' million'; };
+export const million = n => { const r = x => x >= 10 ? Math.round(x) : Math.round(x * 10) / 10; if (LANG === 'zh') return n >= 1e8 ? r(n / 1e8) + '亿' : Math.round(n / 1e4) + '万'; const m = r(n / 1e6); return LANG === 'es' ? num(m) + (m === 1 ? ' millón de' : ' millones de') : m + ' million'; };
 export const days = (d, h) => LANG === 'zh' ? `${d}天${h}小时` : LANG === 'es' ? `${d} ${d === 1 ? 'día' : 'días'} ${h} h` : `${d} ${d === 1 ? 'day' : 'days'} ${h} h`;
 // "Tomorrow, 20:00" is 明天 20:00; "Sunday, 3 Jan" is 1月3日 星期日; "Fri 1" is 周五 1日.
 export const at = (day, clock) => day + (LANG === 'zh' ? ' ' : ', ') + clock, dated = (name, d, mon) => LANG === 'zh' ? `${mon}${d}日 ${name}` : `${name}, ${d} ${mon}`, short = (name, d) => LANG === 'zh' ? `${name.replace('星期', '周')} ${d}日` : `${name.slice(0, 3)} ${d}`;

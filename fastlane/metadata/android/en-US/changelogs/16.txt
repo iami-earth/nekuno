@@ -1,0 +1,7 @@
+Nek.uno 7.6:
+* Letters ring within moments, even while Nek.uno is closed.
+* Read pages and letters in your own language. The translator works on your phone.
+* The app tells you when a newer one is out, and one tap puts it in place.
+* What stays yours, in three plain lines, before you go in.
+* Your internet address stays hidden from strangers. Phones connect directly once you both write.
+* The people in and around your city, the evenings they can, and a lantern for the one you share.

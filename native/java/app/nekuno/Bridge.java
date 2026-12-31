@@ -91,8 +91,19 @@ final class Bridge implements LanMesh.Listener {
     @JavascriptInterface public String openFile() { a.ui.post(a::pick); return "ok"; }
 
     /* ---------- "a letter arrived", without anyone's push service ---------- */
-    @JavascriptInterface public void askNotify() { if (Build.VERSION.SDK_INT >= 33 && a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) a.ui.post(() -> a.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, MainActivity.ASK_NOTIFY)); }
-    @JavascriptInterface public void notify(String title, String text) { MailJob.post(a, title, text); }
-    @JavascriptInterface public void watch(String json) { a.getSharedPreferences("nekuno", 0).edit().putString("watch", json).apply(); try { MailJob.plan(a, new JSONObject(json).optBoolean("on")); } catch (JSONException | RuntimeException ignored) { } }
+    @JavascriptInterface public void askNotify() { if (Build.VERSION.SDK_INT >= 33 && a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) a.ui.post(() -> a.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, MainActivity.ASK_NOTIFY)); else a.js("window.__noted&&window.__noted()"); }
+    @JavascriptInterface public void notify(String title, String text) { MailJob.said = android.os.SystemClock.elapsedRealtime(); MailJob.post(a, title, text); }
+    @JavascriptInterface public void watch(String json) { a.getSharedPreferences("nekuno", 0).edit().putString("watch", json).apply(); try { MailJob.plan(a, new JSONObject(json).optBoolean("on")); Ear.plan(a); } catch (JSONException | RuntimeException ignored) { } }
+    /** Whether Android lets the line stay open in its deepest sleep, and the system's own question about it. */
+    @JavascriptInterface public boolean mayStayUp() { PowerManager p = (PowerManager) a.getSystemService(Context.POWER_SERVICE); return p != null && p.isIgnoringBatteryOptimizations(a.getPackageName()); }
+    @JavascriptInterface @SuppressWarnings("BatteryLife") public void askStayUp() { a.ui.post(() -> { try { a.startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + a.getPackageName()))); } catch (RuntimeException e) { try { a.startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (RuntimeException ignored) { } } }); }
+    /** Which board the open line goes to, or nothing. */
+    @JavascriptInterface public String ear() { return Ear.where; }
+
+    /* ---------- a newer version ---------- */
+    @JavascriptInterface public String build() { return String.valueOf(Fresh.code(a)); }
+    /** Who installed this app: a store that brings updates by itself is left to do so. */
+    @JavascriptInterface public String from() { try { String s = Build.VERSION.SDK_INT >= 30 ? a.getPackageManager().getInstallSourceInfo(a.getPackageName()).getInstallingPackageName() : a.getPackageManager().getInstallerPackageName(a.getPackageName()); return s == null ? "" : s; } catch (PackageManager.NameNotFoundException | RuntimeException e) { return ""; } }
+    @JavascriptInterface public void fresh(String urls, String sha, String version) { Fresh.get(a, String.valueOf(urls).split(" "), String.valueOf(sha), String.valueOf(version)); }
     void close() { lanStop(); stopServe(); }
 }

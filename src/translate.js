@@ -1,0 +1,16 @@
+// The page's side of the translator: what can be offered to whom, and what has already been put into the reader's language.
+import * as K from './core.js'; import { LANG } from './lang.js'; import { native } from './native.js'; import { guess } from './guess.js'; import MODELS from './models.json';
+const S = K.S, hub = 'en', size = k => k === 'engine' ? MODELS.engine[0] : [MODELS[k].m, MODELS[k].l, ...MODELS[k].v].reduce((a, x) => a + x[0], 0);
+export const able = () => typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined' && typeof caches !== 'undefined' && !K.hosted && (native || !!document.documentElement.dataset.home || !!window.__tr);
+const way = f => { const d = f + '-' + LANG; if (MODELS[d]) return [d]; const p = [f + '-' + hub, hub + '-' + LANG]; return p.every(x => MODELS[x]) ? p : null; };
+// The language of a text, if this reader would want it in another one.
+export function foreign(t, listed) { if (!t || !able()) return ''; const f = guess(t, listed); return f && f !== LANG && !(S.me.langs || []).includes(f) && way(f) ? f : ''; }
+// How many megabytes the first time takes. Nothing if this device has it all.
+export const heavy = f => { const have = S.flags.words || []; return Math.round(['engine', ...way(f)].filter(k => !have.includes(k)).reduce((a, k) => a + size(k), 0) / 1e6); };
+const done = new Map(), wait = new Map(); let w = null, n = 0, pct = 0, line = [], tm = 0; export const progress = () => pct;
+function worker() { if (w) return w; w = new Worker('translator.js'); w.onmessage = ({ data: d }) => { const o = wait.get(d.id); if (!o) return; if (d.p !== undefined) { pct = d.p; return K.bump(); } wait.delete(d.id); pct = 100; if (d.out) { o.keys.forEach((k, i) => done.set(k, d.out[i])); const h = new Set([...(S.flags.words || []), 'engine', ...o.way]); if (h.size !== (S.flags.words || []).length) { S.flags.words = [...h]; K.persist('flags'); } if (done.size > 900) for (const k of [...done.keys()].slice(0, 300)) done.delete(k); } else fail(o, d.err); K.bump(); }; w.onerror = e => { if (e && e.preventDefault) e.preventDefault(); const l = [...wait.values()]; wait.clear(); w = null; for (const o of l) fail(o, 'worker'); K.bump(); }; return w; }
+const fail = (o, e) => { console.warn('translator', e); for (const k of o.keys) done.delete(k); K.fire('words', e); };
+// Gives the translation, or null while it is being made. Texts that are asked for together travel together.
+export function said(t, f) { const k = f + '\n' + t; if (done.has(k)) return done.get(k); done.set(k, null); line.push([k, t, f]); clearTimeout(tm); tm = setTimeout(() => { const by = {}; for (const x of line) (by[x[2]] = by[x[2]] || []).push(x); line = []; for (const f in by) { const id = ++n, o = { keys: by[f].map(x => x[0]), way: way(f) }; wait.set(id, o); pct = 0; worker().postMessage({ id, way: o.way, texts: by[f].map(x => x[1]) }); } K.bump(); }, 20); return null; }
+// Where the reader has said yes: a page for as long as it is open, a conversation for good.
+const pages = new Set(); export const isOn = k => pages.has(k) || !!(S.flags.tr || {})[k], turn = (k, on, stay) => { on ? pages.add(k) : pages.delete(k); const T = { ...(S.flags.tr || {}) }; if (on && stay) T[k] = 1; else delete T[k]; S.flags.tr = T; K.persist('flags'); K.bump(); };

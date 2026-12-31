@@ -4,7 +4,7 @@ KIND = sys.argv[1] if len(sys.argv)>1 else 'both'; L = {'nostr':"'ws://localhost
 SEED = "(async()=>{const C=window.__K; const {synth,rng}=C.E; const z=synth(C.engine(),rng(%d),{share:.3}); for(const q in z.ans) if(!C.S.me.ans[q]) C.S.me.ans[q]={...z.ans[q],w:1}; C.S.me.name='%s'; C.S.me.born=1994; C.S.me.gender=1; C.S.me.wants=14; C.S.me.seek=['friend']; C.S.me.city=%d; C.S.me.langs=['en']; C.S.flags.on=Date.now(); C.rebuild(); C.persist(); await C.flush();})()"
 srv = subprocess.Popen([sys.executable,'-m','http.server','8124','-d','/tmp/dev'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); rel = subprocess.Popen(['mosquitto','-c','/tmp/relays/mosquitto.conf'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) if KIND=='mqtt' else subprocess.Popen(['node','test/relay.mjs','run'], cwd=ROOT, stdout=subprocess.DEVNULL); time.sleep(1); errs=[]; ok=[0,0]
 def check(n, v, x=''): ok[0 if v else 1]+=1; print(('  ok  ' if v else ' FAIL ')+n, x)
-def person(b, name, seed): pg = page(b, errs, R); pg.evaluate(SEED % (seed, name, seed)); pg.reload(); pg.wait_for_selector('nav'); pg.wait_for_function("__K.S.boards>0", timeout=15000); return pg
+def person(b, name, seed): pg = page(b, errs, R); pg.evaluate(SEED % (seed, name, seed)); pg.reload(); pg.wait_for_selector('nav'); soon(pg, "__K.S.boards>0", 15000); return pg
 def soon(pg, e, ms=12000):
     for _ in range(ms//150):
         if pg.evaluate('!!('+e+')'): return True

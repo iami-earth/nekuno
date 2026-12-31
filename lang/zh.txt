@@ -5002,7 +5002,7 @@ The 24 questions that weigh most for you two. A tooth locks when each of you wou
 Watch you two
 看看你们俩
 See how you mesh
-看看你们怎么咬合
+看看你们哪里合拍
 Your little one
 你们的小家伙
 What would come out of the egg if it were up to your two bugs?
@@ -6880,11 +6880,11 @@ I said so. Look.
 You're an open window.
 你就是一扇敞开的窗。
 Predictable. In a nice way.
-很好猜。是夸你的那种。
+太好猜了。这可是夸你。
 I didn't even open my eyes.
 我连眼睛都没睁开。
 One more feather for me.
-我又多一根羽毛。
+猜中了，奖励自己一根羽毛。
 Of course you did.
 你当然会这么选。
 That makes {n} in a row. Shall I just answer for you?
@@ -11938,3 +11938,209 @@ Everybody you see is a person. The invented ones leave as soon as five real peop
 你看到的每个人都是真人。只要有五个真人来到你这里，虚构的人就会离开。
 31 Dec 2026
 2026年12月31日
+One person is here already
+这里已经有一个人了
+{0} people are here already
+这里已经有{0}个人了
+Your evenings:
+你有空的晚上：
+Which evenings could you meet some of them?
+哪几个晚上你可以和他们见个面？
+Evenings
+晚上
+{0} can on {1} evenings too.
+{0}{1}晚上也有空。
+On {0} evenings, {1} of them can too.
+{0}晚上，他们当中有{1}个人也有空。
+You are the first with an evening here. Light a lantern for it, and everyone around sees it.
+你是这里第一个选好晚上的人。为它点一盏灯笼，附近的人都会看到。
+Invite them for {0}
+邀请他们{0}见
+Light one for {0}
+为{0}点一盏
+It only lights when enough people say yes, so nobody ever stands there alone.
+答应的人够了它才会亮，所以到了那里，总有人在。
+They see it on your light, and you see theirs.
+他们会在你的光上看到，你也看得到他们的。
+Nek.uno {0} is here
+Nek.uno {0}来了
+The store you got Nek.uno from brings it to you. If you'd rather not wait, take it here.
+你当初下载Nek.uno的商店会送来更新。不想等的话，在这里就能拿到。
+Android is putting it in place.
+安卓正在安装。
+Fetching it: {0}%
+正在下载：{0}%
+Get it from the download page
+去下载页面拿
+Go on
+继续
+Update
+更新
+It didn't come through this time. The download page has the same file, and installing it over this one keeps everything.
+这次没有下载成功。下载页面有同一个文件，直接装在现在这个上面，什么都会保留。
+Android asks once whether Nek.uno may update itself: say yes and come back. If it offers to look the app over first, let it. That takes a few seconds.
+安卓会问一次：是否允许Nek.uno自己更新。点允许，再回到这里。如果它提出先检查一下应用，就让它检查，只要几秒钟。
+Not this time, then. Everything stays as it is.
+那就下次吧。一切照旧。
+Your light, your answers and your letters stay exactly where they are.
+你的光、你的回答和你的信，都原样留在这里。
+Save the new file, then bring your light over with your two sentences.
+保存新的文件，再用你的两句话把光带过去。
+May it stay awake for you?
+让它为你醒着，好吗？
+When a phone lies still for hours, Android sends its apps to sleep, and a letter would wait until you pick it up. Allow Nek.uno to stay awake and it rings right away. It costs very little battery: it only listens.
+手机放着几个小时不动，安卓就会让应用睡着，信要等你拿起手机才会到。允许Nek.uno醒着，信一到就会响。它只是听着，很省电。
+Let it stay awake
+让它醒着
+When a letter arrives
+来信的时候
+Ring at once
+马上响
+Stay quiet
+不出声
+One quiet line to a notice board stays open, and Android shows a small silent note while it does. A letter rings within moments, even while Nek.uno is closed.
+它会和一个公告板保持一条安静的连线，这期间安卓会显示一条无声的小通知。就算关着Nek.uno，信一到也马上会响。
+Your phone looks every quarter of an hour or so, a little later when it has been lying still for long.
+你的手机大约每一刻钟看一次；放着很久没动的话，会晚一点。
+Letters wait inside until you open Nek.uno.
+信会在里面等你打开Nek.uno。
+Also while the phone sleeps
+手机睡着时也要响
+Letters can ring at once now
+现在信一到就能响了
+Until now your phone looked every half hour. It can also keep one quiet line open, with a small silent note from Android, and ring within moments.
+以前你的手机每半小时看一次。现在它也可以保持一条安静的连线，带一条安卓的无声小通知，信一到马上就响。
+Your phone keeps one quiet line open to a notice board, and a letter rings within moments, even while Nek.uno is closed. Android shows a small silent note for as long as it listens.
+你的手机会和一个公告板保持一条安静的连线，就算关着Nek.uno，信一到也马上会响。它听着的时候，安卓会显示一条无声的小通知。
+Every quarter of an hour is enough
+每一刻钟看一次就够了
+What stays yours
+哪些只属于你
+Everyone can find you
+所有人都能找到你
+Only {0} sees you
+只有{0}看得到你
+Name, age and open answers rest on public boards for up to 30 days. Anyone can read them there.
+名字、年龄和公开的回答会在公共公告板上停留最多30天，任何人都能在那里看到。
+Name, age and open answers go to the people behind this door.
+名字、年龄和公开的回答会给到这扇门里的人。
+People find you while you are here
+你在的时候，别人能找到你
+Name, age, city and open answers rest on public boards for up to 30 days. Anyone can read them there.
+名字、年龄、城市和公开的回答会在公共公告板上停留最多30天，任何人都能在那里看到。
+Name, age, city and open answers go from phone to phone while Nek.uno is open.
+开着Nek.uno的时候，名字、年龄、城市和公开的回答会从一部手机传到另一部手机。
+1 of your 6 answers stays with you
+6个回答里，有1个只留给你自己
+{0} of your 6 answers stay with you
+6个回答里，有{0}个只留给你自己
+All six answers are open
+六个回答都是公开的
+Keep any of them on this {0}. It still helps you search.
+想留哪个就把哪个只留在这部{0}上，它照样帮你找人。
+Choose
+选择
+Letters open on two phones: yours and theirs
+信只在两部手机上打开：你的和对方的
+Letters open on two devices: yours and theirs
+信只在两台设备上打开：你的和对方的
+Your internet address stays hidden from strangers. The two of you connect directly once you both write.
+陌生人看不到你的网络地址。你们互相写过信之后，两边才会直接相连。
+No account and no company. You can change all of this in Settings.
+没有账号，也没有公司。这些都可以在设置里改。
+Who sees which answer?
+哪个回答给谁看？
+Only me
+只有我
+Translate from German
+翻译德语
+Translate from Spanish
+翻译西班牙语
+Translate from Chinese
+翻译中文
+Translate from English
+翻译英语
+The translator didn't come through. Try again when the connection is better.
+翻译器没有下载成功。网络好一点的时候再试试。
+Read it in your language
+用你的语言来读
+The translator moves in with you: {0} MB, once. From then on it works right here on your {1}, even without internet, and every word you two write stays between you.
+翻译器会搬来和你一起住：{0} MB，只下载一次。之后它就在你的{1}上翻译，没有网络也可以，你们写的每个字都只留在你们之间。
+Fetch it and translate
+下载并翻译
+Getting it ready: {0}%
+正在准备：{0}%
+One moment...
+稍等……
+Translated here on your {0}.
+在你的{0}上翻译的。
+Only the original
+只看原文
+文A
+文A
+Who connects to me directly
+谁可以和我直接相连
+A direct line is quick, and like any call it shows your internet address to the other phone. Everybody else reaches you through the notice boards, which see an address as every website does, and never what is inside a letter.
+直接相连很快，但和打电话一样，对方的手机会看到你的网络地址。其他人通过公告板找到你；公告板和任何网站一样看得到地址，但永远看不到信里写了什么。
+Phones find each other through public notice boards run by volunteers.
+手机通过志愿者维护的公共公告板找到彼此。
+In the Android app, letters ring within moments, even while it is closed.
+在Android应用里，信一到马上就响，关着应用也一样。
+Read pages and letters in your own language. The translator works on your phone.
+用你自己的语言读主页和信。翻译就在你的手机上完成。
+The Android app tells you when a newer one is out, and one tap puts it in place.
+有了新版本，Android应用会告诉你，点一下就装好。
+What stays yours, in three plain lines, before you go in. Keep any of your six answers to yourself.
+进门之前，用三行简单的话告诉你哪些只属于你。六个回答，想留哪个就留哪个。
+Your internet address stays hidden from strangers. Phones connect directly once you both write.
+陌生人看不到你的网络地址。你们互相写信之后，手机才会直接相连。
+The people in and around your city, the evenings they can, and a lantern for the one you share.
+你城里和附近的人、他们有空的晚上，还有为你们共同的那一晚点的灯笼。
+What is behind this number?
+这个数字背后是什么？
+{0} wrote more here, and it is on its way to you.
+{0}在这里还写了更多，正在送来的路上。
+Only {0} in 100 around here say that.
+这里100个人里只有{0}个这么说。
+About {0} in 100 around here say that.
+这里100个人里大约有{0}个这么说。
+60 means: fits you better than 60 of 100 strangers. People without a number see many things differently, and are often worth a hello.
+60的意思是：比100个陌生人里的60个更合你。没有数字的人对很多事看法不同，也常常值得打个招呼。
+You share a language
+你们有共同的语言
+Everyone else
+其他人
+Find friends, love or company through the way you answer. Picture them as lights: with every question, the ones who'd say something else go dark. Who stays lit with you?
+用你回答的方式，找到朋友、爱情或陪伴。把他们想象成一盏盏灯：每答一题，答案不同的灯就暗下去。谁还亮在你身边？
+Your name, age and open answers can be read by anyone, for up to 30 days. Switch it off to stay behind this door.
+你的名字、年龄和公开的回答，任何人都能看到，最多30天。关掉它，就只留在这扇门里。
+Your name, age, city, your line and your open answers can be read by anyone, for up to 30 days. Switch it off to show them only while you are here.
+你的名字、年龄、城市、那句话和公开的回答，任何人都能看到，最多30天。关掉它，就只在你在线时才看得到。
+Your name, age, city, your line and your open answers go from phone to phone while Nek.uno is open.
+Nek.uno打开的时候，你的名字、年龄、城市、那句话和公开的回答从手机传到手机。
+If you like. It is the first thing people read about you.
+想写就写。这是别人最先读到的你。
+Rain on a tent. The last page of a book.
+帐篷上的雨声。一本书的最后一页。
+your line
+你的那句话
+Next midnight in <0>{1} min</0>: {2}.
+距离下一个午夜还有<0>{1}分钟</0>：{2}。
+You have no answers in common yet.
+你们还没有回答过同样的问题。
+You said the same in {0} of {1} answers.
+{1}个回答里，你们有{0}个一样。
+You answered every one of them differently.
+每一个你们都答得不一样。
+Once you both answered twelve, a number says how well you two fit.
+等你们都答过十二个同样的问题，就会有一个数字告诉你们有多合拍。
+"{0}". Me too. When did you first notice?
+“{0}”。我也是。你是什么时候发现的？
+There is no company in the middle: no account and no ads. Everything lives on your {0} and travels from phone to phone. What should be found while you sleep waits on public notice boards, most of them run by volunteers and one by us. The code is open for anyone to read.
+中间没有公司：没有账号，也没有广告。一切都在你的{0}上，从手机传到手机。你睡着时也想被人找到的内容，会留在公开的公告板上，大多由志愿者维护，有一块是我们的。代码是公开的，谁都可以读。
+the same
+一样
+The numbers say how many of your answers you share. Answer a few more, and they say how well you two fit.
+数字表示你们有几个回答一样。再多答几题，它就会告诉你们有多合拍。
+{0} notice {1} reachable.
+可以连上{0}个{1}。

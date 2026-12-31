@@ -11,6 +11,11 @@ final class Say {
         add("Something is waiting for you", "Hay algo esperándote", "有东西在等你");
         add("One sealed letter. Open Nek.uno to read it.", "Una carta sellada. Abre Nek.uno para leerla.", "一封密封的信。打开 Nek.uno 就能读。");
         add("# sealed letters. Open Nek.uno to read them.", "# cartas selladas. Abre Nek.uno para leerlas.", "#封密封的信。打开 Nek.uno 就能读。");
+        add("Listening", "Escuchando", "正在留意");
+        add("Listening for letters", "Atento a tus cartas", "正在等你的信");
+        add("They ring as soon as they are there.", "Suenan en cuanto llegan.", "信一到就会响。");
+        add("Nek.uno # is here", "Ya tienes Nek.uno #", "Nek.uno # 装好了");
+        add("Tap to go on where you were.", "Toca para seguir donde estabas.", "点一下，接着刚才的地方。");
         add("The copy could not be made.", "No se ha podido hacer la copia.", "没能做出副本。");
         add("No app can take that.", "Ninguna app puede abrir eso.", "没有应用能接收它。");
         add("The picture could not be made.", "No se ha podido hacer la foto.", "没能生成图片。");

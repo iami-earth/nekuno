@@ -1,0 +1,7 @@
+Nek.uno 7.6:
+* Las cartas suenan en unos instantes, aunque Nek.uno esté cerrado.
+* Lee páginas y cartas en tu idioma. El traductor trabaja en tu móvil.
+* La aplicación te avisa cuando hay una versión nueva, y con un toque se instala.
+* Lo que se queda contigo, en tres líneas claras, antes de entrar.
+* Tu dirección de internet queda oculta para quien no conoces. Los móviles se conectan directamente cuando ya os escribís.
+* La gente de tu ciudad, sus noches libres, y un farol para la que compartís.

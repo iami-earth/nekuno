@@ -43,7 +43,7 @@ function check(e) {
 const web = http.createServer((q, r) => { const info = /nostr\+json/.test(q.headers.accept || ''); r.writeHead(200, { 'content-type': info ? 'application/nostr+json' : 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' }); r.end(info ? JSON.stringify({ name: 'Nek.uno notice board', description: 'Sealed notes for Nek.uno. Nobody here can read them.', supported_nips: [1, 9, 11, 40], software: 'https://github.com/iami-earth/nekuno' }) : `A notice board for Nek.uno. ${notes.size} sealed notes, ${wss.clients.size} listening. Nobody here can read them.\n`); });
 const wss = new WebSocketServer({ server: web, maxPayload: BIG }), homes = new Map(); // how many come from one address, only in memory: a whole club can share one
 wss.on('connection', (s, q) => {
-  const home = String(q.headers['x-real-ip'] || q.socket.remoteAddress), n = (homes.get(home) || 0) + 1; if (n > 400 || wss.clients.size > 4000) return s.close(1013, 'full'); homes.set(home, n); s.asks = new Map(); s.awake = true; let room = 600, last = Date.now(); const cost = c => { const t = Date.now(); room = Math.min(600, room + (t - last) * .04); last = t; return (room -= c) > 0; };
+  const home = String(q.headers['x-real-ip'] || q.socket.remoteAddress), n = (homes.get(home) || 0) + 1; if (n > 400 || wss.clients.size > 4000) return s.close(1013, 'full'); homes.set(home, n); s.asks = new Map(); s.awake = true; s.slow = /[?&]ear=1/.test(q.url || ''); s.tick = 0; /* a sleeping phone that only listens for its bell */ let room = 600, last = Date.now(); const cost = c => { const t = Date.now(); room = Math.min(600, room + (t - last) * .04); last = t; return (room -= c) > 0; };
   s.on('pong', () => { s.awake = true; }); s.on('error', () => { }); s.on('close', () => { for (const id of [...s.asks.keys()]) hush(s, id); const k = homes.get(home) - 1; k > 0 ? homes.set(home, k) : homes.delete(home); });
   s.on('message', d => {
     s.awake = true; let m; try { m = JSON.parse(d); } catch { return; } if (!Array.isArray(m)) return;
@@ -52,5 +52,5 @@ wss.on('connection', (s, q) => {
     else if (m[0] === 'CLOSE' && typeof m[1] === 'string') hush(s, m[1]);
   });
 });
-setInterval(() => { for (const s of wss.clients) { if (!s.awake) { s.terminate(); continue; } s.awake = false; s.ping(); } }, 30000);
+setInterval(() => { for (const s of wss.clients) { if (s.slow && ++s.tick % 8) continue; if (!s.awake) { s.terminate(); continue; } s.awake = false; s.ping(); } }, 30000);
 web.listen(PORT, HOST, () => console.log(`board on ${HOST}:${PORT}, ${notes.size} notes`)); for (const k of ['SIGTERM', 'SIGINT']) process.on(k, () => { out.end(() => process.exit(0)); setTimeout(() => process.exit(0), 1500); });

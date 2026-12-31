@@ -58,7 +58,7 @@ Letters to people with an older version arrive as before: a reaction or a quote 
 It ships in two forms that talk directly to each other peer to peer:
 
 * **Single-file web app (`Nekuno.html`, ~1.2 MB).** Everything (UI, Bayesian matching engine, WebAudio synth, procedural SVG artwork, secp256k1/ChaCha20 cryptography, Nostr/MQTT/WebRTC P2P mesh, and fonts) lives in one self-contained HTML file with zero external runtime dependencies. `dist/site/` adds a manifest and service worker so [https://nek.uno](https://nek.uno/) installs as an offline-capable PWA.
-* **Native Android app (`Nekuno.apk`, ~0.6 MB).** Android 8 or newer, built without Gradle bloat. Discovers nearby phones on the same Wi-Fi without internet and can serve Nek.uno directly to iPhones and laptops in the same room.
+* **Native Android app (`Nekuno.apk`, ~0.9 MB).** Android 8 or newer, built without Gradle bloat. Discovers nearby phones on the same Wi-Fi without internet and can serve Nek.uno directly to iPhones and laptops in the same room.
 
 ## What is inside
 
@@ -189,7 +189,9 @@ The browser tests in `test/*.py` need Python with Playwright and Chrome. They on
 * **How it was tested.** With simulated phones (Chrome, and WebKit, which is Safari's engine), relays of three kinds on one machine, and the real Android code in a mock Android. Matching numbers come from simulated people. Whether two real people like each other, nobody can predict.
 * A closed browser tab cannot listen in the background; letters wait encrypted on peers and relays and arrive when you reopen the page. The Android app checks periodically if permitted.
 * Browser storage can be cleared by OS cleanup. Your two sentences or saved JPEG picture restore your light anywhere.
-* Direct WebRTC reveals your IP address to connected peers; Settings includes a toggle (`hideIp`) to route exclusively through relays instead.
+* A direct WebRTC connection shows your IP address to the other phone. Since 7.6 only people who write to each other (or have met) connect directly; everybody else is reached through the boards. Settings can widen or close this (`direct`: `known`, `all`, `none`).
+* Translation runs in a worker on the device (`src/translator.js`, engine in `vendor/bergamot`). The models are fetched once from nek.uno/words, by fingerprint. Texts never leave the device.
+* The app and the saved page hear about new versions from one signed note on the boards (`tools/announce.mjs`, key `MAKERS` in `src/core.js`). An update is only installed if its SHA-256 matches that note and Android accepts the signature.
 * Without a central company, nobody can ban an account globally. Blocking is local per device, and "Met in person" marks help build real trust.
 * Whoever holds your two sentences or backup picture controls your light.
 * Public Nostr relays and MQTT brokers are volunteer infrastructure; custom relays can be configured in Settings at any time.

@@ -1,6 +1,6 @@
 // Builds the web version: dist/Nekuno.html (everything in one file) and dist/site/ (the same page plus what a host needs
 // to make it installable and available offline). The page has no dependencies and loads nothing from anywhere.
-import { build } from 'esbuild'; import fs from 'node:fs'; import crypto from 'node:crypto'; import { slim, fold, small } from './slim.mjs'; import { lang, LANGS } from './lang.mjs'; const dev = process.argv.includes('dev'), root = new URL('..', import.meta.url).pathname, out = process.argv[2] && process.argv[2] !== 'dev' ? process.argv[2] : root + 'dist';
+import { build } from 'esbuild'; import fs from 'node:fs'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process'; import { slim, fold, small } from './slim.mjs'; import { lang, LANGS } from './lang.mjs'; const dev = process.argv.includes('dev'), root = new URL('..', import.meta.url).pathname, out = process.argv[2] && process.argv[2] !== 'dev' ? process.argv[2] : root + 'dist';
 const WEB = (fs.readFileSync(root + 'src/web.js', 'utf8').match(/WEB = '([^']*)'/) || [])[1] || '';
 const js = (await build({ entryPoints: [root + 'src/ui/app.jsx'], bundle: true, write: false, plugins: [slim, fold(root), lang()], format: 'iife', target: ['chrome80', 'safari15', 'firefox90'], loader: { '.json': 'json' }, jsx: 'automatic', jsxImportSource: 'preact', minify: !dev, legalComments: 'none', charset: 'utf8', logLevel: 'warning', define: { 'window.__dev': dev ? 'true' : 'false' } })).outputFiles[0].text.trim();
 if (/<\/script|<!--/i.test(js)) throw new Error('the script would close its own tag');
@@ -26,4 +26,5 @@ self.addEventListener('fetch', e => { const u = new URL(e.request.url), base = n
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : self.clients.openWindow('./'))); });
 `; };
 for (const c of LANGS) { const d = 'site/' + (c === 'en' ? '' : c + '/'); put(d + 'index.html', page(c)); put(d + 'version.json', JSON.stringify({ v: B })); put(d + 'manifest.webmanifest', manifest(c)); put(d + 'sw.js', worker(c)); }
+execFileSync(process.execPath, [root + 'tools/translator.mjs', ...LANGS.map(c => out + '/site' + (c === 'en' ? '' : '/' + c))]);
 console.log(`Nekuno.html ${(page('').length / 1024).toFixed(0)} KB, build ${B}, script ${hash.slice(0, 20)}..., site/ ready in ${LANGS.join(', ')}${WEB ? ' for ' + WEB : ''}`);

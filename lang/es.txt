@@ -2912,7 +2912,7 @@ Ese es tu propio reto.
 Potoo refuses to help you date yourself. Send it to somebody.
 Potoo se niega a ayudarte a ligar contigo. Mándaselo a alguien.
 Send it
-Enviarlo
+Enviar
 I knew {0} of {1} things about you, {2}.
 Acerté {0} de {1} cosas sobre ti, {2}.
 I knew {0} of {1} things about you, {2}. We fit better than {3} of 100 pairs. Your turn: do you know me?
@@ -5054,7 +5054,7 @@ Puedes darle a {0}
 Both usually free: {0}{1}.
 Soléis estar libres a la vez: {0}{1}.
 We both said "{0}". I need the story behind yours.
-Los dos dijimos "{0}". Necesito la historia detrás de lo tuyo.
+"{0}": eso lo dijimos tú y yo. ¿Qué historia hay detrás de tu respuesta?
 You said "{0}". I said "{1}". Convince me.
 Tú dijiste "{0}". Yo dije "{1}". Convénceme.
 Tell me more about this: "{0}"
@@ -5718,7 +5718,7 @@ Tu {0} conoce a {1} {2}.
 Nobody real has reached your {0} yet.
 Todavía no ha llegado nadie real a tu {0}.
 {0} awake right now.
-{0} por aquí ahora mismo.
+{0} con Nek.uno abierto ahora mismo.
 {0} outside {1}. <2>Show all</2>
 {0} fuera de {1}. <2>Ver todo</2>
 Match {0} only
@@ -5928,7 +5928,7 @@ Bloquear a {0}
 
 # src/ui/ten.jsx
 On Earth, that would be about {0} adults. You're not alone. You're just spread out.
-En la Tierra, eso equivale a {0} personas adultas. No estás solo. Solo estáis repartidos.
+En la Tierra, eso equivale a {0} personas adultas. Existen, y ahora mismo viven repartidas por el mundo.
 people are out there tonight.
 personas están ahí fuera esta noche.
 person is still with you.
@@ -11900,3 +11900,209 @@ Everybody you see is a person. The invented ones leave as soon as five real peop
 Todas las personas que ves son de verdad. Las inventadas se van en cuanto te han llegado cinco personas reales.
 31 Dec 2026
 31 dic 2026
+One person is here already
+Ya hay una persona aquí
+{0} people are here already
+Ya hay {0} personas aquí
+Your evenings:
+Tus noches:
+Which evenings could you meet some of them?
+¿Qué noches podrías quedar con algunas de ellas?
+Evenings
+Noches
+{0} can on {1} evenings too.
+{0} también puede los {1} por la noche.
+On {0} evenings, {1} of them can too.
+Los {0} por la noche también pueden {1}.
+You are the first with an evening here. Light a lantern for it, and everyone around sees it.
+Eres la primera persona de aquí con una noche elegida. Enciende un farol para ella y lo verá toda la gente de alrededor.
+Invite them for {0}
+Invitar para el {0}
+Light one for {0}
+Encender uno para el {0}
+It only lights when enough people say yes, so nobody ever stands there alone.
+Solo se enciende cuando suficiente gente dice que sí, así que allí siempre hay compañía.
+They see it on your light, and you see theirs.
+Lo ven en tu luz, y tú ves las suyas.
+Nek.uno {0} is here
+Ya está aquí Nek.uno {0}
+The store you got Nek.uno from brings it to you. If you'd rather not wait, take it here.
+La tienda de la que sacaste Nek.uno te la trae. Si prefieres no esperar, cógela aquí.
+Android is putting it in place.
+Android la está instalando.
+Fetching it: {0}%
+Descargando: {0} %
+Get it from the download page
+Ir a la página de descarga
+Go on
+Seguir
+Update
+Actualizar
+It didn't come through this time. The download page has the same file, and installing it over this one keeps everything.
+Esta vez no ha llegado. En la página de descarga está el mismo archivo, y si lo instalas encima de este se conserva todo.
+Android asks once whether Nek.uno may update itself: say yes and come back. If it offers to look the app over first, let it. That takes a few seconds.
+Android te pregunta una vez si Nek.uno puede actualizarse solo: di que sí y vuelve. Si te ofrece revisar antes la app, déjale. Son unos segundos.
+Not this time, then. Everything stays as it is.
+Otra vez será. Todo sigue como está.
+Your light, your answers and your letters stay exactly where they are.
+Tu luz, tus respuestas y tus cartas se quedan justo donde están.
+Save the new file, then bring your light over with your two sentences.
+Guarda el archivo nuevo y trae tu luz con tus dos frases.
+May it stay awake for you?
+¿Puede quedarse en vela por ti?
+When a phone lies still for hours, Android sends its apps to sleep, and a letter would wait until you pick it up. Allow Nek.uno to stay awake and it rings right away. It costs very little battery: it only listens.
+Cuando un móvil lleva horas quieto, Android duerme sus aplicaciones, y una carta esperaría hasta que lo cojas. Si dejas que Nek.uno siga despierto, suena enseguida. Gasta muy poca batería: solo escucha.
+Let it stay awake
+Dejar que siga despierto
+When a letter arrives
+Cuando llegue una carta
+Ring at once
+Sonar enseguida
+Stay quiet
+En silencio
+One quiet line to a notice board stays open, and Android shows a small silent note while it does. A letter rings within moments, even while Nek.uno is closed.
+Queda abierta una línea discreta con un tablón, y mientras tanto Android muestra un pequeño aviso sin sonido. Una carta suena en unos instantes, aunque Nek.uno esté cerrado.
+Your phone looks every quarter of an hour or so, a little later when it has been lying still for long.
+Tu móvil mira más o menos cada cuarto de hora, y algo más tarde si lleva mucho rato quieto.
+Letters wait inside until you open Nek.uno.
+Las cartas esperan dentro hasta que abras Nek.uno.
+Also while the phone sleeps
+También mientras el móvil duerme
+Letters can ring at once now
+Ahora las cartas pueden sonar enseguida
+Until now your phone looked every half hour. It can also keep one quiet line open, with a small silent note from Android, and ring within moments.
+Hasta ahora tu móvil miraba cada media hora. También puede dejar abierta una línea discreta, con un pequeño aviso de Android sin sonido, y sonar en unos instantes.
+Your phone keeps one quiet line open to a notice board, and a letter rings within moments, even while Nek.uno is closed. Android shows a small silent note for as long as it listens.
+Tu móvil deja abierta una línea discreta con un tablón, y una carta suena en unos instantes aunque Nek.uno esté cerrado. Mientras escucha, Android muestra un pequeño aviso sin sonido.
+Every quarter of an hour is enough
+Con cada cuarto de hora me basta
+What stays yours
+Lo que se queda contigo
+Everyone can find you
+Cualquiera puede encontrarte
+Only {0} sees you
+Solo {0} te ve
+Name, age and open answers rest on public boards for up to 30 days. Anyone can read them there.
+El nombre, la edad y las respuestas abiertas quedan hasta 30 días en tablones públicos. Ahí puede leerlos cualquiera.
+Name, age and open answers go to the people behind this door.
+El nombre, la edad y las respuestas abiertas llegan a la gente de detrás de esta puerta.
+People find you while you are here
+Te encuentran mientras estás aquí
+Name, age, city and open answers rest on public boards for up to 30 days. Anyone can read them there.
+El nombre, la edad, la ciudad y las respuestas abiertas quedan hasta 30 días en tablones públicos. Ahí puede leerlos cualquiera.
+Name, age, city and open answers go from phone to phone while Nek.uno is open.
+El nombre, la edad, la ciudad y las respuestas abiertas van de móvil a móvil mientras Nek.uno está abierto.
+1 of your 6 answers stays with you
+1 de tus 6 respuestas se queda contigo
+{0} of your 6 answers stay with you
+{0} de tus 6 respuestas se quedan contigo
+All six answers are open
+Las seis respuestas están abiertas
+Keep any of them on this {0}. It still helps you search.
+Guarda la que quieras solo en este {0}. Te sigue ayudando a buscar.
+Choose
+Elegir
+Letters open on two phones: yours and theirs
+Las cartas se abren en dos móviles: el tuyo y el suyo
+Letters open on two devices: yours and theirs
+Las cartas se abren en dos dispositivos: el tuyo y el suyo
+Your internet address stays hidden from strangers. The two of you connect directly once you both write.
+Tu dirección de internet queda oculta para quien no conoces. La conexión directa llega cuando ya os habéis escrito.
+No account and no company. You can change all of this in Settings.
+Sin cuenta y sin empresa. Todo esto lo puedes cambiar en Ajustes.
+Who sees which answer?
+¿Quién ve cada respuesta?
+Only me
+Solo yo
+Translate from German
+Traducir del alemán
+Translate from Spanish
+Traducir del español
+Translate from Chinese
+Traducir del chino
+Translate from English
+Traducir del inglés
+The translator didn't come through. Try again when the connection is better.
+El traductor no ha llegado. Prueba otra vez cuando haya mejor conexión.
+Read it in your language
+Léelo en tu idioma
+The translator moves in with you: {0} MB, once. From then on it works right here on your {1}, even without internet, and every word you two write stays between you.
+El traductor se muda contigo: {0} MB, una sola vez. Desde entonces trabaja aquí mismo, en tu {1}, incluso sin internet, y cada palabra que os escribís queda solo entre las dos personas.
+Fetch it and translate
+Descargar y traducir
+Getting it ready: {0}%
+Preparándolo: {0} %
+One moment...
+Un momento...
+Translated here on your {0}.
+Traducido aquí, en tu {0}.
+Only the original
+Solo el original
+文A
+文A
+Who connects to me directly
+Quién se conecta conmigo directamente
+A direct line is quick, and like any call it shows your internet address to the other phone. Everybody else reaches you through the notice boards, which see an address as every website does, and never what is inside a letter.
+Una línea directa es rápida y, como cualquier llamada, enseña tu dirección de internet al otro móvil. Los demás te llegan a través de los tablones, que ven una dirección como cualquier web, y nunca lo que hay dentro de una carta.
+Phones find each other through public notice boards run by volunteers.
+Los móviles se encuentran a través de tablones públicos que mantienen voluntarios.
+In the Android app, letters ring within moments, even while it is closed.
+En la aplicación de Android las cartas suenan en unos instantes, aunque esté cerrada.
+Read pages and letters in your own language. The translator works on your phone.
+Lee páginas y cartas en tu idioma. El traductor trabaja en tu móvil.
+The Android app tells you when a newer one is out, and one tap puts it in place.
+La aplicación de Android te avisa cuando hay una versión nueva, y con un toque queda puesta.
+What stays yours, in three plain lines, before you go in. Keep any of your six answers to yourself.
+Lo que se queda contigo, en tres líneas claras, antes de entrar. Guarda para ti la respuesta que quieras de las seis.
+Your internet address stays hidden from strangers. Phones connect directly once you both write.
+Tu dirección de internet queda oculta para quien no conoces. Los móviles se conectan directamente cuando ya os escribís.
+The people in and around your city, the evenings they can, and a lantern for the one you share.
+La gente de tu ciudad y alrededores, las noches que puede, y un farol para la que compartís.
+What is behind this number?
+¿Qué hay detrás de este número?
+{0} wrote more here, and it is on its way to you.
+{0} ha escrito más aquí, y viene de camino.
+Only {0} in 100 around here say that.
+Aquí solo {0} de cada 100 dicen eso.
+About {0} in 100 around here say that.
+Aquí unas {0} de cada 100 personas dicen eso.
+60 means: fits you better than 60 of 100 strangers. People without a number see many things differently, and are often worth a hello.
+60 significa: encaja contigo mejor que 60 de cada 100 desconocidos. Quien no lleva número ve muchas cosas de otra manera, y a menudo merece un hola.
+You share a language
+Habláis un idioma en común
+Everyone else
+Los demás
+Find friends, love or company through the way you answer. Picture them as lights: with every question, the ones who'd say something else go dark. Who stays lit with you?
+Encuentra amistad, amor o compañía por tu forma de responder. Imagínalas como luces: con cada pregunta se apagan las que dirían otra cosa. ¿Quién sigue contigo?
+Your name, age and open answers can be read by anyone, for up to 30 days. Switch it off to stay behind this door.
+Tu nombre, tu edad y tus respuestas abiertas los puede leer cualquiera, hasta 30 días. Apágalo para quedarte detrás de esta puerta.
+Your name, age, city, your line and your open answers can be read by anyone, for up to 30 days. Switch it off to show them only while you are here.
+Tu nombre, edad, ciudad, tu frase y tus respuestas abiertas los puede leer cualquiera, hasta 30 días. Apágalo para mostrarlos solo mientras estés aquí.
+Your name, age, city, your line and your open answers go from phone to phone while Nek.uno is open.
+Tu nombre, edad, ciudad, tu frase y tus respuestas abiertas van de móvil a móvil mientras Nek.uno está abierto.
+If you like. It is the first thing people read about you.
+Si te apetece. Es lo primero que la gente lee de ti.
+Rain on a tent. The last page of a book.
+Lluvia en la tienda de campaña. La última página de un libro.
+your line
+tu frase
+Next midnight in <0>{1} min</0>: {2}.
+Próxima medianoche en <0>{1} min</0>: {2}.
+You have no answers in common yet.
+Todavía no tenéis respuestas en común.
+You said the same in {0} of {1} answers.
+Coincidís en {0} de {1} respuestas.
+You answered every one of them differently.
+Cada respuesta es distinta.
+Once you both answered twelve, a number says how well you two fit.
+Cuando tengáis doce en común, un número dirá cómo de bien encajáis.
+"{0}". Me too. When did you first notice?
+"{0}". Yo también. ¿Cuándo te diste cuenta?
+There is no company in the middle: no account and no ads. Everything lives on your {0} and travels from phone to phone. What should be found while you sleep waits on public notice boards, most of them run by volunteers and one by us. The code is open for anyone to read.
+No hay ninguna empresa en medio: sin cuenta y sin anuncios. Todo vive en tu {0} y viaja de móvil en móvil. Lo que quieres que encuentren mientras duermes espera en tablones públicos, casi todos de gente voluntaria y uno nuestro. El código es abierto para quien quiera leerlo.
+the same
+iguales
+The numbers say how many of your answers you share. Answer a few more, and they say how well you two fit.
+Los números dicen cuántas respuestas compartís. Responde unas pocas más y dirán cómo de bien encajáis.
+{0} notice {1} reachable.
+Se puede llegar a {0} {1}.

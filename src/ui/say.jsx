@@ -1,4 +1,4 @@
-import { useS, useState, Text, Icon, sheet, closeSheet, snd, buzz, toast, native } from './kit.jsx'; import * as K from '../core.js'; import { PROMPTS } from '../light.js'; import { LIMIT } from '../album.js'; import { askNote } from './web.jsx';
+import { useS, useState, Text, Icon, sheet, closeSheet, snd, buzz, toast, native } from './kit.jsx'; import * as K from '../core.js'; import { PROMPTS } from '../light.js'; import { LIMIT } from '../album.js'; import { ring } from './fresh.jsx';
 
 // One thing about yourself, without opening the whole page editor. Somebody with a sentence on their page gets written to.
 export const words = () => { const m = K.S.me; return !!(m.line || m.prompts.length || m.more.a || (m.more.p || []).length || (m.more.b || []).length); };
@@ -16,5 +16,5 @@ export const sayOne = () => sheet(() => <SayOne />);
 const can = () => native || (typeof Notification !== 'undefined' && Notification.permission !== 'denied');
 export function hearBack(name) {
   const S = K.S; if (S.set.notify || (S.flags.hear || 0) > 1 || !can()) return; S.flags.hear = (S.flags.hear || 0) + 1; K.persist('flags');
-  setTimeout(() => sheet(() => <div class="col" style="gap:14px"><h2>Shall I tell you when {name} answers?</h2><p class="dim">{native ? 'Your phone looks for letters every half hour or so, even while Nek.uno is closed.' : 'You get a sign as long as Nek.uno is open somewhere, even in the background.'}</p><button class="btn wide" onClick={() => { closeSheet(); S.set.notify = true; K.persist('set'); K.syncWatch(); askNote(); K.bump(); snd.ping(); }}><Icon n="mail" s={21} />Yes, tell me</button><button class="btn ghost wide" onClick={closeSheet}>I'll look myself</button></div>), 500);
+  setTimeout(() => sheet(() => <div class="col" style="gap:14px"><h2>Shall I tell you when {name} answers?</h2><p class="dim">{native ? 'Your phone keeps one quiet line open to a notice board, and a letter rings within moments, even while Nek.uno is closed. Android shows a small silent note for as long as it listens.' : 'You get a sign as long as Nek.uno is open somewhere, even in the background.'}</p><button class="btn wide" onClick={() => { closeSheet(); ring(2); snd.ping(); }}><Icon n="talk" s={21} />Yes, tell me</button>{native && <button class="btn soft wide" onClick={() => { closeSheet(); ring(1); snd.ping(); }}>Every quarter of an hour is enough</button>}<button class="btn ghost wide" onClick={closeSheet}>I'll look myself</button></div>), 500);
 }

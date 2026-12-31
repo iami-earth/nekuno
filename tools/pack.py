@@ -1,6 +1,6 @@
 """Assembles the unsigned APK. usage: pack.py res <outdir>   |   pack.py apk <classes.dex> <out.apk>"""
 import sys, os, io; sys.path.insert(0, os.path.dirname(__file__)); from respack import *; from PIL import Image
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); PKG = 'app.nekuno'; VERSION = (15, '7.5'); D = {'density': 640}
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); PKG = 'app.nekuno'; VERSION = (16, '7.6'); D = {'density': 640}
 def webp(n, **k): b = io.BytesIO(); Image.open(f'{ROOT}/native/res/{n}.png').save(b, 'WEBP', **k); return b.getvalue()
 night = Color(0xff07211f)
 table, ids = arsc(PKG, [
@@ -16,7 +16,9 @@ if sys.argv[1] == 'res':
 P = 'android.permission.'; perm = lambda n, **k: ('uses-permission', {'name': P + n, **k}, []); feat = lambda n: ('uses-feature', {'name': n, 'required': False}, [])
 manifest = axml(('manifest', {'versionCode': VERSION[0], 'versionName': VERSION[1], '~package': PKG}, [
   ('uses-sdk', {'minSdkVersion': 26, 'targetSdkVersion': 35}, []),
-  *[perm(n) for n in ('INTERNET', 'ACCESS_NETWORK_STATE', 'ACCESS_WIFI_STATE', 'CHANGE_WIFI_MULTICAST_STATE', 'VIBRATE', 'CAMERA', 'RECORD_AUDIO', 'MODIFY_AUDIO_SETTINGS', 'POST_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED')],
+  *[perm(n) for n in ('INTERNET', 'ACCESS_NETWORK_STATE', 'ACCESS_WIFI_STATE', 'CHANGE_WIFI_MULTICAST_STATE', 'VIBRATE', 'CAMERA', 'RECORD_AUDIO', 'MODIFY_AUDIO_SETTINGS', 'POST_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED',
+    # The open line for letters (Ear.java), only for whoever chooses it, and a newer version of this app, fetched and put in place with one tap (Fresh.java).
+    'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_SPECIAL_USE', 'WAKE_LOCK', 'REQUEST_IGNORE_BATTERY_OPTIMIZATIONS', 'REQUEST_INSTALL_PACKAGES', 'UPDATE_PACKAGES_WITHOUT_USER_ACTION')],
   *[feat(n) for n in ('android.hardware.camera', 'android.hardware.camera.autofocus', 'android.hardware.camera.flash', 'android.hardware.microphone', 'android.hardware.wifi', 'android.hardware.touchscreen')],
   ('application', {'label': 'Nek.uno', 'icon': ids[('mipmap', 'ic_launcher')], 'roundIcon': ids[('mipmap', 'ic_launcher')], 'theme': ids[('style', 'Night')], 'allowBackup': True, 'fullBackupContent': ids[('xml', 'backup')], 'dataExtractionRules': ids[('xml', 'moving')], 'hasFragileUserData': True, 'hardwareAccelerated': True, 'supportsRtl': False, 'extractNativeLibs': False}, [
     ('activity', {'name': PKG + '.MainActivity', 'exported': True, 'launchMode': 2, 'screenOrientation': 1, 'windowSoftInputMode': Hex(0x10), 'configChanges': Hex(0x40007ff4)}, [
@@ -25,6 +27,8 @@ manifest = axml(('manifest', {'versionCode': VERSION[0], 'versionName': VERSION[
       # Links to the website open here, once the site vouches for this app (web/.well-known/assetlinks.json).
       ('intent-filter', {'autoVerify': True}, [('action', {'name': 'android.intent.action.VIEW'}, []), ('category', {'name': 'android.intent.category.DEFAULT'}, []), ('category', {'name': 'android.intent.category.BROWSABLE'}, []), ('data', {'scheme': 'https'}, []), ('data', {'host': 'nek.uno'}, [])])]),
     ('service', {'name': PKG + '.MailJob', 'permission': P + 'BIND_JOB_SERVICE', 'exported': False}, []),
+    ('service', {'name': PKG + '.Ear', 'exported': False, 'foregroundServiceType': Hex(0x40000000)}, [('property', {'name': 'android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE', 'value': 'Keeps one connection to a notice board open, chosen by the owner, so that sealed letters ring at once without any push service.'}, [])]),
+    ('receiver', {'name': PKG + '.Wake', 'exported': False}, [('intent-filter', {}, [('action', {'name': 'android.intent.action.BOOT_COMPLETED'}, []), ('action', {'name': 'android.intent.action.MY_PACKAGE_REPLACED'}, [])])]),
     ('provider', {'name': PKG + '.ShareProvider', 'authorities': PKG + '.share', 'exported': False, 'grantUriPermissions': True}, [])])]))
 icon = axml(('adaptive-icon', {}, [(t, {'drawable': ids[('drawable', d)]}, []) for t, d in (('background', 'ic_bg'), ('foreground', 'ic_fg'), ('monochrome', 'ic_mono'))]))
 # What Android's own backup may take: one small file, and only where the backup is locked with the person's screen lock. Phones from before that (Android 8) back up nothing.
