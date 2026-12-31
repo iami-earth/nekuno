@@ -45,5 +45,6 @@ async def main():
             # bouquets are allowed as a first hello, letters are not
             await C.evaluate(f'C.send("{e}",{{t:"bunch",f:[3,7,9],x:"free text from a stranger"}})'); r = await until(E, f'(C.S.chats["{c}"]||{{msgs:[]}}).msgs.length'); m = json.loads(await E.evaluate(f'JSON.stringify((C.S.chats["{c}"]||{{msgs:[{{}}]}}).msgs[0])')); check('a bouquet from a stranger arrives without words', r and m['f']==[3,7,9] and m['x']=='')
             print('   tonight:', await A.evaluate('(()=>{const p=C.tonight(); return p? p.u.name+": "+JSON.stringify(C.reasons(p).slice(0,3)):"nobody"})()')); await b.close()
-    finally: rel.kill(); srv.kill(); print('ALL OK' if ok else 'SOMETHING FAILED', '| console:', errs[:6])
+    finally: rel.kill(); srv.kill(); globals()['WELL']=ok; print('ALL OK' if ok else 'SOMETHING FAILED', '| console:', errs[:6])
 asyncio.run(main())
+sys.exit(0 if WELL else 1)

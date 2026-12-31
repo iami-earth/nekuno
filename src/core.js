@@ -12,7 +12,7 @@ import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import * as Brief from './brief.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '7.6', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
+export const VERSION = 7, RELEASE = '7.7', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -199,7 +199,7 @@ export function skip(q) { S.skip[q] = Date.now(); persist('skip'); bump(); }
 // Once you have seen what others say, your own answer rests for a while. Nobody should flip an answer to please a number.
 // The first ten minutes don't count: thumbs slip.
 export const locked = q => { const h = S.me.ans[q], d = h && h.t ? Date.now() - h.t : 9e9; return d < 6e5 ? 0 : Math.max(0, 20 * 36e5 - d); };
-export const answered = () => Object.keys(S.me.ans).length;
+export const answered = () => Object.keys(S.me.ans).length; /* a creature is as big as the answers one can see; six are behind everybody who is in here, also behind those who keep some to themselves */ export const howBig = (id, n = 6) => { const p = S.people.get(id); return Math.max(6, p ? Object.keys(p.u.ans).length : n || 0); };
 // Potoo writes down its guess BEFORE you answer; it never sees the answer to the question it is guessing.
 export function guess(q) { let ans = S.me.ans, post = X.post; if (q in ans) { ans = { ...ans }; delete ans[q]; post = E.infer(m, ans, { kept: S.me.kept, passed: S.passed }); } const p = Array.from(E.predict(m, post, q)); const a = p.indexOf(Math.max(...p)); return { a, sure: p[a], p }; }
 export function judge(q, g, a) { const P = S.potoo, hit = g.a === a; P.total++; if (hit) { P.right++; P.streak = Math.max(1, P.streak + 1); } else P.streak = Math.min(-1, P.streak - 1); P.log = [...P.log, hit ? 1 : 0].slice(-60); persist('potoo'); return hit; }
@@ -494,7 +494,7 @@ export function pickWild(h, yes) { if (yes) answerExtra(h, 0, 1, 1); else { S.pa
 const idOf = d => d.id || (d.id = doorId(unhex(d.k))), keys = () => circles().map(d => ({ id: idOf(d), key: unhex(d.k) })), sealed = () => !!S.me.sealed;
 // Four marks travel in every light: real ones for the doors you hold, steady filler for the rest, so nobody can count your doors.
 function marks() { return cat(...[0, 1, 2, 3].map(i => S.doors[i] ? doorTag(unhex(S.doors[i].k), pk) : H('filler', sk, String(i)).slice(0, 6))); }
-function redoor() { G.setDoors(keys()); persist('doors', 'me'); publish(true); shelve(); if (hub) hub.setRooms(rooms()); bump(); }
+function redoor() { G.setDoors(keys()); save('doors', JSON.parse(JSON.stringify(S.doors))); persist('doors', 'me'); publish(true); shelve(); if (hub) hub.setRooms(rooms()); bump(); }
 export function openDoor(n) { return joinDoor({ k: hex(rand(16)), n: text(n, 40).trim(), by: S.me.name, mine: 1 }); }
 export function joinDoor(d) { const had = S.doors.find(x => x.k === d.k); if (had) return had; if (S.doors.length >= 4) return null; const x = { k: d.k, n: d.n, by: d.by || '', mine: d.mine, at: Date.now(), fresh: 0 }; S.doors = [...S.doors, x]; redoor(); return x; }
 export function leaveDoor(k) { if (board) board.take(Shelf.spot.door(sk, k)); S.doors = S.doors.filter(d => d.k !== k); redoor(); } export function seal(v) { S.me.sealed = v; redoor(); }

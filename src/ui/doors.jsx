@@ -4,9 +4,18 @@ const hue = k => ['#FFB52E', '#FF6B76', '#B9A1FF', '#3CCBB6', '#6FA8FF', '#B4DB5
 // Every door grows its own knot of light above the arch, drawn from its key.
 export function Arch({ k, size = 86 }) { const r = E.rng(parseInt(k.slice(0, 8), 16)), c = hue(k), n = 3 + (r() * 4 | 0), p = Array.from({ length: n * 2 }, (_, i) => { const a = i * Math.PI / n - Math.PI / 2, R = i % 2 ? 7 + r() * 4 : 15 + r() * 4; return `${(50 + Math.cos(a) * R).toFixed(1)} ${(46 + Math.sin(a) * R).toFixed(1)}`; }); return <svg viewBox="0 0 100 124" width={size * .81} height={size} aria-hidden="true" style="flex:none"><path d="M8 122V52C8 24 26 6 50 6s42 18 42 46v70z" fill="#5A3B2E" /><path d="M17 122V54C17 31 31 16 50 16s33 15 33 38v68z" fill={c} opacity=".28" /><path d="M17 122V54C17 31 31 16 50 16v106z" fill={c} opacity=".22" /><path d={`M${p.join('L')}Z`} fill={c} /><circle cx="50" cy="46" r="4" fill="#FFF2D8" /><circle cx="73" cy="84" r="4.500" fill="#FFD27A" /><path d="M8 122V52C8 24 26 6 50 6s42 18 42 46v70" fill="none" stroke="#7A5240" stroke-width="5" /></svg>; }
 
+export function DoorRow({ d, size = 86 }) {
+  const m = K.members(d);
+  return <button class="panel row doorrow" onClick={() => go('door', { k: d.k })}><Arch k={d.k} size={size} /><div class="grow"><h3 style="font-size:22px">{d.n}</h3><p class="dim small" style="margin-top:3px">{m.length ? `You and ${m.length} ${m.length === 1 ? 'other' : 'others'}` : 'Only you so far'}{d.fresh ? `. ${d.fresh} new on the wall` : ''}</p><div class="row" style="gap:0;margin-top:4px">{m.slice(0, 6).map(p => <div style="margin-right:-12px"><Bug v={K.cardOf(p).post.mu} id={p.id} n={60} size={38} /></div>)}</div></div><Icon n="chev" /></button>;
+}
+export function DoorCards() {
+  const S = useS();
+  if (!S.doors.length) return null;
+  return <div class="col gap8">{S.doors.map(d => <DoorRow key={d.k} d={d} size={68} />)}</div>;
+}
 export function Doors() {
   const S = useS(); return <div class="col" style="gap:14px"><p class="dim">A door is a circle only people with the link can enter: a class, a hostel, a festival, a wedding. Nobody outside can see who is in it, or that it exists. Show the code or drop the link into a group chat, and see how well everyone fits everyone.</p>
-    {S.doors.map(d => { const m = K.members(d); return <button class="panel row doorrow" onClick={() => go('door', { k: d.k })}><Arch k={d.k} /><div class="grow"><h3 style="font-size:22px">{d.n}</h3><p class="dim small" style="margin-top:3px">{m.length ? `You and ${m.length} ${m.length === 1 ? 'other' : 'others'}` : 'Only you so far'}{d.fresh ? `. ${d.fresh} new on the wall` : ''}</p><div class="row" style="gap:0;margin-top:4px">{m.slice(0, 6).map(p => <div style="margin-right:-12px"><Bug v={K.cardOf(p).post.mu} id={p.id} n={60} size={38} /></div>)}</div></div><Icon n="chev" /></button>; })}
+    {S.doors.map(d => <DoorRow key={d.k} d={d} />)}
     {S.doors.length < 4 ? <button class="btn soft wide" onClick={() => sheet(() => <NewDoor />)}>Open a new door</button> : <p class="dim small">You can hold four doors at once. Leave one to open another.</p>}
     {(S.doors.length > 0 || S.me.sealed) && <Toggle on={S.me.sealed} set={v => { K.seal(v); toast(v ? 'Only people behind your doors can see you now.' : 'Everyone can meet you again.'); }} t="Only show me behind my doors" d="Your light stops travelling through the open swarm. Phones that already know you keep what they have." />}</div>;
 }

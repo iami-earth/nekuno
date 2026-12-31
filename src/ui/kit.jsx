@@ -1,6 +1,6 @@
 import * as L10 from '../lang.js'; import { useState, useEffect, useLayoutEffect, useRef, useMemo, useReducer, useContext } from 'preact/hooks';
 import { options, createContext } from 'preact'; import qrcode from 'qrcode-generator';
-import { S, subscribe, draft, wearOf } from '../core.js'; import { cut, len } from '../album.js'; import { bug, potoo, jungle, glowStamp, rhythm } from '../art.js'; import { buzz, call, native } from '../native.js'; import * as snd from '../sound.js';
+import { S, subscribe, draft, wearOf, howBig } from '../core.js'; import { cut, len } from '../album.js'; import { bug, potoo, jungle, glowStamp, rhythm } from '../art.js'; import { buzz, call, native } from '../native.js'; import * as snd from '../sound.js';
 export { useState, useEffect, useLayoutEffect, useRef, useMemo, useReducer, buzz, call, native, snd };
 // What to call the thing Nek.uno is running on.
 export const device = native || typeof innerWidth === 'undefined' || innerWidth < 720 ? 'phone' : 'computer';
@@ -77,7 +77,8 @@ export function Grow({ value, max = 5, ...p }) { const r = useRef(); useLayoutEf
 // A text box that says how much still fits. It counts letters the way people do, in every script.
 export function Text({ t, d, v, max, set, rows = 2, ph, one, area, calm }) { const n = len(v), left = max - n, F = one ? 'input' : Grow; return <label class="col gap6 field"><div class="row gap8" style="align-items:flex-end">{t && <h3 class="grow">{t}</h3>}{!t && <span class="grow" />}{(!calm || left < 5) && <span class={'cnt' + (left <= 0 ? ' full' : left < max * .15 ? ' low' : '')}>{n} / {max}</span>}</div>{d && <p class="dim small">{d}</p>}<F {...(one ? { type: 'text' } : { max: 14, style: { minHeight: 24 + rows * 25 } })} value={v} placeholder={ph} aria-label={t || area} onInput={e => { const x = cut(e.currentTarget.value, max); if (x !== e.currentTarget.value) { e.currentTarget.value = x; buzz(12); } set(x); }} /></label>; }
 export const Top = ({ t, right, onBack }) => <div class="top"><button class="ic" aria-label="Back" onClick={onBack || back}><Icon n="back" /></button><h3 class="grow">{t}</h3>{right}</div>;
-export const Bug = ({ v, id, n, size = 120, live, cls = '', wear = wearOf(id) }) => { const html = useMemo(() => bug(v, { id, n, size, live, wear }), [Array.from(v).map(x => x.toFixed(1)).join(), id, wear ? wear.join() : '', n > 139 ? 5 : n > 79 ? 4 : n > 44 ? 3 : n > 5 ? 2 : 0, size, live]); return <div class={cls} dangerouslySetInnerHTML={{ __html: html }} />; };
+// Whoever is here has hatched, and looks the same on every page: how far somebody has grown is read in one place.
+export const Bug = ({ v, id, n: m, size = 120, live, cls = '', wear = wearOf(id) }) => { const n = howBig(id, m), html = useMemo(() => bug(v, { id, n, size, live, wear }), [Array.from(v).map(x => x.toFixed(1)).join(), id, wear ? wear.join() : '', n > 139 ? 5 : n > 79 ? 4 : n > 44 ? 3 : 2, size, live]); return <div class={cls} dangerouslySetInnerHTML={{ __html: html }} />; };
 export function Potoo({ mood = 'idle', size = 120, onClick, cls = '' }) {
   const r = useRef(), [blink, setB] = useState(false), L = useLayer();
   useEffect(() => { let t; const f = () => { t = setTimeout(() => { if (L.on) { setB(true); setTimeout(() => setB(false), 130); } f(); }, 2600 + Math.random() * 4200); }; f(); return () => clearTimeout(t); }, []);

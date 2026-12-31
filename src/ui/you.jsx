@@ -10,6 +10,12 @@ const openOrigin = () => sheet(() => <div class="col mid" style="gap:14px;text-a
 function tapSecret() { const now = Date.now(); secretN = now - secretAt < 2500 ? secretN + 1 : 1; secretAt = now; if (secretN >= 7) { secretN = 0; snd.ping(); buzz(16); openOrigin(); } }
 const buildId = () => (typeof document !== 'undefined' && (document.querySelector('meta[name="nekuno-build"]') || {}).content) || '';
 const CHANGES = [
+  ['7.7', '31 Dec 2026', [
+    'Your doors stand on the first page, one tap away, and a new one is kept the moment you open it.',
+    'Everybody is a creature and looks the same on every page, also when they keep some answers to themselves.',
+    'Flowers go straight to the one you are talking to, and you choose which ones.',
+    'If you turn 18 this year, Nek.uno asks once before you go in.',
+  ]],
   ['7.6', '31 Dec 2026', [
     'In the Android app, letters ring within moments, even while it is closed.',
     'Read pages and letters in your own language. The translator works on your phone.',

@@ -28,3 +28,4 @@ try:
         dd=O.evaluate("__K.brief(__K.linkTo(__K.myCode?__K.myCode():'nekuno:BQAAAAAAAAAAAAAAAA'))"); ok('the key to a whole light is never hung up', 'https' not in dd or len(dd.split('#')[1])!=10)
         b.close()
 finally: srv.kill(); brd.kill(); os.path.exists(st) and os.remove(st); print('errors',[e for e in errs if '404' not in e][:5]); print('all good' if not bad and not errs else f'{bad} failed')
+sys.exit(1 if bad else 0)

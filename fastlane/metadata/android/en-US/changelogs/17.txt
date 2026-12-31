@@ -1,0 +1,5 @@
+Nek.uno 7.7:
+* Your doors stand on the first page, one tap away, and a new one is kept the moment you open it.
+* Everybody is a creature and looks the same on every page, also when they keep some answers to themselves.
+* Flowers go straight to the one you are talking to, and you choose which ones.
+* If you turn 18 this year, Nek.uno asks once before you go in.

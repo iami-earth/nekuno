@@ -12144,3 +12144,27 @@ The numbers say how many of your answers you share. Answer a few more, and they 
 数字表示你们有几个回答一样。再多答几题，它就会告诉你们有多合拍。
 {0} notice {1} reachable.
 可以连上{0}个{1}。
+
+Have you turned 18 yet?
+你已经满18岁了吗？
+
+Nek.uno is for adults, and the year alone doesn't tell.
+Nek.uno只面向成年人，光看年份还看不出来。
+
+Not yet
+还没有
+
+Yes, I'm 18
+是的，我满18岁了
+
+Your doors stand on the first page, one tap away, and a new one is kept the moment you open it.
+你的门就在第一页，点一下就到；新开的门，一打开就存好了。
+
+Everybody is a creature and looks the same on every page, also when they keep some answers to themselves.
+每个人都是一只小虫，在哪一页看都一样，就算有几个回答只留给自己。
+
+Flowers go straight to the one you are talking to, and you choose which ones.
+花直接送给正在和你说话的人，送哪几朵由你来选。
+
+If you turn 18 this year, Nek.uno asks once before you go in.
+如果你今年满18岁，进门之前Nek.uno会问你一次。

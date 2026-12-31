@@ -12106,3 +12106,27 @@ The numbers say how many of your answers you share. Answer a few more, and they 
 Los números dicen cuántas respuestas compartís. Responde unas pocas más y dirán cómo de bien encajáis.
 {0} notice {1} reachable.
 Se puede llegar a {0} {1}.
+
+Have you turned 18 yet?
+¿Ya has cumplido 18 años?
+
+Nek.uno is for adults, and the year alone doesn't tell.
+Nek.uno es para adultos, y el año solo no lo dice.
+
+Not yet
+Todavía no
+
+Yes, I'm 18
+Sí, ya tengo 18
+
+Your doors stand on the first page, one tap away, and a new one is kept the moment you open it.
+Tus puertas están en la primera página, a un toque, y una nueva se guarda en el momento en que la abres.
+
+Everybody is a creature and looks the same on every page, also when they keep some answers to themselves.
+Cada persona es una criatura y se ve igual en todas las páginas, también cuando se guarda algunas respuestas.
+
+Flowers go straight to the one you are talking to, and you choose which ones.
+Las flores van directas a la persona con la que hablas, y tú eliges cuáles.
+
+If you turn 18 this year, Nek.uno asks once before you go in.
+Si cumples 18 este año, Nek.uno te pregunta una vez antes de entrar.

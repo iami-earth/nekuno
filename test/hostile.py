@@ -31,3 +31,4 @@ try:
         for f in ['""','"cocuyo:"','"!!!"','"Q1lCMQ=="','"'+'A'*12000+'"']: pg.evaluate("window.__open('x',%s)"%f); pg.wait_for_timeout(60)
         pg.evaluate('window.__back()'); check('broken files do nothing', pg.locator('.page').count()==1); b.close()
 finally: srv.kill(); print('failed:', bad, '| errors:', [e for e in errs if '404' not in e][:6])
+sys.exit(1 if bad else 0)

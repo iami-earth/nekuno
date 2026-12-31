@@ -1,0 +1,5 @@
+Nek.uno 7.7:
+* Tus puertas están en la primera página, a un toque, y una nueva se guarda en el momento en que la abres.
+* Cada persona es una criatura y se ve igual en todas las páginas, también cuando se guarda algunas respuestas.
+* Las flores van directas a la persona con la que hablas, y tú eliges cuáles.
+* Si cumples 18 este año, Nek.uno te pregunta una vez antes de entrar.

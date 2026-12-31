@@ -39,3 +39,4 @@ try:
         fc.value.set_files('/tmp/web/leo.jpg'); F.wait_for_selector('.btn:not([disabled]) >> text=Bring it here', timeout=30000); F.click('text=Bring it here'); F.wait_for_selector('nav', timeout=20000); F.click('nav >> text=Letters'); check('the picture alone does it, too', F.locator('.item', has_text='Maya').count()==1); b.close()
 except Exception as e: print('STOPPED', str(e)[:300]); ok[1]+=1
 finally: srv.kill(); rel.kill(); print(f'{ok[0]} ok, {ok[1]} failed; errors:', errs[:8])
+sys.exit(1 if ok[1] else 0)
