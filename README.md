@@ -1,4 +1,4 @@
-# Nek.uno 9.0
+# Nek.uno 9.1
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
@@ -9,6 +9,11 @@ Find people who would have answered like you. No account, no company in the midd
 Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
+
+## New in 9.1: tonight's question builds your profile
+
+* **Tonight's question.** Instead of a separate writing prompt that disappears without teaching the matching engine anything, tonight's shared question is now one of the real compatibility questions (`src/line.js`). One tap permanently builds your profile, sharpens who fits you, and shows who here answered like you.
+* **Optional line + I hear you.** Right after tapping your choice, you can optionally add one short line of your own so others can read it and tap "I hear you" (backwards-compatible with 9.0 phones).
 
 ## New in 9.0: to be heard by somebody
 

@@ -12570,3 +12570,15 @@ Don't show me their lines
 No mostrarme sus frases
 You won't see lines from {0} any more.
 Ya no verás las frases de {0}.
+Tonight's question
+La pregunta de esta noche
+One tap builds your profile and sharpens who fits you.
+Un toque construye tu perfil y afina quién encaja contigo.
+1 person here answered like you · {0}% overall
+1 persona aquí respondió igual · {0}% en total
+{0} people here answered like you · {1}% overall
+{0} personas aquí respondieron igual · {1}% en total
+Add a line in your own words (optional)
+Añade una frase tuya (opcional)
+Optional. Others can read it tonight and tap I hear you.
+Opcional. Otros pueden leerla esta noche y tocar «Te escucho».

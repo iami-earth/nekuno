@@ -1,7 +1,8 @@
-// One line a night. Everybody gets the same question and answers it in one line of their own, and the line travels with their light until tomorrow.
-// It is the smallest way to say something here, and the smallest way to answer is "I hear you": one tap, no words needed, and somebody knows that they were read tonight.
-import * as K from './core.js'; import { cut } from './album.js'; import { tidy } from './light.js'; import { LINK, unlink } from './shelf.js';
+// Tonight's question: one real compatibility question shared by everyone on Earth each night.
+// One tap permanently builds your profile and sharpens who fits you, and optionally lets you add a short line of your own so others can tap "I hear you".
+import * as K from './core.js'; import { E } from './core.js'; import { cut } from './album.js'; import { tidy } from './light.js'; import { LINK, unlink } from './shelf.js';
 const S = K.S, KEEP = 2; export const LONG = 120; // characters
+// Legacy 9.0 prompts kept only so lines arriving from older 9.0 phones still show the exact question they answered.
 export const ASK = [
   'What was the best minute of today?', 'What can you see from where you are sitting?', 'What did you eat today, and who with?', 'Which sound belongs to your evening?', 'What did you almost say today, and didn\'t?', 'What are you looking forward to, even a little?',
   'What would you cook for somebody who had a bad day?', 'What is in your pocket or your bag right now?', 'Who did you last laugh with, and about what?', 'What did you learn embarrassingly late?', 'Which song belongs to tonight?', 'What do you do when you can\'t sleep?',
@@ -14,11 +15,30 @@ export const ASK = [
   'What do you say to yourself when things go wrong?', 'Which meal tastes of home?', 'What was the last message you were glad to get?', 'What do people get wrong about you?', 'What did today teach you, if anything?', 'When did you last dance, and where?',
   'What is the oldest thing you own?', 'Which season are you?', 'What do you do in the first five minutes of a day?', 'What would you like to hear before you fall asleep?', 'What is the bravest thing you did this year?', 'What is your favourite kind of silence?',
 ];
+const OPEN = E.Q.filter(q => !q.priv && !K.SIX.includes(q.id)).map(q => q.id);
 // A night ends at five in the morning, not at midnight, when people are still awake.
-export const night = () => K.nightNo(new Date(Date.now() - 5 * 36e5)), ask = (n = night()) => ASK[((n * 23 + 7) % ASK.length + ASK.length) % ASK.length];
+export const night = () => K.nightNo(new Date(Date.now() - 5 * 36e5));
+export function qOf(n = night()) {
+  const five = new Set(K.nightly(n)), i = ((n * 37 + 11) % OPEN.length + OPEN.length) % OPEN.length;
+  for (let t = 0; t < OPEN.length; t++) { const id = OPEN[(i + t) % OPEN.length]; if (!five.has(id)) return E.Q[id]; }
+  return E.Q[OPEN[0]];
+}
+export const legacyAsk = (n = night()) => ASK[((n * 23 + 7) % ASK.length + ASK.length) % ASK.length];
+export const ask = (n = night()) => qOf(n).text;
+export const promptOf = s => s && s.q != null && E.Q[s.q] ? E.Q[s.q].text : s ? legacyAsk(s.n) : qOf().text;
+export const choiceOf = (p, s) => { if (!p || !s || s.q == null || !E.Q[s.q]) return null; const a = p.u && p.u.ans && p.u.ans[s.q]; return a && E.Q[s.q].a[a.a] != null ? { q: s.q, a: a.a, text: E.Q[s.q].a[a.a] } : null; };
+export const myAnswer = (n = night()) => { const q = qOf(n); return S.me.ans[q.id] || null; };
+export const answeredTonight = () => !!myAnswer();
 export const mine = () => S.me.say && S.me.say.n === night() ? S.me.say : null;
-export function say(t) { const x = cut(unlink(tidy(t, 900)), LONG).trim(); if (!x) return false; const first = !mine(); S.me.say = { n: night(), x, at: Date.now() }; K.persist('me'); K.publish(true); if (first) K.dew(3); K.bump(); return true; }
+export function pickTonight(a) { const q = qOf(); K.answer(q.id, a); return q; }
+export function say(t) { const x = cut(unlink(tidy(t, 900)), LONG).trim(); if (!x) return false; const first = !mine(); S.me.say = { n: night(), q: qOf().id, x, at: Date.now() }; K.persist('me'); K.publish(true); if (first) K.dew(3); K.bump(); return true; }
 export const unsay = () => { S.me.say = null; K.persist('me'); K.publish(true); K.bump(); };
+// Real people in the swarm who chose the same answer on tonight's question.
+export function sameFolk(n = night()) {
+  const q = qOf(n), my = S.me.ans[q.id]; if (!my) return [];
+  const k = S.me.seek[0] || 'friend';
+  return K.real().filter(p => p.u.ans && p.u.ans[q.id] && p.u.ans[q.id].a === my.a).map(p => ({ p, v: K.worth(p, K.fit(p, k).score) })).sort((a, b) => b.v - a.v).map(x => x.p);
+}
 // What somebody has said tonight or in the last two nights. Whoever lives further east may be a night ahead.
 export const said = p => { const s = p && !p.fake && p.u.say, d = s ? night() - s.n : 9; return s && d <= KEEP && d >= -1 && s.x && !LINK.test(s.x) && !(S.flags.noline || {})[p.id] ? s : null; };
 let memo = { key: '', l: [] }; export function lines() {

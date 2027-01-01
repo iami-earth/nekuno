@@ -12,7 +12,7 @@ import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import * as Brief from './brief.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as First from './first.js'; import * as Echo from './echo.js'; import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '9.0', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
+export const VERSION = 7, RELEASE = '9.1', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -86,7 +86,7 @@ export const publicAns = () => { const o = {}; for (const q in S.me.ans) if (!S.
 // A light is only signed again when something in it changed, or twice a day as a sign of life. Each new one gets a higher number than the last.
 // The day somebody came in stays on their light for a week, so that others can say hello. A light that is brought to another phone isn't new.
 const since = () => S.flags.on && Date.now() - S.flags.on < First.WEEK * 864e5 && S.flags.on - (S.me.created || S.flags.on) < First.WEEK * 864e5 ? Math.floor(S.flags.on / 864e5) : 0;
-const sayNow = () => { const s = S.me.say, d = s ? nightNo() - s.n : -1; return s && s.x && d >= 0 && d < 4 ? { n: s.n, x: short(s.x) } : null; };
+const sayNow = () => { const s = S.me.say, d = s ? nightNo() - s.n : -1; return s && s.x && d >= 0 && d < 4 ? { n: s.n, x: short(s.x), ...(s.q != null ? { q: s.q } : {}) } : null; };
 const lit = {}; export function myLight(extra = {}) {
   const p = { ...S.me, ans: publicAns(), letter: !!S.me.letter, lesson: S.me.taste, tags: marks(), sealed: sealed(), wear: S.things.wear, page: pageOut().id, key: G.locks ? G.locks.open() : null, lamp: lampLight(), line: short(S.me.line), prompts: S.me.prompts.map(([k, t]) => [k, short(t)]), since: since(), say: sayNow(), ...extra }, { hidden, created, taste, more, ...pub_ } = p, key = JSON.stringify({ ...pub_, tags: hex(p.tags) }), slot = p.sealed ? 1 : 0, o = lit[slot]; if (extra.say === null) { const b = pack(p, sk, S.flags.seq || mins()); return b.length > 1990 ? pack({ ...p, extra: {}, lesson: null }, sk, S.flags.seq || mins()) : b; } // for a square that has to stay easy to scan
   if (o && o.key === key && Date.now() - o.at < 12 * 36e5) return o.b; const seq = Math.max(mins(), (S.flags.seq || 0) + 1); S.flags.seq = seq; persist('flags'); let b = pack(p, sk, seq); if (b.length > 1990) b = pack({ ...p, extra: {}, lesson: null }, sk, seq); lit[slot] = { key, at: Date.now(), b }; return b;

@@ -12610,3 +12610,15 @@ Don't show me their lines
 不再显示TA的每晚一句
 You won't see lines from {0} any more.
 你不会再看到{0}说的话了。
+Tonight's question
+今晚的问题
+One tap builds your profile and sharpens who fits you.
+点一下就能丰富你的资料，让匹配更准。
+1 person here answered like you · {0}% overall
+这里有1个人选了和你一样的答案 · 总计{0}%
+{0} people here answered like you · {1}% overall
+这里有{0}个人选了和你一样的答案 · 总计{1}%
+Add a line in your own words (optional)
+用自己的话补一句（可选）
+Optional. Others can read it tonight and tap I hear you.
+可选。别人今晚可以读到，并点一下“我听见了”。
