@@ -38,6 +38,9 @@ GOOD TO KNOW
 * The picture people see under a link in a chat is nekuno.jpg (nekuno.es.jpg, nekuno.zh.jpg). Chat apps remember it for a
   while, so a new one can take a day or two to show up.
 
+* Let the server compress the page (gzip or brotli, on for text/html on most hosts). It halves what
+  a visitor has to load, and since 9.0 the first question is there before the rest has arrived.
+
 * If your server sends its own Content-Security-Policy header, it must allow
   connect-src wss: or the pages cannot find each other.
 

@@ -10,6 +10,14 @@ const openOrigin = () => sheet(() => <div class="col mid" style="gap:14px;text-a
 function tapSecret() { const now = Date.now(); secretN = now - secretAt < 2500 ? secretN + 1 : 1; secretAt = now; if (secretN >= 7) { secretN = 0; snd.ping(); buzz(16); openOrigin(); } }
 const buildId = () => (typeof document !== 'undefined' && (document.querySelector('meta[name="nekuno-build"]') || {}).content) || '';
 const CHANGES = [
+  ['9.0', '1 Jan 2027', [
+    'One line tonight: everybody gets the same question and answers it in one line. It stands on your light until tomorrow night.',
+    '"I hear you": one tap tells somebody that their line has reached a person. When both of you did it, you both know.',
+    'The first page is there at once, also on a slow phone, and your first answer counts before the rest has arrived.',
+    'A letter that was read and forgotten is remembered, and when it has been quiet, Potoo has something to start from.',
+    'You see when a letter has arrived, and on which day it was written. Letters wait for a month now, and go out again when a connection broke.',
+    'People can be searched by any city, with the distance around it, or by country.',
+  ]],
   ['8.0', '1 Jan 2027', [
     'Before you give a name, you see who is already here: real people who answered like you.',
     'Nobody comes in alone. When somebody new arrives, the five who fit best are asked to say welcome.',

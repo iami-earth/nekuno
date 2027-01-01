@@ -1,4 +1,4 @@
-# Nek.uno 8.0
+# Nek.uno 9.0
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
@@ -9,6 +9,19 @@ Find people who would have answered like you. No account, no company in the midd
 Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
+
+## New in 9.0: to be heard by somebody
+
+<p><img src="web/shot-16.jpg" width="31%" alt="One line tonight: the same question for everybody, and what others have answered"> <img src="web/shot-17.jpg" width="31%" alt="Who heard your line, and one of them both ways"></p>
+
+* **One line tonight.** Everybody gets the same question and answers it in one line of their own (`src/line.js`, sixty questions, a new one every night at five in the morning). The line travels with the signed light, so there is nothing new to run and nothing to moderate centrally: whoever you block is gone with everything they say. It stands until tomorrow night.
+* **I hear you.** The smallest answer there is: one tap, no words, and somebody knows that they reached a person tonight. It doesn't use up the one hello you have for a stranger. When both have done it, both are told.
+* **The first page is there at once.** The page used to show nothing until all of it had arrived: 5.6 seconds on a cheap phone with a weak 4G signal, 10.8 on 3G. Now the first question comes as plain text with the first few kilobytes (`tools/shell.mjs`, `src/shell.js`), after 0.4 and 0.6 seconds, and whatever is tapped counts as soon as the app is there. The languages a visitor doesn't need come last. Still one file, still no outside request.
+* **A letter counts as sent when a board has said so.** Before, a line that looked alive and led nowhere could swallow a letter. Now every board has to confirm, silent lines are noticed and called again, and letters wait for a month instead of two weeks.
+* **Arrived.** Between two people who talk, a phone says when a letter has reached it. Never whether it was read, and never for a stranger's hello.
+* **Your turn.** Most conversations end because a letter was read and then forgotten. It is remembered for three evenings, with one tap to let it rest. When it has been quiet for a day, Potoo has something to start from that is about the two of you.
+
+**Errors found on the way:** Safari takes the storage away from a page that slept for long, and from then on nothing was written down until the next reload. A full disk was not noticed by the page and stopped our notice board. A wish or a line with a web address in it was thrown away by everybody who received it. A few words were still English in Spanish.
 
 ## New in 8.0: nobody comes in alone
 
@@ -149,7 +162,7 @@ Simulated rank correlation against the full 252-question ground truth (`node tes
 * **The hotel (`src/hotel.js`, `src/ui/room.js`):** A room is a topic on the boards, sealed with its name (public rooms) or a key its guests hold (private ones), and it also runs over direct links and Wi-Fi. Every message is signed with the sender's light. Phones draw the same room from the same few messages: "I walk there", "I say this". Games follow from the clock: which question is up, when the bird opens its eyes, whose turn it is to draw. In the drawing room only a hash of the word travels, so nobody can peek. Each open room holds 22 guests, then another one opens, and one guest per room tells the front desk how many are there. Guests who flood a room are ignored after 22 messages in 6 seconds.
 * **Offline local Wi-Fi:** Android phones discover nearby peers on the same LAN and can host a local hotspot doorway so iPhones and laptops join with zero internet.
 * **Bounded gossip:** Peers exchange missing lights biased toward mutual similarity plus random exploration. In a 5,000-peer simulation where each node stores only 3% of the network (`node test/scale.mjs`), nodes discover 97% of their true top-10 closest matches within 10 gossip rounds.
-* **Sealed letters:** End-to-end encrypted (`secp256k1` ECDH + `HKDF-SHA256` + `ChaCha20-Poly1305`) and queued up to 14 days on relays and peers when a recipient is offline.
+* **Sealed letters:** End-to-end encrypted (`secp256k1` ECDH + `HKDF-SHA256` + `ChaCha20-Poly1305`) and waiting for up to a month on boards, and 14 days on other phones, when a recipient is offline.
 
 ## The bell (`board/server.mjs`, `src/bell.js`)
 
@@ -202,6 +215,8 @@ export APKSIG=$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar
 `build.sh` automatically generates a local PKCS12 signing key inside `signing/` (gitignored) if one is not present. Android only updates an installed app with a file signed by the **same** key, so releases must always be built where the release key lives. `web/.well-known/assetlinks.json` names the certificate of the released app, which lets links to nek.uno open in it.
 
 The browser tests in `test/*.py` need Python with Playwright and Chrome. They only ever talk to boards on the same machine: `test/duet.py` (first minutes, dare, reply, film), `test/found.py` (found while asleep), `test/page.py` (pages, photos, parcels, version 4 neighbours), `test/hotel.py` (the hotel and its games), `test/keep.py` (losing and finding a light), `test/talk.py` (reactions, replies, voice, keys), `test/keys.py` (iPhone screen and keyboard), `test/hostile.py`, `test/small.py`, `test/welcome.py` (the door, the bell, the Home Screen) and others.
+
+`test/shell.py` measures that nothing jumps when the app takes over the first page, `test/line.py` plays an evening with three people, `test/odd.py` takes the storage away, fills the disk, turns the clock and cuts the network, and `test/line.mjs` talks to boards that misbehave. `node tools/check.mjs` finds names that are used and don't exist.
 
 `test/visitors.py [name of the round] [who ...]` is the loop for first impressions. Every aspect gets 0 to 100 and a line about what went wrong. Change something, run it again, compare the rounds in `/tmp/visitors/*.json`.
 

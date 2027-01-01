@@ -1,0 +1,40 @@
+# One line tonight, "I hear you", and what keeps a conversation going: arrived, your turn, ideas after a quiet day, days between the letters.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from walk import *
+import json
+OPTS = "{many:1,relays:['ws://localhost:7001']}"; SEED = "(async()=>{const C=window.__K; const {synth,rng}=C.E; const z=synth(C.engine(),rng(%d),{share:.4}); for(const q in z.ans) C.S.me.ans[q]={...z.ans[q],w:Math.min(3,z.ans[q].w)}; Object.assign(C.S.me,{name:'%s',born:1994,gender:1,wants:14,seek:['friend'],city:%d,langs:['en'],line:'%s'}); C.S.flags.on=Date.now()-9*864e5; C.S.flags.first=1; C.S.things.v=5; C.rebuild(); C.persist(); await C.flush();})()"
+n, bad, errs = 0, 0, []
+def ok(c, t, x=''):
+    global n, bad; n += 1; bad += not c; print(('  ok   ' if c else '  FAIL ') + t, str(x)[:300] if not c else '', flush=True)
+def until(pg, js, s=25):
+    for _ in range(int(s * 5)):
+        if pg.evaluate(js): return True
+        pg.wait_for_timeout(200)
+    return False
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8124', '-d', '/tmp/dev'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); rel = subprocess.Popen(['node', 'test/relay.mjs', 'run'], cwd=ROOT, stdout=subprocess.DEVNULL); time.sleep(1)
+try:
+    with sync_playwright() as p:
+        b = boot(p); P = []
+        for name, seed, l in (('Ana', 5, 'Knitting in trams'), ('Ben', 9, 'I repair old radios'), ('Cleo', 12, 'Maps of places that are gone')): pg = page(b, errs, OPTS); pg.evaluate(SEED % (seed, name, seed, l)); pg.reload(); pg.wait_for_selector('nav'); P.append(pg)
+        A, B, C = P; a, bb, cc = [x.evaluate('window.__K.myId()') for x in P]; ok(all(until(x, f'window.__K.real().length===2', 40) for x in P), 'three people know each other')
+        A.click('nav >> text=Tonight'); A.wait_for_selector('[data-line=open]'); q = A.locator('.line1 h2').inner_text(); ok(q.endswith('?') and q == B.locator('.line1 h2').inner_text(), 'the same question for everybody', q); ok(A.locator('[data-sayit]').is_disabled(), 'nothing to say yet, nothing to send')
+        A.fill('.line1 input', 'The bus driver waited for me. Write me at www.example.com'); A.click('[data-sayit]'); A.wait_for_selector('[data-line=said]'); t = A.locator('.line1 .their').inner_text(); ok('The bus driver waited' in t and 'example' not in t, 'said, without the address of a website', t)
+        ok(until(B, f'(window.__K.S.people.get("{a}").u.say||{{}}).x') and until(C, f'(window.__K.S.people.get("{a}").u.say||{{}}).x'), 'the line reaches the others with the light'); B.wait_for_selector(f'[data-said="{a}"]'); ok('The bus driver waited' in B.locator(f'[data-said="{a}"]').inner_text(), 'and stands on their page'); B.screenshot(path='/tmp/s/line-1-others.png')
+        # I hear you
+        B.click(f'[data-hear="{a}"]'); ok(until(A, 'document.querySelector("[data-heard]")&&+document.querySelector("[data-heard]").dataset.heard===1'), 'one tap, and she knows that she was heard'); ok('Ben heard you' in A.locator('body').inner_text(), 'by whom'); ok(B.locator(f'[data-hear="{a}"]').is_disabled(), 'once is enough'); ok(not A.evaluate(f'(window.__K.S.chats["{bb}"]||{{msgs:[]}}).msgs.length') and not B.evaluate(f'(window.__K.S.chats["{a}"]||{{msgs:[]}}).msgs.length'), "and nobody's hello is used up")
+        A.click('.waits:has-text("Ben heard you")'); A.wait_for_selector('.hears button'); ok('Ben' in A.locator('.hears').inner_text(), 'she can look who it was'); A.screenshot(path='/tmp/s/line-2-heard.png'); A.evaluate('window.__back()'); A.wait_for_timeout(500); ok(A.locator('.waits:has-text("heard you")').count() == 0, 'and then it is no news any more')
+        B.fill('.line1 input', 'My neighbour sang in the staircase'); B.click('[data-sayit]'); until(A, f'(window.__K.S.people.get("{bb}").u.say||{{}}).x'); A.wait_for_selector(f'[data-hear="{bb}"]'); A.click(f'[data-hear="{bb}"]'); ok(until(B, 'document.body.innerText.includes("You and Ana heard each other")'), 'both ways: both are told'); B.screenshot(path='/tmp/s/line-3-both.png')
+        # an answer in words
+        B.locator(f'[data-said="{a}"] .sayx').click(); B.wait_for_selector('.sheet .about'); s = B.locator('.sheet').inner_text(); ok('The bus driver waited' in s and q in s, 'an answer starts from the line', s); B.fill('.sheet textarea', 'Ours never does!'); B.click('.sheet .btn.wide'); ok(until(A, f'(window.__K.S.chats["{bb}"]||{{msgs:[]}}).msgs.length===1'), 'it arrives'); ok('The bus driver' in json.dumps(A.evaluate(f'window.__K.S.chats["{bb}"].msgs[0]')), 'with the line it is about')
+        # somebody said hello: ideas for the first answer
+        A.evaluate(f'window.__go("chat",{{id:"{bb}"}})'); A.wait_for_selector('[data-ideas]'); ok('Hello Ben' in A.locator('[data-ideas]').inner_text(), 'Potoo has something to begin with'); A.screenshot(path='/tmp/s/line-4-ideas.png'); A.locator('[data-ideas] .chip').first.click(); ok(A.locator('textarea').last.input_value().startswith('Hello Ben'), 'a tap puts it into the box, nothing is sent'); A.click('[aria-label="Send"]'); A.wait_for_timeout(400); ok(A.locator('[data-ideas]').count() == 0, 'then it is quiet')
+        ok(until(B, f'window.__K.S.chats["{a}"].msgs.length===2'), 'they talk'); B.evaluate(f'window.__go("chat",{{id:"{a}"}})'); ok(until(A, 'document.body.innerText.includes("Arrived")', 15), 'the phone over there says that it has arrived'); ok(A.evaluate(f'window.__K.S.chats["{bb}"].msgs[1].ok') == 3 and B.evaluate(f'window.__K.S.chats["{a}"].msgs[0].ok') in (0, 1, 2), "a stranger's hello is never confirmed"); ok('Today' in A.locator('.when').first.inner_text(), 'the day stands above')
+        # no board: it says so, and then not any more
+        C.evaluate(f'window.__K.send("{a}",{{t:"flash",x:"Hi Ana, I am Cleo"}})'); ok(until(A, f'(window.__K.S.chats["{cc}"]||{{msgs:[]}}).msgs.length===1'), 'Cleo says hello'); ok(until(C, f'window.__K.S.chats["{a}"].msgs[0].ok>0'), 'her hello hangs on a board'); C.evaluate(f'window.__go("chat",{{id:"{a}"}})'); C.wait_for_timeout(500); ok('It waits for Ana, for up to a month' in C.locator('body').inner_text(), 'and she is told how long it waits', C.locator('body').inner_text()[-200:])
+        # a day later
+        A.evaluate('window.__back()'); A.evaluate("(()=>{for(const c of Object.values(window.__K.S.chats)){c.unread=0;for(const m of c.msgs)m.at-=30*36e5;c.at-=30*36e5}window.__K.bump()})()"); A.wait_for_selector('[data-turn]'); s = A.locator('[data-turn]').inner_text(); ok('Cleo said hello yesterday' in s, 'an unanswered hello is remembered', s); A.screenshot(path='/tmp/s/line-5-turn.png'); A.click('[data-turn] >> text=Let it rest'); A.wait_for_timeout(400); ok(A.locator('[data-turn]').count() == 0, 'one tap, and it rests (the other conversation ended with her own words)')
+        B.evaluate('window.__back()'); B.evaluate("(()=>{for(const c of Object.values(window.__K.S.chats)){c.unread=0;for(const m of c.msgs)m.at-=3*864e5;c.at-=3*864e5}window.__K.bump()})()"); B.wait_for_selector('[data-turn]'); s = B.locator('[data-turn]').inner_text(); ok('Ana wrote 3 days ago, and it is your turn' in s, 'and a letter that was read and forgotten', s); B.click('[data-turn] >> text=Write back'); B.wait_for_selector('[data-ideas]'); ok('It has been quiet' in B.locator('[data-ideas]').inner_text() and B.locator('[data-ideas] .chip').count() >= 2, 'with something to start from'); B.screenshot(path='/tmp/s/line-6-quiet.png')
+        # the next night
+        A.evaluate("(()=>{const K=window.__K;K.S.me.say.n-=1;K.S.people.forEach(p=>{if(p.u.say)p.u.say.n-=1});K.bump()})()"); A.wait_for_selector('[data-line=open]'); ok(True, 'a new night, a new line'); A.evaluate('window.__go("lines")'); A.wait_for_timeout(600); ok('Last night' in A.locator('body').inner_text() and 'My neighbour sang' in A.locator('body').inner_text(), "last night's lines are still there"); A.screenshot(path='/tmp/s/line-7-night.png')
+        e = [x for x in errs if '404' not in x]; ok(not e, 'no errors', e[:4]); b.close()
+finally: srv.kill(); rel.kill()
+print(f'line {n - bad}/{n}'); sys.exit(1 if bad else 0)

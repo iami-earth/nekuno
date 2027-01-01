@@ -2,7 +2,7 @@
 // A room is a topic on the public notice boards, and also travels over direct links and the Wi-Fi, so it works in a tent too.
 // Everybody's phone draws the same room from the same few messages. Games run by the clock: every phone knows what time it is,
 // so every phone knows which question is up, when Potoo opens its eyes, and whose turn it is to draw. Nobody has to be the host.
-import { texts } from './lang.js'; import { enc, dec, hex, cat, unhex } from './bytes.js'; import { H, topic, topicSeal, topicOpen, sign, verify, shared, sha256 } from './crypto.js'; import * as K from './core.js'; import { E } from './core.js'; import { practiceSouls } from './practice.js'; import { tidy } from './light.js'; import { cut, len } from './album.js'; import { LINK } from './shelf.js';
+import { texts } from './lang.js'; import { enc, dec, hex, cat, unhex } from './bytes.js'; import { H, topic, topicSeal, topicOpen, sign, verify, shared, sha256 } from './crypto.js'; import * as K from './core.js'; import { E } from './core.js'; import { practiceSouls } from './practice.js'; import { tidy } from './light.js'; import { cut, len } from './album.js'; import { unlink } from './shelf.js';
 
 const S = K.S, rng = E.rng, num = (...a) => { const b = sha256(new TextEncoder().encode(a.join('|'))); return b[0] * 16777216 + b[1] * 65536 + b[2] * 256 + b[3]; };
 export const SAY = 140, FULL = 22, STEP = 3.1; // letters in a bubble, guests in a room, tiles a second
@@ -39,7 +39,7 @@ class Line { // one topic, over every road there is
   send(o, near) { this.plug(); const b = wrapUp(this.name, { n: Date.now(), ...o }), G = K.gossip(), m = { t: 'h', x: this.x, b }; if (near) for (const id of near) G.direct(id, m); else G.live(m); if (this.b) this.b.raw(this.name, b); }
   close() { this.off.forEach(f => f()); if (this.b) this.b.unsub(this.name); }
 }
-const safe = s => { const t = cut(tidy(String(s), 900), SAY); return LINK.test(t) ? t.replace(LINK, '…') : t; };
+const safe = s => cut(unlink(tidy(String(s), 900)), SAY);
 
 /* ---------- the front desk: which rooms are open, and the bell ---------- */
 export const desk = { rooms: new Map(), line: null, rang: 0, rang2: 0, heard: 0, heard2: 0, said: 0, asked: 0, here: null, door: null, home: null, shut: 0, bogus: new Set() };

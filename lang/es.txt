@@ -110,7 +110,7 @@ Alguien
 
 # src/core.js
 A door
-A door
+Una puerta
 A photo
 Una foto
 Pick it
@@ -886,19 +886,19 @@ Viajar
 
 # src/flora.js
 Wonders
-Wonders
+Maravillas
 Late thoughts
-Late thoughts
+Pensamientos de madrugada
 Dry humour
-Dry humour
+Humor seco
 The senses
-The senses
+Los sentidos
 Making things
-Making things
+Crear cosas
 People
 Gente
 Elsewhere
-Elsewhere
+Otros lugares
 Sound
 Sonido
 
@@ -4920,11 +4920,11 @@ Regalarlas
 
 # src/ui/marks.jsx
 The code of Nek.uno, on GitHub
-The code of Nek.uno, on GitHub
+El código de Nek.uno, en GitHub
 IamI.Earth
 IamI.Earth
 Nek.uno on GitHub
-Nek.uno on GitHub
+Nek.uno en GitHub
 GitHub (MIT)
 GitHub (MIT)
 
@@ -7226,7 +7226,7 @@ quien dice «mejor nos separamos»
 the one who read the old book
 quien leyó el libro antiguo
 the first to go, doing something dumb
-el primero en caer, haciendo alguna tontería
+quien cae primero, haciendo alguna tontería
 alive at the end, alone
 quien sigue vivo al final, a solas
 
@@ -12334,3 +12334,239 @@ City or country
 Ciudad o país
 Search a city or country
 Buscar una ciudad o un país
+
+# 9.0
+"I hear you": one tap tells somebody that their line has reached a person. When both of you did it, you both know.
+«Te escucho»: con un toque, alguien sabe que su frase ha llegado a una persona. Si es mutuo, lo sabéis las dos partes.
+"{0}". I read that tonight and it stayed with me. Tell me more?
+"{0}". Lo he leído esta noche y se me ha quedado dentro. ¿Me cuentas más?
+A letter that was read and forgotten is remembered, and when it has been quiet, Potoo has something to start from.
+Las cartas leídas y olvidadas se recuerdan, y cuando lleváis un tiempo en silencio, Potoo tiene por dónde empezar.
+Arrived
+Ha llegado
+Everybody here can read it, until tomorrow night.
+Aquí la puede leer todo el mundo, hasta mañana por la noche.
+Heard
+Escuchado
+Hello {0}, good to hear from you! What was your day like?
+¡Hola, {0}, qué bien saber de ti! ¿Qué tal ha sido tu día?
+I hear you
+Te escucho
+In your own words
+Con tus palabras
+It has been quiet. Potoo suggests:
+Hace tiempo que hay silencio. Potoo propone:
+It is about {0} days off.
+Se equivoca en unos {0} días.
+It is about {0} hours off.
+Se equivoca en unas {0} horas.
+It is more than half an hour off.
+Se equivoca en más de media hora.
+It waits for {0}, for up to a month.
+Espera a {0} hasta un mes.
+Last night
+Anoche
+Leave it as it is
+Dejarla como está
+Let it rest
+Dejarlo estar
+Most look in around {0}.
+La mayoría entra hacia las {0}.
+Nek.uno can't write anything down. Delete a few things, then open it again, or what happens now will be forgotten.
+Nek.uno no puede guardar nada. Borra algunas cosas y vuelve a abrirlo, o lo que pase ahora se olvidará.
+Nobody has said anything yet. Somebody has to be the first, and everybody who comes later will read it.
+Nadie ha dicho nada todavía. Alguien tiene que ser el primero, y quien venga después lo leerá.
+One line tonight
+Una frase esta noche
+One line tonight: everybody gets the same question and answers it in one line. It stands on your light until tomorrow night.
+Una frase esta noche: todo el mundo recibe la misma pregunta y responde con una sola frase. Va con tu luz hasta mañana por la noche.
+One person heard you:
+Una persona te ha escuchado:
+Said. Whoever looks in tonight can hear it.
+Dicho. Quien pase esta noche podrá escucharlo.
+Somebody heard you
+Alguien te ha escuchado
+Somebody who feels it too can tell you so with one tap.
+Quien sienta lo mismo puede decírtelo con un toque.
+That is half a hello already.
+Eso ya es medio saludo.
+The clock of this {0} is wrong.
+El reloj de este {0} va mal.
+The first page is there at once, also on a slow phone, and your first answer counts before the rest has arrived.
+La primera página aparece al instante, también en un móvil lento, y tu primera respuesta cuenta antes de que llegue el resto.
+This {0} has no room left.
+A este {0} no le queda espacio.
+Two nights ago
+Hace dos noches
+Whoever sees your light can read it, until tomorrow night.
+La puede leer quien vea tu luz, hasta mañana por la noche.
+Write back
+Responder
+You and {0} heard each other.
+{0} y tú os habéis escuchado.
+You said {0}
+Dijiste {0}
+You see when a letter has arrived, and on which day it was written. Letters wait for a month now, and go out again when a connection broke.
+Ves cuándo ha llegado una carta y qué día se escribió. Ahora las cartas esperan un mes, y salen otra vez si se cortó la conexión.
+Your line
+Tu frase
+Your line tonight reached a person.
+Tu frase de esta noche ha llegado a una persona.
+Yours is the first. Everybody who comes later will read it.
+La tuya es la primera. Quien venga después la leerá.
+both ways
+mutuo
+last night
+anoche
+tonight
+esta noche
+two nights ago
+hace dos noches
+question say share status feeling lonely heard write diary
+pregunta decir compartir estado sentimiento soledad escuchar escribir diario frase
+{0} Others may not see you until it is right.
+{0} Hasta que vaya bien, puede que los demás no te vean.
+{0} heard you.
+{0} te ha escuchado.
+{0} people heard you:
+{0} personas te han escuchado:
+{0} people said something tonight
+{0} personas han dicho algo esta noche
+{0} said hello {1}.
+{0} te saludó {1}.
+{0} wrote {1}, and it is your turn.
+{0} te escribió {1}, y te toca a ti.
+What the others said
+Lo que dijeron los demás
+What does it make you think of?
+¿En qué te hace pensar?
+What was the best minute of today?
+¿Cuál ha sido el mejor minuto de hoy?
+What can you see from where you are sitting?
+¿Qué ves desde donde estás?
+What did you eat today, and who with?
+¿Qué has comido hoy, y con quién?
+Which sound belongs to your evening?
+¿Qué sonido tiene tu noche?
+What did you almost say today, and didn't?
+¿Qué has estado a punto de decir hoy, y no has dicho?
+What are you looking forward to, even a little?
+¿Qué te hace ilusión, aunque sea un poco?
+What would you cook for somebody who had a bad day?
+¿Qué cocinarías para alguien que ha tenido un mal día?
+What is in your pocket or your bag right now?
+¿Qué llevas ahora mismo en el bolsillo o en el bolso?
+Who did you last laugh with, and about what?
+¿Con quién te reíste por última vez, y de qué?
+What did you learn embarrassingly late?
+¿Qué aprendiste vergonzosamente tarde?
+Which song belongs to tonight?
+¿Qué canción es la de esta noche?
+What do you do when you can't sleep?
+¿Qué haces cuando no puedes dormir?
+Which small thing annoys you more than it should?
+¿Qué tontería te molesta más de lo que debería?
+Which smell takes you straight back to being a child?
+¿Qué olor te devuelve de golpe a la infancia?
+What would you do with one extra hour tonight?
+¿Qué harías esta noche con una hora de más?
+What was the last thing you repaired?
+¿Qué fue lo último que arreglaste?
+What did somebody say to you that you still carry around?
+¿Qué te dijo alguien que todavía llevas contigo?
+What are you putting off right now?
+¿Qué estás dejando para después ahora mismo?
+What was the weather like inside you today?
+¿Qué tiempo ha hecho hoy dentro de ti?
+Which place in your city would you show a stranger?
+¿Qué lugar de tu ciudad le enseñarías a alguien que no conoces?
+What do you know a lot about that nobody ever asks?
+¿De qué sabes mucho y nadie te pregunta nunca?
+What made you smile this week for no good reason?
+¿Qué te ha hecho sonreír esta semana sin motivo?
+What would your neighbours say about you?
+¿Qué diría de ti tu vecindario?
+What is the kindest thing a stranger ever did for you?
+¿Qué es lo más amable que ha hecho por ti alguien desconocido?
+What did you want to become when you were seven?
+¿Qué querías ser con siete años?
+What do you miss that you would never admit?
+¿Qué echas de menos y nunca lo admitirías?
+Which word do you like the sound of?
+¿De qué palabra te gusta el sonido?
+What is your most useless talent?
+¿Cuál es tu talento más inútil?
+What do you always buy and never use?
+¿Qué compras siempre y nunca usas?
+What would you like to be asked more often?
+¿Qué te gustaría que te preguntaran más a menudo?
+What did you do today for the first time in ages?
+¿Qué has hecho hoy por primera vez en siglos?
+Which film could you watch again tonight?
+¿Qué película podrías volver a ver esta noche?
+What is on your table at this moment?
+¿Qué hay en tu mesa en este momento?
+What is better alone?
+¿Qué es mejor a solas?
+What is better with somebody else?
+¿Qué es mejor en compañía?
+What is the last photo you took?
+¿Cuál es la última foto que hiciste?
+Which advice do you give and never follow?
+¿Qué consejo das y nunca sigues?
+What does a perfect Sunday smell like?
+¿A qué huele un domingo perfecto?
+What are you a little proud of today?
+¿De qué sientes hoy un poco de orgullo?
+Which thing would you carry out of a fire, once everybody is safe?
+¿Qué cosa sacarías de un incendio, con todo el mundo ya a salvo?
+What did you believe for far too long?
+¿Qué creíste durante demasiado tiempo?
+What is the longest walk you ever took?
+¿Cuál es la caminata más larga que has hecho?
+What would you write to whoever lives here in a hundred years?
+¿Qué le escribirías a quien viva aquí dentro de cien años?
+What keeps you company when nobody is there?
+¿Qué te hace compañía cuando no hay nadie?
+Which animal did you meet last?
+¿Con qué animal te cruzaste por última vez?
+What did you lose that still turns up in your thoughts?
+¿Qué perdiste que todavía te viene a la cabeza?
+What have you been meaning to try?
+¿Qué llevas tiempo queriendo probar?
+What is good about the place where you live?
+¿Qué tiene de bueno el sitio donde vives?
+What do you say to yourself when things go wrong?
+¿Qué te dices cuando las cosas salen mal?
+Which meal tastes of home?
+¿Qué comida sabe a casa?
+What was the last message you were glad to get?
+¿Cuál es el último mensaje que te alegró recibir?
+What do people get wrong about you?
+¿Qué entiende mal la gente sobre ti?
+What did today teach you, if anything?
+¿Qué te ha enseñado el día de hoy, si es que algo?
+When did you last dance, and where?
+¿Cuándo bailaste por última vez, y dónde?
+What is the oldest thing you own?
+¿Qué es lo más viejo que tienes?
+Which season are you?
+¿Qué estación del año eres?
+What do you do in the first five minutes of a day?
+¿Qué haces en los primeros cinco minutos del día?
+What would you like to hear before you fall asleep?
+¿Qué te gustaría oír antes de dormirte?
+What is the bravest thing you did this year?
+¿Qué es lo más valiente que has hecho este año?
+What is your favourite kind of silence?
+¿Cuál es tu silencio favorito?
+Heard by {0}.
+Te han escuchado: {0}.
+{0} more
+{0} más
+People can be searched by any city, with the distance around it, or by country.
+Puedes buscar gente por cualquier ciudad, con la distancia alrededor, o por país.
+Don't show me their lines
+No mostrarme sus frases
+You won't see lines from {0} any more.
+Ya no verás las frases de {0}.

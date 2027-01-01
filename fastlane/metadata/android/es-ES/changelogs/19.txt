@@ -1,0 +1,5 @@
+Nek.uno 9.0:
+* Una frase esta noche: todo el mundo recibe la misma pregunta y responde con una sola frase.
+* «Te escucho»: con un toque, alguien sabe que su frase ha llegado a una persona.
+* Las cartas leídas y olvidadas se recuerdan, y si una conversación se queda en silencio, Potoo tiene por dónde empezar.
+* Ves cuándo ha llegado una carta. Esperan un mes, y salen otra vez si se cortó la conexión.

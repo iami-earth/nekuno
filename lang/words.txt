@@ -191,3 +191,7 @@ first.jsx: new here
 first.jsx: since today
 first.jsx: since yesterday
 first.jsx: for two days now
+line.jsx: tonight
+line.jsx: last night
+line.jsx: two nights ago
+line.jsx: {0} more

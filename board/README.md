@@ -25,5 +25,7 @@ yes to notifications again. It has to be allowed to reach the push services (fcm
 updates.push.services.mozilla.com, *.notify.windows.com). `CONTACT=https://your.address/` tells them who is ringing. `RING=0`
 switches it off.
 
+When the disk is full the board goes on from memory, says so in its log, and writes everything down again as soon as there is room.
+
 Then add `wss://your.address/board` in Nek.uno under Settings, "Your own notice boards", or put it at the top of `RELAYS` in
 `src/board.js` for everybody who opens your copy.

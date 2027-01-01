@@ -1,0 +1,5 @@
+Nek.uno 9.0:
+* One line tonight: everybody gets the same question and answers it in one line.
+* "I hear you": one tap tells somebody that their line has reached a person.
+* A letter that was read and forgotten is remembered, and a quiet conversation gets something to start from.
+* You see when a letter has arrived. Letters wait for a month, and go out again when a connection broke.

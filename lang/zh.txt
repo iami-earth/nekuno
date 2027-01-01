@@ -12374,3 +12374,239 @@ City or country
 城市或国家
 Search a city or country
 搜索城市或国家
+
+# 9.0
+"I hear you": one tap tells somebody that their line has reached a person. When both of you did it, you both know.
+“我听见了”：点一下，对方就知道这句话有人读到了。如果你们互相听见了，两个人都会知道。
+"{0}". I read that tonight and it stayed with me. Tell me more?
+“{0}”。今晚读到这句，一直忘不掉。再多讲讲好吗？
+A letter that was read and forgotten is remembered, and when it has been quiet, Potoo has something to start from.
+读过却忘了回的信会被记起来；安静了一阵子，波图会帮你找到话头。
+Arrived
+已送到
+Everybody here can read it, until tomorrow night.
+这里的每个人都能读到，直到明晚。
+Heard
+听见了
+Hello {0}, good to hear from you! What was your day like?
+{0}，你好，很高兴收到你的信！今天过得怎么样？
+I hear you
+我听见了
+In your own words
+用你自己的话
+It has been quiet. Potoo suggests:
+安静有一阵子了。波图建议：
+It is about {0} days off.
+大约差了{0}天。
+It is about {0} hours off.
+大约差了{0}小时。
+It is more than half an hour off.
+差了半个多小时。
+It waits for {0}, for up to a month.
+它会等{0}，最多一个月。
+Last night
+昨晚
+Leave it as it is
+就这样吧
+Let it rest
+先放着
+Most look in around {0}.
+大多数人在{0}左右来。
+Nek.uno can't write anything down. Delete a few things, then open it again, or what happens now will be forgotten.
+Nek.uno现在什么都存不下来。请删掉一些东西再打开，不然现在发生的事会被忘记。
+Nobody has said anything yet. Somebody has to be the first, and everybody who comes later will read it.
+还没有人说过什么。总要有人先开口，后来的人都会读到。
+One line tonight
+今晚一句话
+One line tonight: everybody gets the same question and answers it in one line. It stands on your light until tomorrow night.
+今晚一句话：所有人收到同一个问题，用一句话回答。它会跟着你的光，直到明晚。
+One person heard you:
+有一个人听见你了：
+Said. Whoever looks in tonight can hear it.
+说出去了。今晚来的人都能听见。
+Somebody heard you
+有人听见你了
+Somebody who feels it too can tell you so with one tap.
+有同感的人，点一下就能告诉你。
+That is half a hello already.
+这已经算半个招呼了。
+The clock of this {0} is wrong.
+这台{0}的时钟不对。
+The first page is there at once, also on a slow phone, and your first answer counts before the rest has arrived.
+第一页马上就出来，慢手机也一样；其余部分还没到，你的第一个回答就已经算数了。
+This {0} has no room left.
+这台{0}没有空间了。
+Two nights ago
+前晚
+Whoever sees your light can read it, until tomorrow night.
+看得到你的光的人都能读到，直到明晚。
+Write back
+回信
+You and {0} heard each other.
+你和{0}互相听见了。
+You said {0}
+你{0}说的
+You see when a letter has arrived, and on which day it was written. Letters wait for a month now, and go out again when a connection broke.
+信送到了会告诉你，也看得到是哪天写的。信现在会等一个月，连接断了也会重新寄出。
+Your line
+你的一句话
+Your line tonight reached a person.
+你今晚的那句话，有人读到了。
+Yours is the first. Everybody who comes later will read it.
+你是第一个。后来的人都会读到。
+both ways
+互相
+last night
+昨晚
+tonight
+今晚
+two nights ago
+前晚
+question say share status feeling lonely heard write diary
+问题 说 分享 状态 心情 孤独 听见 写 日记 一句话
+{0} Others may not see you until it is right.
+{0}在它调准之前，别人可能看不到你。
+{0} heard you.
+{0}听见你了。
+{0} people heard you:
+有{0}个人听见你了：
+{0} people said something tonight
+今晚有{0}个人说了话
+{0} said hello {1}.
+{0}{1}跟你打了招呼。
+{0} wrote {1}, and it is your turn.
+{0}{1}写了信，现在轮到你了。
+What the others said
+别人说了什么
+What does it make you think of?
+它让你想到什么？
+What was the best minute of today?
+今天最好的一分钟是什么？
+What can you see from where you are sitting?
+从你坐的地方能看到什么？
+What did you eat today, and who with?
+今天吃了什么，和谁一起？
+Which sound belongs to your evening?
+你的夜晚有什么声音？
+What did you almost say today, and didn't?
+今天差点说出口、最后没说的是什么？
+What are you looking forward to, even a little?
+有什么让你有点期待，哪怕只有一点点？
+What would you cook for somebody who had a bad day?
+有人过了糟糕的一天，你会给TA做什么吃？
+What is in your pocket or your bag right now?
+你口袋里或包里现在有什么？
+Who did you last laugh with, and about what?
+上次和谁一起笑，笑什么？
+What did you learn embarrassingly late?
+有什么事，你很晚才学会，说起来都不好意思？
+Which song belongs to tonight?
+今晚适合哪首歌？
+What do you do when you can't sleep?
+睡不着的时候你会做什么？
+Which small thing annoys you more than it should?
+什么小事让你烦得不成比例？
+Which smell takes you straight back to being a child?
+什么气味一下子把你带回小时候？
+What would you do with one extra hour tonight?
+今晚多出一个小时，你会做什么？
+What was the last thing you repaired?
+你上次修好的是什么？
+What did somebody say to you that you still carry around?
+别人说过的哪句话，你到现在还带在身上？
+What are you putting off right now?
+你现在在拖着什么事不做？
+What was the weather like inside you today?
+今天你心里是什么天气？
+Which place in your city would you show a stranger?
+你会带陌生人去看你城市里的哪个地方？
+What do you know a lot about that nobody ever asks?
+什么事你懂很多，却从来没人问？
+What made you smile this week for no good reason?
+这周有什么让你莫名其妙地笑了？
+What would your neighbours say about you?
+邻居会怎么说你？
+What is the kindest thing a stranger ever did for you?
+陌生人为你做过的最善良的事是什么？
+What did you want to become when you were seven?
+七岁的时候你想成为什么？
+What do you miss that you would never admit?
+你怀念什么，却绝不会承认？
+Which word do you like the sound of?
+你喜欢哪个词的声音？
+What is your most useless talent?
+你最没用的才能是什么？
+What do you always buy and never use?
+什么东西你总是买，却从来不用？
+What would you like to be asked more often?
+你希望别人更常问你什么？
+What did you do today for the first time in ages?
+今天做了什么很久没做的事？
+Which film could you watch again tonight?
+今晚你愿意重看哪部电影？
+What is on your table at this moment?
+此刻你桌上有什么？
+What is better alone?
+什么事一个人更好？
+What is better with somebody else?
+什么事有人一起更好？
+What is the last photo you took?
+你最近拍的一张照片是什么？
+Which advice do you give and never follow?
+你常给别人什么建议，自己却从不照做？
+What does a perfect Sunday smell like?
+完美的星期天是什么味道？
+What are you a little proud of today?
+今天有什么让你有点骄傲？
+Which thing would you carry out of a fire, once everybody is safe?
+着火了，人都安全了，你会带走哪样东西？
+What did you believe for far too long?
+有什么事，你信了太久才发现不是真的？
+What is the longest walk you ever took?
+你走过最长的一段路是哪一次？
+What would you write to whoever lives here in a hundred years?
+你会给一百年后住在这里的人写什么？
+What keeps you company when nobody is there?
+没有人在的时候，什么陪着你？
+Which animal did you meet last?
+你最近遇见的动物是什么？
+What did you lose that still turns up in your thoughts?
+你弄丢过什么，到现在还会想起？
+What have you been meaning to try?
+有什么事你一直想试试？
+What is good about the place where you live?
+你住的地方有什么好？
+What do you say to yourself when things go wrong?
+事情不顺的时候，你对自己说什么？
+Which meal tastes of home?
+哪道菜有家的味道？
+What was the last message you were glad to get?
+最近哪条消息让你收到时很高兴？
+What do people get wrong about you?
+别人对你有什么误会？
+What did today teach you, if anything?
+今天教会了你什么，如果有的话？
+When did you last dance, and where?
+你上次跳舞是什么时候，在哪里？
+What is the oldest thing you own?
+你拥有的最旧的东西是什么？
+Which season are you?
+你是哪个季节？
+What do you do in the first five minutes of a day?
+每天的头五分钟你做什么？
+What would you like to hear before you fall asleep?
+入睡前你想听到什么？
+What is the bravest thing you did this year?
+今年你做过最勇敢的事是什么？
+What is your favourite kind of silence?
+你最喜欢哪一种安静？
+Heard by {0}.
+听见你的有：{0}。
+{0} more
+另外{0}个人
+People can be searched by any city, with the distance around it, or by country.
+可以按任何城市（以及周围多远）或国家来找人。
+Don't show me their lines
+不再显示TA的每晚一句
+You won't see lines from {0} any more.
+你不会再看到{0}说的话了。

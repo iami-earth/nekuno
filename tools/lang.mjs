@@ -79,7 +79,7 @@ export function translate(src, file, say) {
 }
 
 /* ---------- the whole source ---------- */
-const files = () => { const o = []; for (const d of ['src', 'src/ui']) for (const f of fs.readdirSync(root + d).sort()) if (/\.jsx?$/.test(f) && !/^(lang|crypto|bytes|gossip|ratchet|board|rtc|db|veil|phrase)\.js$/.test(f)) o.push(d + '/' + f); return o; };
+const files = () => { const o = []; for (const d of ['src', 'src/ui']) for (const f of fs.readdirSync(root + d).sort()) if (/\.jsx?$/.test(f) && !/^(lang|which|shell|crypto|bytes|gossip|ratchet|board|rtc|db|veil|phrase)\.js$/.test(f)) o.push(d + '/' + f); return o; };
 const own = () => { const o = new Set(); for (const c of LANGS.slice(1)) for (const k of read(c).keys()) if (/^[\w-]+\.jsx?: /.test(k)) o.add(k); return o; };
 export function scan() { const at = new Map(), all = [], where = new Map(), two = own(); const say = f => t => { const o = path.basename(f) + ': ' + t; if (two.has(o)) t = o; if (!at.has(t)) { at.set(t, all.length); all.push(t); where.set(t, []); } const w = where.get(t); if (!w.includes(f)) w.push(f); return at.get(t); }; for (const f of files()) translate(fs.readFileSync(root + f, 'utf8'), f, say(f)); return { at, all, where, say }; }
 export function read(code) { const m = new Map(), l = lines(`lang/${code}.txt`); for (let i = 0; i < l.length; i++) { if (!l[i] || l[i].startsWith('#')) continue; m.set(unesc(l[i]), unesc(l[i + 1] || '')); i++; } return m; }
@@ -92,10 +92,12 @@ const own1 = x => x.replace(/^[\w-]+\.jsx?: /, ''), pick = (m, x) => m.get(x) ||
 
 /* ---------- into the page ---------- */
 const small = s => Buffer.from(deflateSync(Buffer.from(s), { level: 9 })).toString('base64');
-export function lang() {
+// apart: where the tables go if they shouldn't be inside the script (the web page keeps each language in a block of its own).
+export function lang(apart) {
   const S = scan(), D = data(), packs = {}; for (const c of LANGS.slice(1)) { const m = read(c); packs[c] = { t: S.all.map(x => pick(m, x) || 0), q: D.q.map((x, i) => m.get(nth(i) + x) || m.get(x) || 0), f: D.f.map(x => m.get(x) || 0), c: D.c.map(x => m.get('city: ' + x) || 0), w: D.w.map(x => m.get('draw: ' + x) || 0) }; }
+  const P = Object.fromEntries(Object.entries(packs).map(([c, p]) => [c, small(JSON.stringify(p))])); if (apart) Object.assign(apart, P);
   return { name: 'lang', setup(b) {
-    b.onLoad({ filter: /src[\\/]lang\.js$/ }, a => ({ resolveDir: root + 'src', loader: 'js', contents: fs.readFileSync(a.path, 'utf8').replace(/\/\* tables \*\/.*\/\* end \*\//s, () => `const EN = ${JSON.stringify(S.all.map(t => t.replace(/^[\w-]+\.jsx?: /, '')))}, PACK = ${JSON.stringify(Object.fromEntries(Object.entries(packs).map(([c, p]) => [c, small(JSON.stringify(p))])))};`) }));
+    b.onLoad({ filter: /src[\\/]lang\.js$/ }, a => ({ resolveDir: root + 'src', loader: 'js', contents: fs.readFileSync(a.path, 'utf8').replace(/\/\* tables \*\/.*\/\* end \*\//s, () => `const EN = ${JSON.stringify(S.all.map(t => t.replace(/^[\w-]+\.jsx?: /, '')))}, PACK = ${apart ? '{}' : JSON.stringify(P)};`) }));
     b.onLoad({ filter: /src[\\/](ui[\\/])?[\w-]+\.jsx?$/ }, a => { const f = path.relative(root, a.path).replace(/\\/g, '/'); if (!files().includes(f)) return; const r = translate(fs.readFileSync(a.path, 'utf8'), f, S.say(f)); return { loader: f.endsWith('x') ? 'jsx' : 'js', resolveDir: path.dirname(a.path), contents: (r.used.length ? `import { ${r.used.join(', ')} } from '${f.startsWith('src/ui/') ? '../' : './'}lang.js';` : '') + r.code }; });
   } };
 }

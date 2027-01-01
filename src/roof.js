@@ -1,11 +1,11 @@
 // The roof: wishes as sky lanterns, and a New Year that arrives once an hour.
-import * as K from './core.js'; import { E } from './core.js'; import { cat, te, hex, unhex } from './bytes.js'; import { H, sign, verify } from './crypto.js'; import { unpack, tidy } from './light.js'; import { cut } from './album.js'; import { LINK } from './shelf.js';
+import * as K from './core.js'; import { E } from './core.js'; import { cat, te, hex, unhex } from './bytes.js'; import { H, sign, verify } from './crypto.js'; import { unpack, tidy } from './light.js'; import { cut } from './album.js'; import { LINK, unlink } from './shelf.js';
 const S = K.S, DAY = 864e5, HOUR = 36e5, KEEP = 3; export const WISH = 90;
 /* ---------- wishes ---------- */
 // One wish per person and day, signed, on a board everybody can read, gone after three days. A little work goes into each, so nobody floods the sky.
 export const wishes = new Map(); const dayOf = t => Math.floor(t / DAY), name = d => 'wishes:' + d, body = (id, x, at) => H('wish', id, x, String(at)), hard = (id, x, at, n) => { const h = H('wish-work', id, x, String(at), String(n)); return h[0] === 0 && h[1] < 16; };
 export const mine = () => { const w = S.wish; return w && Date.now() - w.at < DAY ? w : null; };
-export async function wish(x) { x = cut(tidy(x, 900), WISH).replace(LINK, '…'); if (!x) return; const at = Date.now(), id = K.myId(); let n = 0; for (let i = 0; !hard(id, x, at, n); n++) if (++i % 400 === 0) await new Promise(f => setTimeout(f)); S.wish = { x, at, n, l: K.myLight(), s: sign(body(id, x, at), K.forTests()) }; K.persist('wish'); post(); K.dew(3); K.bump(); }
+export async function wish(x) { x = cut(unlink(tidy(x, 900)), WISH); if (!x) return; const at = Date.now(), id = K.myId(); let n = 0; for (let i = 0; !hard(id, x, at, n); n++) if (++i % 400 === 0) await new Promise(f => setTimeout(f)); S.wish = { x, at, n, l: K.myLight(), s: sign(body(id, x, at), K.forTests()) }; K.persist('wish'); post(); K.dew(3); K.bump(); }
 export const unwish = () => { S.wish = null; K.persist('wish'); K.bump(); };
 export const carried = () => mine() && { l: S.wish.l, x: S.wish.x, at: S.wish.at, n: S.wish.n, s: S.wish.s };
 let posted = 0; const post = () => { const w = carried(); if (!w) return; posted = Date.now(); K.pin('wish', name(dayOf(w.at)), w, KEEP); K.gossip().live({ t: 'wish', w }); };

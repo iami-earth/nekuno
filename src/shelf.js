@@ -26,4 +26,6 @@ export const spot = { open: (sk, names = ['all']) => ({ id: 'open', sk: secretFr
 /* ---------- a wary look at strangers ---------- */
 // Lights that arrive from open boards are nobody's friends. Web addresses and lines that many "people" share word for word are how advertising looks.
 export const LINK = /https?:|www\.|\bt\.me\b|\b[a-z0-9-]{2,}\.(?:com|net|org|io|me|ru|cn|top|xyz|club|site|online|link|shop|app|co|info|biz|vip|cc|live|store)\b/i;
+// A text without its addresses. What is left must pass LINK itself, or phones that read it throw the whole text away.
+export const unlink = t => { let o = String(t).replace(/(?:https?:\/\/|www\.|t\.me\/)[\w\-.~:/?#@!$&'()*+,;=%]*|(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[\w\-.~/?#=&%]*)?/gi, x => LINK.test(x) ? '…' : x); for (let n = 0; LINK.test(o) && n < 20; n++) o = o.replace(LINK, '…'); return o; };
 export function wary(limit = 3) { const lines = new Map(); return u => { const t = [u.line || '', ...(u.prompts || []).map(x => x[1]), ...(u.plans || []).map(x => x[1])].join(' '); if (LINK.test(t) || LINK.test(u.name)) return false; const k = (u.line || '').toLowerCase().replace(/[^\p{L}]/gu, ''); if (k.length < 24) return true; const s = lines.get(k) || new Set(); if (s.size >= limit && !s.has(u.id)) return false; s.add(u.id); if (lines.size > 6000) lines.clear(); lines.set(k, s); return true; }; }

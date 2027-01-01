@@ -22,16 +22,21 @@ function take(e, fresh = true) {
   if (notes.has(e.id)) return ''; e.till = e.till || until(e); if (e.till <= now()) return 'expired'; if (e.kind === SHELF) { const o = byPlace.get(place(e)); if (o) { if (!older(o, e)) return 'a newer one is here'; drop(o); } }
   put(e); if (fresh) write(e); if (bytes > MAX) for (const o of notes.values()) { if (bytes < MAX * .95) break; drop(o); } return '';
 }
-const write = e => { lines++; if (out) out.write(JSON.stringify(e) + '\n'); };
-function tidy() { const t = now(); for (const e of [...notes.values()]) if (e.till <= t) drop(e); if (lines > notes.size * 2 + 500) { const f = STORE + '.new'; fs.writeFileSync(f, [...notes.values()].map(e => JSON.stringify(e) + '\n').join(''), { mode: 0o600 }); fs.renameSync(f, STORE); if (out) out.end(); out = fs.createWriteStream(STORE, { flags: 'a', mode: 0o600 }); lines = notes.size; } }
+const write = e => { lines++; if (out) out.write(JSON.stringify(e) + '\n'); else behind = true; };
+// A full disk is no reason to stop: the board goes on from memory and tries to write again every minute.
+let behind = false; const pen = () => { const o = out = fs.createWriteStream(STORE, { flags: 'a', mode: 0o600 }); o.on('error', e => { if (out !== o) return; console.error('the notes are not being written:', e.code || e.message); out = null; behind = true; setTimeout(() => { tidy(); if (!out) pen(); }, +env.TIDY || 60000); }); };
+function tidy() {
+  const t = now(); for (const e of [...notes.values()]) if (e.till <= t) drop(e); if (!behind && lines <= notes.size * 2 + 500) return; const f = STORE + '.new';
+  try { fs.writeFileSync(f, [...notes.values()].map(e => JSON.stringify(e) + '\n').join(''), { mode: 0o600 }); fs.renameSync(f, STORE); const o = out; pen(); if (o) o.end(); lines = notes.size; behind = false; } catch (e) { console.error('the notes could not be tidied:', e.code || e.message); try { fs.unlinkSync(f); } catch { } }
+}
 if (fs.existsSync(STORE)) for (const l of fs.readFileSync(STORE, 'utf8').split('\n')) if (l) try { take(JSON.parse(l), false); lines++; } catch { }
-out = fs.createWriteStream(STORE, { flags: 'a', mode: 0o600 }); tidy(); setInterval(tidy, 600000);
+pen(); tidy(); setInterval(tidy, +env.TIDY || 600000);
 
 /* ----- the bell ----- */
 // Web Push (RFC 8030, 8292) without a payload. The key pair is made on the first start and stays in the folder of the notes.
 const PUSH = /^https:\/\/(fcm\.googleapis\.com|jmt17\.google\.com|updates\.push\.services\.mozilla\.com|[\w-]+\.push\.apple\.com|[\w.-]+\.notify\.windows\.com)\//, TEST = env.PUSHTEST || '', BELLS = path.join(path.dirname(STORE), path.basename(STORE, '.jsonl') + '.bells.json'), KEYS = path.join(path.dirname(STORE), path.basename(STORE, '.jsonl') + '.key.json');
 const u64 = b => Buffer.from(b).toString('base64url'), rings = env.RING !== '0', bells = new Map(), atBox = new Map(); let pushKey = null, pushPub = '', bellT = null; const passes = new Map();
-if (rings) { try { pushKey = crypto.createPrivateKey({ key: JSON.parse(fs.readFileSync(KEYS, 'utf8')), format: 'jwk' }); } catch { const k = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); pushKey = k.privateKey; fs.writeFileSync(KEYS, JSON.stringify(pushKey.export({ format: 'jwk' })), { mode: 0o600 }); } const j = pushKey.export({ format: 'jwk' }); pushPub = u64(Buffer.concat([Buffer.of(4), Buffer.from(j.x, 'base64url'), Buffer.from(j.y, 'base64url')])); try { for (const b of JSON.parse(fs.readFileSync(BELLS, 'utf8'))) hangBell(b); } catch { } }
+if (rings) { try { pushKey = crypto.createPrivateKey({ key: JSON.parse(fs.readFileSync(KEYS, 'utf8')), format: 'jwk' }); } catch { const k = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); pushKey = k.privateKey; try { fs.writeFileSync(KEYS, JSON.stringify(pushKey.export({ format: 'jwk' })), { mode: 0o600 }); } catch (e) { console.error('the key of the bell could not be kept:', e.code); } } const j = pushKey.export({ format: 'jwk' }); pushPub = u64(Buffer.concat([Buffer.of(4), Buffer.from(j.x, 'base64url'), Buffer.from(j.y, 'base64url')])); try { for (const b of JSON.parse(fs.readFileSync(BELLS, 'utf8'))) hangBell(b); } catch { } }
 function hangBell(b) { cutBell(b.e); if (!b.x.length || b.till <= now()) return; bells.set(b.e, b); for (const x of b.x) into(atBox, x, b); }
 function cutBell(e) { const b = bells.get(e); if (!b) return; bells.delete(e); for (const x of b.x) from(atBox, x, b); }
 function keepBells() { clearTimeout(bellT); bellT = setTimeout(() => { for (const b of [...bells.values()]) if (b.till <= now()) cutBell(b.e); fs.writeFile(BELLS + '.new', JSON.stringify([...bells.values()].map(({ e, x, till }) => ({ e, x, till }))), { mode: 0o600 }, err => { if (!err) fs.rename(BELLS + '.new', BELLS, () => { }); }); }, 1500); }
@@ -68,8 +73,9 @@ function check(e) {
 const web = http.createServer((q, r) => { const info = /nostr\+json/.test(q.headers.accept || ''); r.writeHead(200, { 'content-type': info ? 'application/nostr+json' : 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' }); r.end(info ? JSON.stringify({ name: 'Nek.uno notice board', description: 'Sealed notes for Nek.uno. Nobody here can read them.', supported_nips: [1, 9, 11, 40], software: 'https://github.com/iami-earth/nekuno' }) : `A notice board for Nek.uno. ${notes.size} sealed notes, ${wss.clients.size} listening. Nobody here can read them.\n`); });
 const wss = new WebSocketServer({ server: web, maxPayload: BIG }), homes = new Map(); // how many come from one address, only in memory: a whole club can share one
 wss.on('connection', (s, q) => {
+  s.on('error', () => { }); // before anything else: a broken frame from somebody who is being sent away must not stop the board
   const home = String(q.headers['x-real-ip'] || q.socket.remoteAddress), n = (homes.get(home) || 0) + 1; if (n > 400 || wss.clients.size > 4000) return s.close(1013, 'full'); homes.set(home, n); s.asks = new Map(); s.awake = true; s.slow = /[?&]ear=1/.test(q.url || ''); s.tick = 0; /* a sleeping phone that only listens for its bell */ let room = 600, last = Date.now(); const cost = c => { const t = Date.now(); room = Math.min(600, room + (t - last) * .04); last = t; return (room -= c) > 0; };
-  s.on('pong', () => { s.awake = true; }); s.on('error', () => { }); s.on('close', () => { for (const id of [...s.asks.keys()]) hush(s, id); const k = homes.get(home) - 1; k > 0 ? homes.set(home, k) : homes.delete(home); });
+  s.on('pong', () => { s.awake = true; }); s.on('close', () => { for (const id of [...s.asks.keys()]) hush(s, id); const k = homes.get(home) - 1; k > 0 ? homes.set(home, k) : homes.delete(home); });
   s.on('message', d => {
     s.awake = true; let m; try { m = JSON.parse(d); } catch { return; } if (!Array.isArray(m)) return;
     if (m[0] === 'EVENT') { const e = m[1], id = e && e.id; if (!cost(1 + d.length / 16384)) return say(s, ['OK', id, false, 'rate-limited: slow down']); const no = check(e); if (no) return say(s, ['OK', id, false, no]); const note = strip(e), had = notes.has(id), why = e.kind === LIVE ? '' : take(note); say(s, ['OK', id, !why, why && 'duplicate: ' + why]); if (!why && !had && e.kind !== GONE) { spread(note); if (rings && e.kind === KEPT && tag(e, 's') !== '1') ringFor(note); } }
@@ -78,4 +84,4 @@ wss.on('connection', (s, q) => {
   });
 });
 setInterval(() => { for (const s of wss.clients) { if (s.slow && ++s.tick % 8) continue; if (!s.awake) { s.terminate(); continue; } s.awake = false; s.ping(); } }, 30000);
-web.listen(PORT, HOST, () => console.log(`board on ${HOST}:${PORT}, ${notes.size} notes`)); for (const k of ['SIGTERM', 'SIGINT']) process.on(k, () => { out.end(() => process.exit(0)); setTimeout(() => process.exit(0), 1500); });
+web.listen(PORT, HOST, () => console.log(`board on ${HOST}:${PORT}, ${notes.size} notes`)); for (const k of ['SIGTERM', 'SIGINT']) process.on(k, () => { if (out) out.end(() => process.exit(0)); setTimeout(() => process.exit(0), 1500); });

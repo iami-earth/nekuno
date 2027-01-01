@@ -22,7 +22,7 @@ export function packQuestion(q, sk, pk) { const a = q.a.map(x => tidy(x, 60)), t
 export function checkQuestion(q) { if (!q || typeof q.t !== 'string' || !Array.isArray(q.a) || q.a.length < 2 || q.a.length > 4 || q.t.length > 200) return null; if (!verify(q.s, H('q', q.t, ...q.a, String(q.at)), q.by)) return null; return { t: tidy(q.t, 140), a: q.a.map(x => tidy(x, 60)), by: q.by, at: q.at, s: q.s, h: questionHash(q.t, q.a) }; }
 
 // Housekeeping between two phones: keys, hearts, a secret yes. It travels like any letter, and no phone rings for it, or a ring would give a secret yes away.
-const SILENT = new Set(['v', 'vk', 'lk', 're', 'lo', 'ghost']);
+const SILENT = new Set(['v', 'vk', 'ak', 'lk', 're', 'lo', 'ghost', 'nod']);
 export class Gossip {
   // hooks: vecOf(light) -> Float array describing a person; similarity uses dot products of these.
   constructor({ sk, pk, hooks = {}, now = () => Date.now(), version = 1 }) {
@@ -72,7 +72,8 @@ export class Gossip {
 
   /* ----- mail: sealed letters, carried by whoever passes ----- */
   week() { return Math.floor(this.mins() / WEEK); }
-  myTags() { const w = this.week(); return [w - 2, w - 1, w, w + 1].map(x => mailTag(this.pk, x)); }
+  // A letter waits on the boards for a month, so somebody who stays away for four weeks still finds it.
+  myTags() { const w = this.week(); return [w - 5, w - 4, w - 3, w - 2, w - 1, w, w + 1].map(x => mailTag(this.pk, x)); }
   // Tags for the coming weeks too: a phone that isn't opened for a while still knows its own letters.
   tagsAhead(n = 8) { const w = this.week(); return Array.from({ length: n + 3 }, (_, i) => mailTag(this.pk, w - 2 + i)); }
   compose(toId, obj) { const to = unhex(toId), L = this.lights.get(toId), k = this.locks && L && L.u.ver > 6 ? this.locks.to(toId, L.u.key) : null, box = k ? sealFresh(this.sk, to, k, { ...obj, rk: this.locks.mine(toId) }) : seal(this.sk, to, obj), e = { to: mailTag(to, this.week()), x: this.mins() + MAIL_TTL, b: box }; const id = this.envId(e), all = SILENT.has(obj.t) ? { ...e, q: 1 } : e; this.mail.set(id, { ...all, own: true, by: this.id, at: this.mins() }); this.relay({ k: 'ml', e: [e] }); this.emit('envelope', id, all); return { id, e }; }

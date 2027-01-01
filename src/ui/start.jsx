@@ -21,6 +21,7 @@ export function Start({ done }) {
   const come = S.gift && S.gift.duet; if (come && come !== d0 && !S.flags.minor) { setD0(come); setStep('duet'); } /* a dare or a reply that arrives while this page is open */
   useGuard(() => { if (step === 'left') { setStep('ten'); return true; } if (step === 'who') { setStep(res ? 'left' : 'ten'); return true; } return false; });
   useEffect(() => () => snd.night(false), []);
+  const half = !!S.flags.minor || K.SIX.some(q => S.me.ans[q]); useEffect(() => { try { half ? localStorage.setItem('nekuno-half', '1') : localStorage.removeItem('nekuno-half'); } catch { } }, [half]); // next time the page won't begin with a question that is already answered (shell.js)
   if (step === 'minor') return <div class="page full"><div class="col mid" style="padding-top:90px;gap:18px"><Potoo mood="sleepy" size={150} /><h2>Come back when you're 18.</h2><p class="dim">Nek.uno is for adults. If you're lonely right now, that's real and it matters: tell someone you trust tonight.</p></div></div>;
   if (step === 'omen' && S.gift && S.gift.omen) return <Half o={S.gift.omen} fresh keep={() => { S.gift = null; setStep('ten'); }} />;
   if (step === 'duet') return <Duet key={K.duetKey(d0)} d={d0} fresh keep={() => { S.gift = null; setStep('who'); }} />;
