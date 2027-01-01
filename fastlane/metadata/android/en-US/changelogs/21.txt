@@ -1,0 +1,5 @@
+Nek.uno 10.0:
+* The rooftop carousel: one ride for everybody who is online, with quick questions, a brass ring and mind reading.
+* A banner says who is online. One tap, and you are up there with them.
+* Everybody stands on the People page from the start, with photo, gender, and when they were last here.
+* Whom somebody likes only shows where it is mutual.

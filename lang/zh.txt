@@ -12610,6 +12610,442 @@ Don't show me their lines
 不再显示TA的每晚一句
 You won't see lines from {0} any more.
 你不会再看到{0}说的话了。
+Friends
+朋友
+Long talks
+长聊
+Going places
+一起出门
+Online now
+在线
+Here within the hour
+一小时内来过
+Here {0} h ago
+{0}小时前来过
+Here yesterday
+昨天来过
+Here {0} days ago
+{0}天前来过
+Not here for a while
+有一阵子没来了
+Rooftop carousel
+屋顶旋转木马
+Everybody who is online, one ride: quick questions, the brass ring, and who said the same as you.
+所有在线的人，同坐一圈：快问快答、抓铜环，看看谁和你说得一样。
+The slow carousel
+慢慢转的旋转木马
+Who of us would survive longest on a desert island?
+我们当中，谁在荒岛上能活得最久？
+Who of us laughs first at their own jokes?
+我们当中，谁讲笑话会先把自己逗笑？
+Who of us has the most tabs open right now?
+我们当中，谁现在开着最多的网页？
+Who of us would talk to a ghost instead of running away?
+我们当中，谁见了鬼不跑，反而上去聊天？
+Who of us is always late, but brings cake?
+我们当中，谁总是迟到，但会带蛋糕？
+Who of us has already planned the next three meals?
+我们当中，谁已经想好了接下来三顿吃什么？
+Who of us would adopt the ugliest dog in the shelter?
+我们当中，谁会领养收容所里最丑的那只狗？
+Who of us sings when nobody is home?
+我们当中，谁一个人在家时会唱歌？
+Who of us could sell sand in a desert?
+我们当中，谁能在沙漠里把沙子卖出去？
+Who of us would get lost in a supermarket?
+我们当中，谁会在超市里迷路？
+Who of us has the strangest search history?
+我们当中，谁的搜索记录最奇怪？
+Which of us would you call at 3 a.m.?
+凌晨三点，你会打给我们当中的谁？
+Who of us cries at adverts?
+我们当中，谁看广告都会哭？
+Which of us would you want next to you on a long flight?
+长途飞行，你想让我们当中的谁坐在你旁边？
+Who of us has a talent nobody here would guess?
+我们当中，谁有一样谁都猜不到的本事？
+Who of us would still eat it after it fell on the floor?
+我们当中，谁会把掉在地上的东西捡起来吃？
+Who of us gives the best hugs?
+我们当中，谁的拥抱最暖？
+Who of us will be famous by accident?
+我们当中，谁会一不小心就出名？
+Who of us would stay calm in a zombie film?
+我们当中，谁在僵尸片里还能保持冷静？
+Who of us sends voice messages of four minutes?
+我们当中，谁会发四分钟的语音？
+Who of us dances first at a wedding?
+我们当中，谁在婚礼上第一个跳舞？
+Who of us owns too many plants?
+我们当中，谁养的植物太多了？
+Who of us would believe a good lie the longest?
+我们当中，谁会把一个好谎话信得最久？
+Who of us is secretly a morning person?
+我们当中，谁其实偷偷喜欢早起？
+Who of us would write the best love letter?
+我们当中，谁写的情书最动人？
+Who of us would leave everything and open a beach bar?
+我们当中，谁会抛下一切去海边开酒吧？
+Who of us says sorry to furniture?
+我们当中，谁会对家具说对不起？
+Who of us would bring a book to a party?
+我们当中，谁会带本书去派对？
+Which of us would you trust with your unlocked phone?
+你敢把解了锁的手机交给我们当中的谁？
+Who of us could live a month without a phone?
+我们当中，谁能一个月不用手机？
+Who of us makes the best first impression?
+我们当中，谁给人的第一印象最好？
+Who of us would be first on the roof when it snows?
+下雪时，我们当中谁会第一个冲上屋顶？
+Who of us needs a holiday the most?
+我们当中，谁最需要放个假？
+Who of us has the best stories and never tells them?
+我们当中，谁有最精彩的故事却从来不讲？
+Who of us would win a staring contest with Potoo?
+我们当中，谁能在瞪眼比赛里赢过波图？
+Who of us would travel to the past instead of the future?
+我们当中，谁会选择回到过去，而不是去未来？
+Your day so far
+你今天过得怎么样
+Your love life as a weather report
+把你的感情生活说成天气预报
+The film everybody must see
+人人都该看的那部电影
+How you wake up
+你起床的样子
+Your perfect Sunday
+你的完美星期天
+What is in your bag
+你包里有什么
+Your superpower
+你的超能力
+Your kitchen at midnight
+半夜的你家厨房
+You at a party
+派对上的你
+Your childhood
+你的童年
+The next ten years
+接下来的十年
+The house of your dreams
+你梦想中的房子
+Your worst date
+你最糟的一次约会
+Your holidays, honestly
+你的假期，说实话
+Why you were late
+你为什么迟到
+Your hidden talent
+你的隐藏本领
+The best meal of your life
+你这辈子吃过最好的一顿
+How to win your heart
+怎样赢得你的心
+Your Monday
+你的星期一
+What your phone thinks of you
+你的手机怎么看你
+A secret, in code
+一个秘密，用暗号说
+Your last message to a friend
+你发给朋友的上一条消息
+You before coffee
+喝咖啡之前的你
+What you would take to the moon
+你会带什么去月球
+{0} is calling everybody up to the rooftop. Come and play?
+{0}在叫大家上屋顶。来一起玩吗？
+The rooftop carousel is turning
+屋顶旋转木马转起来了
+{0} is up there and would like company.
+{0}在上面，想有人陪。
+The rooftop carousel
+屋顶旋转木马
+play together online now who is here game quiz party ring crown friends live
+一起玩 在线 现在 谁在 游戏 问答 派对 铜环 皇冠 朋友 实时 旋转木马 屋顶
+It turns from the first one on
+有一个人就会转
+Online now, connected directly
+在线，直接相连
+{0}. Letters will wait.
+{0}。信会等着。
+Letters will wait.
+信会等着。
+You don't see photos of {0} any more.
+你不会再看到{0}的照片了。
+Don't show me their photos
+不想看这个人的照片
+{0} is up there right now.
+{0}现在就在上面。
+{0} and {1} are up there right now.
+{0}和{1}现在就在上面。
+Somebody is up there right now.
+现在有人在上面。
+{0} people are up there right now.
+现在有{0}个人在上面。
+One person is online and could come up.
+有一个人在线，可能会上来。
+{0} people are online and could come up.
+有{0}个人在线，可能会上来。
+Quick rounds with everybody who is online. Until somebody comes, the residents ride with you.
+和所有在线的人玩几轮快的。还没人来时，住客们陪你坐。
+Everybody answers. Who says the same?
+大家都来回答。谁和你说得一样？
+Grab the brass ring.
+抓住铜环。
+Point at somebody.
+指一个人。
+Say it in three pictures.
+用三个图说出来。
+Which one do you like best?
+你最喜欢哪一个？
+That was the ride.
+这一圈结束了。
+Waiting for the others
+在等其他人
+Everybody is guessing what you say here.
+大家都在猜你会怎么说。
+What would {0} say?
+{0}会怎么说？
+Everybody answers.
+大家都来回答。
+{0} didn't say.
+{0}没有回答。
+{0} knows you.
+{0}很懂你。
+{0} know you.
+{0}都很懂你。
+Nobody saw that coming.
+谁都没想到。
+You read {0} well.
+你把{0}看得很准。
+{0} is full of surprises.
+{0}总是让人意外。
+You let that one go by.
+这一题你放过了。
+Nobody else said that. Somebody has to.
+没有别人这么说。总得有人说。
+You and {0} said the same.
+你和{0}说得一样。
+All of you said the same. Suspicious.
+你们说得全都一样。可疑。
+You said the same as {0}.
+你和{0}说得一样。
+Nobody pointed at anybody.
+谁都没有指谁。
+A tie between {0}.
+平手：{0}。
+It is you. Wear it with pride.
+是你。骄傲地戴上吧。
+{0} gets the crown.
+皇冠归{0}。
+missed
+没抓到
+{0} ms
+{0}毫秒
+It swings by three times. Tap when it is inside the circle.
+它会荡过来三次。进圈的时候点一下。
+Grab!
+抓！
+Perfect!
+完美！
+Very close!
+非常接近！
+Caught it.
+抓到了。
+Missed.
+没抓到。
+The ring is yours.
+铜环是你的了。
+{0} has the ring.
+铜环在{0}手里。
+It got away from everybody.
+谁都没抓到。
+Now the others.
+现在轮到别人。
+Yours
+你的
+You came in the middle of this one. The next round is yours.
+你是中途来的。下一轮就有你了。
+They like yours best.
+大家最喜欢你的。
+{0} said it best.
+说得最好的是{0}。
+Round {0} of {1}
+第{0}轮，共{1}轮
+Everybody has answered.
+大家都回答了。
+{0} of {1} have answered.
+{1}人中已有{0}人回答。
+Residents ride with you until somebody comes.
+还没人来时，住客们陪你坐。
+{0} of you on board.
+你们有{0}个人在上面。
+You came in number {0}, with {1} points.
+你排第{0}，得了{1}分。
+Talk, just you two
+单独聊聊
+We rode the carousel together and said the same {0} of {1} times.
+我们一起坐了旋转木马，{1}次里有{0}次说得一样。
+Write a letter
+写封信
+Say hello
+打个招呼
+The next ride begins in {0}.
+下一圈{0}秒后开始。
+Everybody who has Nek.uno open can hear it now.
+现在开着 Nek.uno 的人都能听见。
+Call everybody up
+叫大家上来
+Come up to the rooftop carousel! Quick rounds, and it tells us how alike we are: {0}?go=ride
+来坐屋顶旋转木马吧！几轮快问快答，还能看出我们有多像：{0}?go=ride
+Bring a friend
+叫个朋友来
+Laughing
+大笑
+Heart
+爱心
+Wow
+哇
+Clapping
+鼓掌
+Fire
+火
+Handshake
+握手
+{0} is on the rooftop carousel!
+{0}在屋顶旋转木马上！
+Come up and play together.
+上来一起玩吧。
+Hey, {0} and {1} are up here right now!
+嘿，{0}和{1}现在就在上面！
+Come in and play together!
+快来一起玩！
+Hey, {0}, {1} and {2} are up here!
+嘿，{0}、{1}和{2}都在上面！
+Hey, {0}, {1} and {2} more are up here!
+嘿，{0}、{1}和另外{2}个人都在上面！
+Hey, {0} people are up here right now!
+嘿，现在有{0}个人在上面！
+{0} is online right now, like you.
+{0}现在也在线。
+Play a round together?
+一起玩一轮吗？
+{0} and {1} are online right now.
+{0}和{1}现在在线。
+Hey, {0}, {1} and {2} are right here now!
+嘿，{0}、{1}和{2}现在都在！
+Hey, {0}, {1} and {2} more are right here now!
+嘿，{0}、{1}和另外{2}个人现在都在！
+You rode the carousel with {0}, and said the same {1} of {2} times.
+你和{0}一起坐了旋转木马，{2}次里有{1}次说得一样。
+Only shown to somebody when it is mutual: you would look at them, and they at you. Nobody else sees it here. It does travel inside your light, so a rebuilt app could read it.
+只有在双向的时候才会显示：你会看对方，对方也会看你。别人在这里都看不到。不过它在你的光里，改造过的应用可以读到。
+The tune of {0}
+{0}的旋律
+Show the photos of {0} again
+重新显示{0}的照片
+Another gender
+其他性别
+With a photo
+有照片
+Any time
+不限
+Last 24 hours
+最近24小时
+Best for you
+最适合你
+Here last
+最近来过
+Somebody is online, and their light is on its way to you.
+有人在线，那个人的光正在来你这里的路上。
+Nobody else is online right now.
+现在没有别人在线。
+{0} is online.
+{0}在线。
+{0} people are online.
+有{0}个人在线。
+Play together
+一起玩
+Online now ({0})
+在线（{0}）
+Last 24 hours ({0})
+最近24小时（{0}）
+This week ({0})
+这一周（{0}）
+Near me ({0})
+在我附近（{0}）
+Near me
+在我附近
+Your {0} can tell you when somebody comes.
+有人来的时候，你的{0}可以告诉你。
+Who was here today?
+今天谁来过？
+Tell me when somebody comes
+有人来时告诉我
+It stands next to your name now.
+已经写在你的名字旁边了。
+People see who they are writing to.
+大家想知道在给谁写信。
+Your name and age are there already. What else may stand next to them?
+你的名字和年龄已经在了。旁边还可以写什么？
+People only see your bug here.
+大家在这里只看得到你的小虫。
+Your photos are for people you write with. Shall everyone who finds you see the first one?
+你的照片只给和你通信的人看。要让每个找到你的人都看到第一张吗？
+Your first photo now stands next to your name.
+你的第一张照片现在就在你的名字旁边。
+Show my first photo
+显示我的第一张照片
+Leave it
+就这样吧
+Likes {0}, and could like you.
+喜欢{0}，也可能喜欢你。
+Last here
+上次来
+They are hoping for
+对方在找
+Love and Light only show where it is mutual. Say in your profile who you are and who you like, and you see where.
+爱情和轻松的关系只有在双向时才会显示。在资料里写上你是谁、喜欢谁，你就能看到。
+Love and Light only show where it is mutual: you would look at them, and they at you.
+爱情和轻松的关系只有在双向时才会显示：你会看对方，对方也会看你。
+Photos have no server either. They come from the owner's phone or a public board, can be kept for people you write with.
+照片也没有服务器。它们来自主人的手机或公告板，也可以只留给和你通信的人看。
+Show when I was last here
+显示我上次来的时间
+Others see whether you are online, and roughly when you were here. Off: your light says you would rather not tell.
+别人能看到你是否在线，以及大概什么时候来过。关闭后：你的光会说你不想透露。
+The banner when others are online
+别人在线时的横幅
+It shows who is here at this moment, and leads to the rooftop carousel
+显示此刻谁在这里，并带你去屋顶旋转木马
+swarm.jsx: women
+女性
+swarm.jsx: men
+男性
+swarm.jsx: non-binary people
+非二元性别的人
+swarm.jsx: people with another word
+其他性别的人
+hotel.jsx: {0} people
+{0}个人
+The rooftop carousel turns from the first one on. Go up, and everybody who is online hears about it.
+屋顶旋转木马有一个人就会转。上去吧，所有在线的人都会知道。
+The rooftop carousel: one ride for everybody who is online. Quick questions, a brass ring to grab, pointing at each other, reading minds, and three pictures that say it all.
+屋顶旋转木马：所有在线的人同坐一圈。快问快答、抓铜环、互相指一指、猜心思，还有三个图说尽一切。
+When others are online, a banner says who. One tap, and you are up there with them.
+有别人在线时，横幅会告诉你是谁。点一下，你就和他们一起在上面了。
+Everybody stands on the People page from the start. Who is online, who was here today, who has a photo: one tap each.
+“人”这一页一开始就能看到所有人。谁在线、谁今天来过、谁有照片：各点一下就行。
+The first photo of a person stands next to their name, with their bug on its corner. Their page begins with photos and their own words.
+每个人的第一张照片就在名字旁边，小虫坐在照片的角上。个人页面从照片和自己的话开始。
+Gender stands next to the name. Whom somebody likes only shows where it is mutual.
+性别写在名字旁边。一个人喜欢谁，只有在双向时才看得到。
+You see when somebody was last here. Yours can be switched off in the settings.
+你能看到别人上次什么时候来过。你自己的可以在设置里关掉。
+You were away for a while, and the carousel went on.
+你离开了一会儿，旋转木马接着转了。
 Tonight's question
 今晚的问题
 One tap builds your profile and sharpens who fits you.
@@ -12622,3 +13058,5 @@ Add a line in your own words (optional)
 用自己的话补一句（可选）
 Optional. Others can read it tonight and tap I hear you.
 可选。别人今晚可以读到，并点一下“我听见了”。
+Tonight's question is a real one now: one tap builds your profile, and a line in your own words is up to you.
+今晚的问题现在是真正的问题了：点一下就能丰富你的资料，要不要加一行自己的话由你决定。

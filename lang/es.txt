@@ -12570,6 +12570,442 @@ Don't show me their lines
 No mostrarme sus frases
 You won't see lines from {0} any more.
 Ya no verás las frases de {0}.
+Friends
+Amistad
+Long talks
+Conversaciones largas
+Going places
+Salir por ahí
+Online now
+En línea ahora
+Here within the hour
+Aquí hace menos de una hora
+Here {0} h ago
+Aquí hace {0} h
+Here yesterday
+Aquí ayer
+Here {0} days ago
+Aquí hace {0} días
+Not here for a while
+Hace tiempo que no viene
+Rooftop carousel
+Carrusel de la azotea
+Everybody who is online, one ride: quick questions, the brass ring, and who said the same as you.
+Todo el mundo que está en línea, una sola vuelta: preguntas rápidas, la anilla de latón y quién dijo lo mismo que tú.
+The slow carousel
+El carrusel lento
+Who of us would survive longest on a desert island?
+¿Quién de aquí sobreviviría más tiempo en una isla desierta?
+Who of us laughs first at their own jokes?
+¿Quién de aquí es la primera persona en reírse de sus propios chistes?
+Who of us has the most tabs open right now?
+¿Quién de aquí tiene más pestañas abiertas ahora mismo?
+Who of us would talk to a ghost instead of running away?
+¿Quién de aquí hablaría con un fantasma en vez de salir corriendo?
+Who of us is always late, but brings cake?
+¿Quién de aquí llega siempre tarde, pero con tarta?
+Who of us has already planned the next three meals?
+¿Quién de aquí ya ha planeado las próximas tres comidas?
+Who of us would adopt the ugliest dog in the shelter?
+¿Quién de aquí adoptaría al perro más feo de la protectora?
+Who of us sings when nobody is home?
+¿Quién de aquí canta cuando no hay nadie en casa?
+Who of us could sell sand in a desert?
+¿Quién de aquí vendería arena en el desierto?
+Who of us would get lost in a supermarket?
+¿Quién de aquí se perdería en un supermercado?
+Who of us has the strangest search history?
+¿Quién de aquí tiene el historial de búsqueda más raro?
+Which of us would you call at 3 a.m.?
+¿A quién de aquí llamarías a las 3 de la mañana?
+Who of us cries at adverts?
+¿Quién de aquí llora con los anuncios?
+Which of us would you want next to you on a long flight?
+¿A quién de aquí querrías a tu lado en un vuelo largo?
+Who of us has a talent nobody here would guess?
+¿Quién de aquí tiene un talento que nadie adivinaría?
+Who of us would still eat it after it fell on the floor?
+¿Quién de aquí se lo comería aunque se hubiera caído al suelo?
+Who of us gives the best hugs?
+¿Quién de aquí da los mejores abrazos?
+Who of us will be famous by accident?
+¿Quién de aquí se hará célebre sin querer?
+Who of us would stay calm in a zombie film?
+¿Quién de aquí mantendría la calma en una película de zombis?
+Who of us sends voice messages of four minutes?
+¿Quién de aquí manda audios de cuatro minutos?
+Who of us dances first at a wedding?
+¿Quién de aquí sale a bailar antes que nadie en una boda?
+Who of us owns too many plants?
+¿Quién de aquí tiene demasiadas plantas?
+Who of us would believe a good lie the longest?
+¿Quién de aquí se creería más tiempo una buena mentira?
+Who of us is secretly a morning person?
+¿Quién de aquí disfruta madrugando en secreto?
+Who of us would write the best love letter?
+¿Quién de aquí escribiría la mejor carta de amor?
+Who of us would leave everything and open a beach bar?
+¿Quién de aquí lo dejaría todo para abrir un chiringuito?
+Who of us says sorry to furniture?
+¿Quién de aquí pide perdón a los muebles?
+Who of us would bring a book to a party?
+¿Quién de aquí llevaría un libro a una fiesta?
+Which of us would you trust with your unlocked phone?
+¿A quién de aquí le dejarías tu móvil desbloqueado?
+Who of us could live a month without a phone?
+¿Quién de aquí podría vivir un mes sin móvil?
+Who of us makes the best first impression?
+¿Quién de aquí causa la mejor primera impresión?
+Who of us would be first on the roof when it snows?
+¿Quién de aquí subiría antes que nadie a la azotea cuando nieva?
+Who of us needs a holiday the most?
+¿Quién de aquí necesita más unas vacaciones?
+Who of us has the best stories and never tells them?
+¿Quién de aquí tiene las mejores historias y nunca las cuenta?
+Who of us would win a staring contest with Potoo?
+¿Quién de aquí le aguantaría la mirada a Potoo?
+Who of us would travel to the past instead of the future?
+¿Quién de aquí viajaría al pasado en vez de al futuro?
+Your day so far
+Tu día hasta ahora
+Your love life as a weather report
+Tu vida amorosa como parte del tiempo
+The film everybody must see
+La película que todo el mundo tiene que ver
+How you wake up
+Cómo te despiertas
+Your perfect Sunday
+Tu domingo perfecto
+What is in your bag
+Qué llevas en el bolso
+Your superpower
+Tu superpoder
+Your kitchen at midnight
+Tu cocina a medianoche
+You at a party
+Tú en una fiesta
+Your childhood
+Tu infancia
+The next ten years
+Los próximos diez años
+The house of your dreams
+La casa de tus sueños
+Your worst date
+Tu peor cita
+Your holidays, honestly
+Tus vacaciones, sinceramente
+Why you were late
+Por qué llegaste tarde
+Your hidden talent
+Tu talento oculto
+The best meal of your life
+La mejor comida de tu vida
+How to win your heart
+Cómo ganarse tu corazón
+Your Monday
+Tu lunes
+What your phone thinks of you
+Lo que piensa de ti tu móvil
+A secret, in code
+Un secreto, en clave
+Your last message to a friend
+Tu último mensaje a una amistad
+You before coffee
+Tú antes del café
+What you would take to the moon
+Qué te llevarías a la Luna
+{0} is calling everybody up to the rooftop. Come and play?
+{0} está llamando a todo el mundo a la azotea. ¿Vienes a jugar?
+The rooftop carousel is turning
+El carrusel de la azotea está girando
+{0} is up there and would like company.
+{0} está ahí arriba y le gustaría tener compañía.
+The rooftop carousel
+El carrusel de la azotea
+play together online now who is here game quiz party ring crown friends live
+jugar juntos en línea ahora quién está juego preguntas fiesta anilla corona amigos en vivo carrusel azotea
+It turns from the first one on
+Gira desde la primera persona que sube
+Online now, connected directly
+En línea ahora, conexión directa
+{0}. Letters will wait.
+{0}. Las cartas esperan.
+Letters will wait.
+Las cartas esperan.
+You don't see photos of {0} any more.
+Ya no ves las fotos de {0}.
+Don't show me their photos
+No quiero ver sus fotos
+{0} is up there right now.
+{0} está ahí arriba ahora mismo.
+{0} and {1} are up there right now.
+{0} y {1} están ahí arriba ahora mismo.
+Somebody is up there right now.
+Hay alguien ahí arriba ahora mismo.
+{0} people are up there right now.
+Hay {0} personas ahí arriba ahora mismo.
+One person is online and could come up.
+Hay una persona en línea que podría subir.
+{0} people are online and could come up.
+Hay {0} personas en línea que podrían subir.
+Quick rounds with everybody who is online. Until somebody comes, the residents ride with you.
+Rondas rápidas con todo el mundo que está en línea. Hasta que venga alguien, te acompañan los residentes.
+Everybody answers. Who says the same?
+Todo el mundo responde. ¿Quién dice lo mismo?
+Grab the brass ring.
+Atrapa la anilla de latón.
+Point at somebody.
+Señala a alguien.
+Say it in three pictures.
+Dilo con tres dibujos.
+Which one do you like best?
+¿Cuál te gusta más?
+That was the ride.
+Fin de la vuelta.
+Waiting for the others
+Esperando al resto
+Everybody is guessing what you say here.
+Todo el mundo intenta adivinar lo que dices tú.
+What would {0} say?
+¿Qué diría {0}?
+Everybody answers.
+Todo el mundo responde.
+{0} didn't say.
+{0}: sin respuesta.
+{0} knows you.
+{0} te conoce bien.
+{0} know you.
+{0} te conocen bien.
+Nobody saw that coming.
+Nadie se lo esperaba.
+You read {0} well.
+Has leído bien a {0}.
+{0} is full of surprises.
+{0} es una caja de sorpresas.
+You let that one go by.
+Esta la has dejado pasar.
+Nobody else said that. Somebody has to.
+Nadie más ha dicho eso. Alguien tenía que hacerlo.
+You and {0} said the same.
+{0} y tú habéis dicho lo mismo.
+All of you said the same. Suspicious.
+Habéis dicho lo mismo, sin excepción. Sospechoso.
+You said the same as {0}.
+Has dicho lo mismo que {0}.
+Nobody pointed at anybody.
+Nadie ha señalado a nadie.
+A tie between {0}.
+Empate entre {0}.
+It is you. Wear it with pride.
+Te ha tocado. Llévala con orgullo.
+{0} gets the crown.
+La corona es para {0}.
+missed
+fallo
+{0} ms
+{0} ms
+It swings by three times. Tap when it is inside the circle.
+Pasa tres veces. Toca cuando esté dentro del círculo.
+Grab!
+¡Atrápala!
+Perfect!
+¡Perfecto!
+Very close!
+¡Casi perfecto!
+Caught it.
+La tienes.
+Missed.
+Se ha escapado.
+The ring is yours.
+La anilla es tuya.
+{0} has the ring.
+{0} tiene la anilla.
+It got away from everybody.
+Se le ha escapado a todo el mundo.
+Now the others.
+Ahora el resto.
+Yours
+La tuya
+You came in the middle of this one. The next round is yours.
+Has llegado a mitad de esta. La próxima ronda es tuya.
+They like yours best.
+La tuya es la que más gusta.
+{0} said it best.
+Lo mejor: {0}.
+Round {0} of {1}
+Ronda {0} de {1}
+Everybody has answered.
+Todo el mundo ha respondido.
+{0} of {1} have answered.
+Han respondido {0} de {1}.
+Residents ride with you until somebody comes.
+Te acompañan los residentes hasta que venga alguien.
+{0} of you on board.
+Sois {0} a bordo.
+You came in number {0}, with {1} points.
+Has quedado en el puesto {0}, con {1} puntos.
+Talk, just you two
+Hablar a solas
+We rode the carousel together and said the same {0} of {1} times.
+Montamos a la vez en el carrusel y dijimos lo mismo {0} de {1} veces.
+Write a letter
+Escribir una carta
+Say hello
+Saludar
+The next ride begins in {0}.
+La próxima vuelta empieza en {0}.
+Everybody who has Nek.uno open can hear it now.
+Ahora lo oye todo el mundo que tiene Nek.uno abierto.
+Call everybody up
+Llamar a todo el mundo
+Come up to the rooftop carousel! Quick rounds, and it tells us how alike we are: {0}?go=ride
+¡Sube al carrusel de la azotea! Rondas rápidas, y nos dice cuánto nos parecemos: {0}?go=ride
+Bring a friend
+Traer a alguien
+Laughing
+Risa
+Heart
+Corazón
+Wow
+Guau
+Clapping
+Aplauso
+Fire
+Fuego
+Handshake
+Apretón de manos
+{0} is on the rooftop carousel!
+¡{0} está en el carrusel de la azotea!
+Come up and play together.
+Sube a jugar.
+Hey, {0} and {1} are up here right now!
+¡Ey, {0} y {1} están aquí arriba ahora mismo!
+Come in and play together!
+¡Ven a jugar!
+Hey, {0}, {1} and {2} are up here!
+¡Ey, {0}, {1} y {2} están aquí arriba!
+Hey, {0}, {1} and {2} more are up here!
+¡Ey, {0}, {1} y {2} más están aquí arriba!
+Hey, {0} people are up here right now!
+¡Ey, hay {0} personas aquí arriba ahora mismo!
+{0} is online right now, like you.
+{0} está en línea ahora mismo, como tú.
+Play a round together?
+¿Jugáis una ronda?
+{0} and {1} are online right now.
+{0} y {1} están en línea ahora mismo.
+Hey, {0}, {1} and {2} are right here now!
+¡Ey, {0}, {1} y {2} están aquí ahora mismo!
+Hey, {0}, {1} and {2} more are right here now!
+¡Ey, {0}, {1} y {2} más están aquí ahora mismo!
+You rode the carousel with {0}, and said the same {1} of {2} times.
+Montaste en el carrusel con {0} y dijisteis lo mismo {1} de {2} veces.
+Only shown to somebody when it is mutual: you would look at them, and they at you. Nobody else sees it here. It does travel inside your light, so a rebuilt app could read it.
+Solo lo ve alguien cuando es mutuo: tú le mirarías y esa persona a ti. Nadie más lo ve aquí. Eso sí, viaja dentro de tu luz, así que una app modificada podría leerlo.
+The tune of {0}
+La melodía de {0}
+Show the photos of {0} again
+Volver a mostrar las fotos de {0}
+Another gender
+Otro género
+With a photo
+Con foto
+Any time
+Cuando sea
+Last 24 hours
+Últimas 24 horas
+Best for you
+Lo mejor para ti
+Here last
+Visto hace menos
+Somebody is online, and their light is on its way to you.
+Hay alguien en línea, y su luz viene hacia ti.
+Nobody else is online right now.
+Ahora mismo no hay nadie más en línea.
+{0} is online.
+{0} está en línea.
+{0} people are online.
+Hay {0} personas en línea.
+Play together
+A jugar
+Online now ({0})
+En línea ({0})
+Last 24 hours ({0})
+Últimas 24 horas ({0})
+This week ({0})
+Esta semana ({0})
+Near me ({0})
+Cerca de mí ({0})
+Near me
+Cerca de mí
+Your {0} can tell you when somebody comes.
+Tu {0} te puede avisar cuando venga alguien.
+Who was here today?
+¿Quién ha estado hoy?
+Tell me when somebody comes
+Avísame cuando venga alguien
+It stands next to your name now.
+Ya aparece junto a tu nombre.
+People see who they are writing to.
+La gente ve a quién escribe.
+Your name and age are there already. What else may stand next to them?
+Tu nombre y tu edad ya están. ¿Qué más puede aparecer al lado?
+People only see your bug here.
+Aquí la gente solo ve tu bichito.
+Your photos are for people you write with. Shall everyone who finds you see the first one?
+Tus fotos son para la gente con la que te escribes. ¿Quieres que todo el mundo que te encuentre vea la primera?
+Your first photo now stands next to your name.
+Tu primera foto ya aparece junto a tu nombre.
+Show my first photo
+Mostrar mi primera foto
+Leave it
+Dejarlo así
+Likes {0}, and could like you.
+Le gustan {0}, y le podrías gustar tú.
+Last here
+Última visita
+They are hoping for
+Lo que busca
+Love and Light only show where it is mutual. Say in your profile who you are and who you like, and you see where.
+El amor y lo ligero solo se ven donde es mutuo. Di en tu perfil quién eres y quién te gusta, y verás dónde.
+Love and Light only show where it is mutual: you would look at them, and they at you.
+El amor y lo ligero solo se ven donde es mutuo: tú le mirarías y esa persona a ti.
+Photos have no server either. They come from the owner's phone or a public board, can be kept for people you write with.
+Las fotos tampoco tienen servidor. Vienen del teléfono de esa persona o de un tablón público, y se pueden reservar para la gente con la que te escribes.
+Show when I was last here
+Mostrar cuándo estuve aquí por última vez
+Others see whether you are online, and roughly when you were here. Off: your light says you would rather not tell.
+El resto ve si estás en línea y más o menos cuándo estuviste. Desactivado: tu luz dice que prefieres no contarlo.
+The banner when others are online
+El aviso cuando hay más gente en línea
+It shows who is here at this moment, and leads to the rooftop carousel
+Muestra quién está aquí en este momento y lleva al carrusel de la azotea
+swarm.jsx: women
+las mujeres
+swarm.jsx: men
+los hombres
+swarm.jsx: non-binary people
+las personas no binarias
+swarm.jsx: people with another word
+las personas de otro género
+hotel.jsx: {0} people
+{0} personas
+The rooftop carousel turns from the first one on. Go up, and everybody who is online hears about it.
+El carrusel de la azotea gira desde la primera persona. Sube, y se entera todo el mundo que está en línea.
+The rooftop carousel: one ride for everybody who is online. Quick questions, a brass ring to grab, pointing at each other, reading minds, and three pictures that say it all.
+El carrusel de la azotea: una vuelta para todo el mundo que está en línea. Preguntas rápidas, una anilla de latón que atrapar, señalarse, leerse la mente y tres dibujos que lo dicen todo.
+When others are online, a banner says who. One tap, and you are up there with them.
+Cuando hay más gente en línea, un aviso te dice quién. Un toque y estás ahí arriba en su compañía.
+Everybody stands on the People page from the start. Who is online, who was here today, who has a photo: one tap each.
+En Gente aparece todo el mundo desde el principio. Quién está en línea, quién ha venido hoy, quién tiene foto: un toque para cada cosa.
+The first photo of a person stands next to their name, with their bug on its corner. Their page begins with photos and their own words.
+La primera foto de cada persona aparece junto a su nombre, con su bichito en la esquina. Su página empieza con las fotos y sus propias palabras.
+Gender stands next to the name. Whom somebody likes only shows where it is mutual.
+El género aparece junto al nombre. Quién le gusta a cada persona solo se ve donde es mutuo.
+You see when somebody was last here. Yours can be switched off in the settings.
+Ves cuándo estuvo alguien por última vez. Lo tuyo se puede desactivar en los ajustes.
+You were away for a while, and the carousel went on.
+Has estado fuera un rato y el carrusel ha seguido girando.
 Tonight's question
 La pregunta de esta noche
 One tap builds your profile and sharpens who fits you.
@@ -12582,3 +13018,5 @@ Add a line in your own words (optional)
 Añade una frase tuya (opcional)
 Optional. Others can read it tonight and tap I hear you.
 Opcional. Otros pueden leerla esta noche y tocar «Te escucho».
+Tonight's question is a real one now: one tap builds your profile, and a line in your own words is up to you.
+La pregunta de esta noche ahora es de verdad: un toque construye tu perfil, y añadir una línea con tus palabras depende de ti.

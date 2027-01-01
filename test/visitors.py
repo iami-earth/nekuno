@@ -88,7 +88,7 @@ def visit(b, v, village):
     if v.get('minor'):
         F['stopped'] = pg.locator('nav >> visible=true').count() == 0; pg.wait_for_timeout(2500); F['sent'] = json.loads(json.dumps(notes_on_board() - village)); pg.reload(); pg.wait_for_timeout(1500); F['stays'] = pg.locator('nav >> visible=true').count() == 0 and pg.locator('.ans >> visible=true').count() == 0; s.look('minor'); c.close(); return s, errs
     pg.locator('nav >> visible=true').wait_for(timeout=20000); s.t += .8; pg.wait_for_timeout(3600); h = s.look('home'); F['inside'] = s.t
-    F['on_screen'] = pg.evaluate("[...document.querySelectorAll('.item .face,[data-near]')].filter(e=>{const b=e.getBoundingClientRect();return b.width&&b.top<innerHeight-90&&b.bottom>0}).length")
+    F['on_screen'] = pg.evaluate("[...document.querySelectorAll('.item .face,.item .mug,[data-near]')].filter(e=>{const b=e.getBoundingClientRect();return b.width&&b.top<innerHeight-90&&b.bottom>0}).length")
     if F['on_screen']: F.setdefault('t_person', s.t)
     F['three'] = pg.evaluate("[...document.querySelectorAll('[data-near]')].filter(e=>e.offsetWidth).map(e=>[e.dataset.near,e.innerText]).concat([...document.querySelectorAll('.item')].filter(e=>e.offsetWidth&&e.querySelector('.face')).map(e=>['',e.innerText])).slice(0,3)")
     known = pg.evaluate("__K.real().map(p=>[p.id,p.u.name,p.u.born?new Date().getFullYear()-p.u.born:null])"); F['known'] = len(known)
@@ -99,7 +99,7 @@ def visit(b, v, village):
     if F['three'] and not v.get('alone'):
         t0, n = s.t, 0; quick = pg.locator('[data-hello]:visible')
         if quick.count(): quick.first.scroll_into_view_if_needed(); s.tap('[data-hello]'); n += 1
-        else: pg.locator('.item:has(.face) >> visible=true').first.scroll_into_view_if_needed(); s.tap('.item:has(.face)'); n += 1; pg.wait_for_timeout(700); s.look('person'); s.tap(f'button:has-text("{hello_word(v)}")'); n += 1
+        else: pg.locator('.item:has(.mug) >> visible=true').first.scroll_into_view_if_needed(); s.tap('.item:has(.mug)'); n += 1; pg.wait_for_timeout(700); s.look('person'); s.tap(f'button:has-text("{hello_word(v)}")'); n += 1
         pg.wait_for_timeout(800); s.look('hello'); F['ideas'] = pg.locator('.ans >> visible=true').count(); F['idea'] = pg.locator('.ans >> visible=true').first.inner_text() if F['ideas'] else ''
         if F['ideas']: s.tap('.ans'); n += 1
         else: s.type('textarea', 'Hello, how was your day?')

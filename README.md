@@ -1,4 +1,4 @@
-# Nek.uno 9.1
+# Nek.uno 10.0
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
@@ -10,6 +10,16 @@ Fireflies find their own kind in the dark by answering each other's flash. Nek.u
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
 
+## New in 10.0: somebody is here
+
+<p><img src="web/shot-20.jpg" width="31%" alt="People: who is online right now, and everybody else, each with their photo and their creature on its corner"> <img src="web/shot-21.jpg" width="31%" alt="The rooftop carousel: everybody answers, and sees who said the same"> <img src="web/shot-22.jpg" width="31%" alt="A page that begins with the photo"></p>
+
+* **The rooftop carousel.** One ride for everybody who is online, eight short rounds (`src/ride.js`, `src/ui/merry.js`): everybody answers and sees who said the same, a brass ring to grab as it swings by, *who of us would...*, guessing what one of you said, something told in three pictures and a vote on it, and a podium. At the end it names the one who said the same as you most often. Nobody hosts it and no server runs it: each phone keeps the rules by itself, and the one whose number comes first only says "everybody has answered" a little earlier than the clock would. A round is told as "it began four seconds ago", so phones with a wrong clock play along. Alone, the residents of the hotel ride with you, always marked as invented.
+* **A banner for whoever is online.** It says who is here or who is up there already, and one tap leads straight onto the carousel. It never takes anybody anywhere by itself, "not now" keeps it quiet for half an hour, and it can be switched off.
+* **People.** Everybody from the start, best for you first. One tap each for online now, the last 24 hours, this week, with a photo, near me. What somebody hopes for is a label now and no longer a wall between people.
+* **A face next to the name.** The first photo somebody shows to everybody is made small on their own phone (at most 5.6 KB) and travels inside their page, so a list never has to load a photo. Photos from before 10.0 are made small by the phone that looks. The creature sits on the corner, and a page begins with photos and words. Photos of strangers now simply show; the haze is still there in the settings, and anybody's photos can be put away for good.
+* **Whom somebody likes is not for everybody.** It shows only where it is mutual: both have said whom they'd like, and each is among it (`src/here.js`). A lesbian sees it on a bisexual woman who likes women, never on a gay man. The same goes for the labels *Love* and *Something light*.
+* **When somebody was here.** In hours, never in minutes. Whoever would rather not say switches it off.
 ## New in 9.1: tonight's question builds your profile
 
 * **Tonight's question.** Instead of a separate writing prompt that disappears without teaching the matching engine anything, tonight's shared question is now one of the real compatibility questions (`src/line.js`). One tap permanently builds your profile, sharpens who fits you, and shows who here answered like you.
@@ -81,7 +91,7 @@ Letters to people with an older version arrive as before: a reaction or a quote 
 
 * **Hotel Potoo.** Walk around as your firefly and talk with whoever is there, live. Four public rooms, a room of your own to furnish, one behind every door, and one for every two people that nobody else can work out. Ring the bell and everybody who has Nek.uno open hears it. Three games run by the clock, so nobody has to host them: *Four corners* (a question, and everybody runs to an answer), *Don't wake Potoo* (run while it sleeps, freeze when it looks), *The drawing room* (one draws, the rest guess).
 * **A page of your own.** Up to three photos, longer texts, lists, two truths and a lie, a question for visitors, your flowers, your room, in your own order and one of nine moods. Every field counts how many letters are left, in every script, and the preview shows exactly what others will see.
-* **Photos without a server.** They are cut, shrunk and stripped of everything the camera wrote into them on the device. They come from their owner's phone or from a public board, never through a third person. Strangers see a haze until they tap, and a photo can be kept for people you write with.
+* **Photos without a server.** They are cut, shrunk and stripped of everything the camera wrote into them on the device. They come from their owner's phone or from a public board, never through a third person. A photo can be kept for people you write with.
 * **A wardrobe.** 45 things to wear and 20 for your room, all drawn by code. They come out of cocoons that open with play, never with money, and always twice: one to keep, one to give away. One scarf can only be knitted for you by somebody else.
 * **Easier to find your way.** Games in three groups, a tidier page about yourself, first steps, and *Find anything* at the top of every tab that matters.
 
@@ -229,10 +239,12 @@ The browser tests in `test/*.py` need Python with Playwright and Chrome. They on
 
 ## Honest limits
 
+* **What the app doesn't show can still be read.** Whom somebody likes and when their light was last signed are part of the public light, because there is no server that could keep them back. The app shows the first only where it is mutual and lets you switch off the second, but a rebuilt app could read both. Whoever doesn't want that leaves the question about whom they like open.
+
 * **What public boards can see.** Presence, letters, copies and everything behind a door are encrypted. A light that rests on a public board is not a secret: name, year of birth, city, languages and every answer you did not hide can be read there by anyone who takes the trouble, for up to 30 days. That is what being found means. Settings has the switch; with it off, your light only travels from device to device while Nek.uno is open.
 * A board that sees both your light and your sealed copies arrive from the same internet address could guess that they belong together. It still cannot open the copies.
 * Proof of work and wary devices make spam more expensive, not impossible. Anybody can invent people. "Met in person" and doors are the answer to that.
-* **Photos.** A photo for everyone rests on public boards next to your light: whoever has the light can open it, and can keep a copy. Nobody checks photos, because there is nobody in the middle. That is why strangers' photos stay a haze until you tap them, and why hiding and blocking are one touch away.
+* **Photos.** A photo for everyone rests on public boards next to your light: whoever has the light can open it, and can keep a copy. Nobody checks photos, because there is nobody in the middle. That is why anybody's photos can be put away for good, why strangers' photos can stay a haze until you tap them (in the settings), and why blocking is one touch away.
 * **The open rooms of the hotel are open.** Nek.uno writes nothing down, but anybody could be listening, like in any lobby. Rooms behind doors and rooms for two are sealed.
 * **Meeting in person.** Nek.uno can't check who anybody is, and nobody in the middle could step in. Title, day and city of a lantern are public with the light of whoever called it; the exact place is sealed, but everyone you let in can pass it on. Meet where other people are, tell a friend, leave whenever you like.
 * **Wishes** are public for three days, with the light of whoever sent them. Guests at a carousel table can remember or copy what you say, like at any table.

@@ -13,7 +13,7 @@ try:
         home = "()=>{while(window.__back()){}}"
         for name, (id, k) in who.items():
             seen = {}; row = f".item:has-text(\"{name}\")"
-            pg.evaluate(home); pg.locator('nav button').nth(1).click(); pg.wait_for_timeout(500); pg.evaluate("n=>{for(const e of document.querySelectorAll('.item')) e.removeAttribute('data-x'); const e=[...document.querySelectorAll('.item')].find(e=>e.offsetParent!==null&&e.innerText.trim().startsWith(n)&&e.querySelector('.face')); if(e) e.setAttribute('data-x',1)}", name); seen['People'] = pg.evaluate(SIG, '[data-x]')
+            pg.evaluate(home); pg.locator('nav button').nth(1).click(); pg.wait_for_timeout(500); pg.evaluate("n=>{for(const e of document.querySelectorAll('.item')) e.removeAttribute('data-x'); const e=[...document.querySelectorAll('.item')].find(e=>e.offsetParent!==null&&e.innerText.trim().startsWith(n)&&e.querySelector('.face,.mug')); if(e) e.setAttribute('data-x',1)}", name); seen['People'] = pg.evaluate(SIG, '[data-x]')
             pg.evaluate("i=>window.__go('person',{id:i})", id); pg.wait_for_timeout(500); seen['page'] = pg.evaluate(SIG, '.page:last-of-type'); pg.screenshot(path=f'{OUT}/shape-{name}.png')
             pg.evaluate("i=>window.__K.send(i,{t:'flash',x:'hello there'})", id); pg.evaluate(home); pg.evaluate("i=>window.__go('chat',{id:i})", id); pg.wait_for_timeout(500); seen['letters'] = pg.evaluate(SIG, '.page.full')
             got = [v for v in seen.values()]; ok(all(got) and len({v[0] for v in got}) == 1 and all(v[1] == 'creature' for v in got), f'{name}, {k} open answers: one creature on every page', seen)

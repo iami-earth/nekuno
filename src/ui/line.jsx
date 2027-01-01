@@ -1,7 +1,7 @@
 // Tonight's question (line.js): one real compatibility question for everybody on Earth, with an optional line of your own and "I hear you".
 import * as L10 from '../lang.js'; import { useS, useEffect, useState, Bug, Potoo, Icon, Top, Text, go, sheet, snd, buzz, toast, useDraft } from './kit.jsx';
-import * as K from '../core.js'; import * as N from '../line.js'; import { cityName } from '../cities.js'; import { Say } from './talk.jsx'; import { Tr, TrBar } from './tr.jsx'; import { age } from './swarm.jsx';
-const face = (p, size) => <Bug v={K.cardOf(p).post.mu} id={p.id} n={60} size={size} />, name = x => (K.S.people.get(x.id) || { u: { name: 'Someone' } }).u.name;
+import * as K from '../core.js'; import { Face } from './face.jsx'; import * as N from '../line.js'; import { cityName } from '../cities.js'; import { Say } from './talk.jsx'; import { Tr, TrBar } from './tr.jsx'; import { age } from './swarm.jsx';
+const face = (p, size) => <Face p={p} size={size} dot={false} />, name = x => (K.S.people.get(x.id) || { u: { name: 'Someone' } }).u.name;
 // "Ben heard you." and "Heard by Ben, Cleo and 3 more."
 export const heardBy = h => h.length === 1 ? `${name(h[0])} heard you.` : `Heard by ${L10.list([...h.slice(-2).reverse().map(name), h.length > 2 ? `${h.length - 2} more` : ''].filter(Boolean))}.`;
 const whenSaid = n => { const d = N.night() - n; return d < 1 ? 'tonight' : d < 2 ? 'last night' : 'two nights ago'; };

@@ -195,3 +195,8 @@ line.jsx: tonight
 line.jsx: last night
 line.jsx: two nights ago
 line.jsx: {0} more
+swarm.jsx: women
+swarm.jsx: men
+swarm.jsx: non-binary people
+swarm.jsx: people with another word
+hotel.jsx: {0} people

@@ -1,0 +1,5 @@
+Nek.uno 10.0:
+* El carrusel de la azotea: una vuelta para todo el mundo que está en línea, con preguntas rápidas, una anilla de latón y lectura de mentes.
+* Un aviso dice quién está en línea. Un toque y estás ahí arriba.
+* En Gente aparece todo el mundo desde el principio, con foto, género y cuándo estuvo por última vez.
+* Quién le gusta a cada persona solo se ve donde es mutuo.

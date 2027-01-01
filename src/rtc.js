@@ -14,10 +14,10 @@ export class Hub {
   stop() { this.on = false; clearTimeout(this.tm); for (const l of this.links.values()) l.close(); }
   // The busier the swarm, the less often each phone speaks up, so the boards see a steady trickle.
   beat(ms) { clearTimeout(this.tm); this.tm = setTimeout(() => { if (!this.on) return; this.announce(); const busy = Math.max(1, this.awake() / 12); this.beat((this.links.size ? 26000 : 9000) * busy * (.75 + .5 * Math.random())); }, ms); }
-  announce() { if (!this.board.up) return; const m = { s: this.sid, p: this.pk, n: this.links.size, v: this.version }; for (const r of this.rooms) this.board.pub('room:' + r, m); }
+  announce() { if (!this.board.up) return; const m = { s: this.sid, p: this.pk, n: this.links.size, v: this.version, ...(this.away && this.away() ? { i: 1 } : {}) /* open somewhere, but nobody is looking at it */ }; for (const r of this.rooms) this.board.pub('room:' + r, m); }
   awake() { const t = Date.now(); for (const [k, x] of this.around) if (t - x.t > 150000) this.around.delete(k); return this.around.size; }
   heard(m, room = '') {
-    if (!(m.p instanceof Uint8Array) || m.p.length !== 32 || typeof m.s !== 'string' || m.s === this.sid) return; const id = hex(m.p); if (id === this.id) return; const fresh = !this.around.has(id); this.around.set(id, { t: Date.now(), s: m.s, v: m.v }); if (this.around.size > 2500) this.around.delete(this.around.keys().next().value); if (fresh && this.onAround) this.onAround(id);
+    if (!(m.p instanceof Uint8Array) || m.p.length !== 32 || typeof m.s !== 'string' || m.s === this.sid) return; const id = hex(m.p); if (id === this.id) return; const fresh = !this.around.has(id); this.around.set(id, { t: Date.now(), s: m.s, v: m.v, i: m.i ? 1 : 0 }); if (this.around.size > 2500) this.around.delete(this.around.keys().next().value); if (fresh && this.onAround) this.onAround(id);
     if (this.linked(id) && !(this.poked && this.poked[m.s] > Date.now() - 30000) && [...this.links.values()].some(l => l.kind === 'relay' && l.id === id && l.s !== m.s)) { (this.poked = this.poked || {})[m.s] = Date.now(); return this.send('to:' + m.s, m.p, { t: 'p' }); } // back with a new page: a sealed knock, and only the real one can answer it
     if (this.linked(id) || this.try.has(m.s) || this.links.has(m.s)) return; const p = this.prefer(id, room); if (this.links.size >= this.max && p < 2) return; if (p < 3 && [...this.links.values()].filter(l => l.kind === 'relay').length >= (p < 2 ? 4 : 6)) return; /* the boards belong to everybody */ if (this.links.size >= 3 && p < 1 && Math.random() > .45) return;
     if (this.sid < m.s) this.dial(m.s, m.p); else if (!(this.poked && this.poked[m.s] > Date.now() - 30000)) { (this.poked = this.poked || {})[m.s] = Date.now(); this.send('to:' + m.s, m.p, { t: 'p' }); }
@@ -32,7 +32,7 @@ export class Hub {
   async inbox(m) {
     if (!(m.b instanceof Uint8Array) || m.b.length > 20000) return; const g = open(this.sk, m.b); if (!g || typeof g.obj.s !== 'string') return; const o = g.obj, id = hex(g.from), s = o.s; if (id === this.id || s.length > 40 || (o.t !== 'd' && !this.links.has(s) && !this.try.has(s) && this.full(id))) return;
     if (o.t !== 'd') for (const l of [...this.links.values()]) if (l.kind === 'relay' && l.id === id && l.s !== s) { l.close(); l.onclose && l.onclose(); } // the page was opened again over there: its old line leads nowhere
-    if (o.t === 'p') { this.around.set(id, { t: Date.now(), s }); if (!this.linked(id) && !this.try.has(s) && !this.links.has(s)) this.sid < s ? this.dial(s, g.from) : this.send('to:' + s, g.from, { t: 'p' }); }
+    if (o.t === 'p') { this.around.set(id, { ...(this.around.get(id) || {}), t: Date.now(), s }); if (!this.linked(id) && !this.try.has(s) && !this.links.has(s)) this.sid < s ? this.dial(s, g.from) : this.send('to:' + s, g.from, { t: 'p' }); }
     else if (o.t === 'c') { if (this.sid < s && this.mayUp(s, id)) { const old = this.try.get(s); if (old) { old.stop(); this.try.delete(s); } this.dial(s, g.from); } }
     else if (o.t === 'o') { if ((this.linked(id) || this.links.has(s)) && !this.mayUp(s, id)) return; const old = this.try.get(s); if (old) old.stop(); this.answer(s, g.from, o); }
     else if (o.t === 'a') { const t = this.try.get(s); if (t && t.pc) try { await t.pc.setRemoteDescription({ type: 'answer', sdp: o.d }); } catch { } }
