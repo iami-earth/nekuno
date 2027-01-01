@@ -14,20 +14,35 @@ export async function small({ b, type }) {
 let making = ''; export function tendFace() { const p = K.S.ready && K.firstOpen(); if (!p || K.myFace() || making === p.i[0]) return; making = p.i[0]; K.photo(K.myId(), p, async o => { try { const b = o && await small(o), now = K.firstOpen(); if (b && now && now.i[0] === p.i[0]) await K.setFace(p.i[0], b); } catch (e) { console.error('face', e); } finally { making = ''; } }); }
 
 /* ---------- fetching the others ---------- */
-// Three at a time, and only for people who are on the screen.
-const line = [], ears = new Map(), rest = new Map(); let busy = 0;
+// Six at a time, and only for people on screen or while filtering by photo.
+const line = [], ears = new Map(), rest = new Map(), knownPic = new Map(), watchers = new Set(); let busy = 0, fver = 0;
 const tell = id => { for (const f of ears.get(id) || []) f(); };
+const notify = () => { fver++; for (const f of watchers) f(); };
+export function useFaceTick() { const [, up] = useReducer(x => x + 1, 0); useEffect(() => { watchers.add(up); return () => watchers.delete(up); }, []); return fver; }
 function next() {
-  while (busy < 3 && line.length) {
-    const p = line.shift(); if (K.faceOf(p) !== undefined) { tell(p.id); continue; } busy++; let over = false, stop = [], tm; const done = b => { if (over) return; over = true; clearTimeout(tm); stop.forEach(f => f && f()); busy--; if (b !== undefined) { K.keepFace(p, b); tell(p.id); } else rest.set(p.id, Date.now() + 18e4); next(); }; tm = setTimeout(() => done(), 14000);
-    stop.push(K.pageOf(p, o => { if (over) return; if (!o) return done(null); if (o.s) return done(o.s); const q = o.p.find(x => x.k); if (!q) return done(null); /* a page from before version 10: the photo itself, made small here */ clearTimeout(tm); tm = setTimeout(() => done(), 20000); stop.push(K.photo(p.id, q, async pic => { try { done(pic ? await small(pic) : null); } catch { done(null); } }, 1)); }, 1));
+  while (busy < 6 && line.length) {
+    const p = line.shift(); if (K.faceOf(p) !== undefined) { tell(p.id); continue; } busy++; let over = false, stop = [], tm;
+    const done = b => { if (over) return; over = true; clearTimeout(tm); stop.forEach(f => f && f()); busy--; if (b === null) knownPic.delete(p.id); if (b !== undefined) { K.keepFace(p, b); tell(p.id); } else rest.set(p.id, Date.now() + 18e4); notify(); next(); };
+    tm = setTimeout(() => done(), 9000);
+    stop.push(K.pageOf(p, o => {
+      if (over) return;
+      if (!o) return done(null);
+      if (o.s) { knownPic.set(p.id, p.u.page); return done(o.s); }
+      const q = (o.p || []).find(x => x.k);
+      if (!q) return done(null);
+      /* a page from before version 10: we already know they have a public photo, now fetch and shrink it */
+      knownPic.set(p.id, p.u.page); notify();
+      clearTimeout(tm); tm = setTimeout(() => done(), 20000);
+      stop.push(K.photo(p.id, q, async pic => { try { done(pic ? await small(pic) : null); } catch { done(null); } }, 1));
+    }, 1));
   }
 }
-const want = p => { if (line.some(x => x.id === p.id) || (rest.get(p.id) || 0) > Date.now()) return; line.push(p); if (line.length > 60) line.shift(); next(); };
+const want = p => { if (line.some(x => x.id === p.id) || (rest.get(p.id) || 0) > Date.now()) return; line.push(p); if (line.length > 240) line.shift(); next(); };
 // Does this person have a photo for everybody? true, false, or undefined while nobody knows yet.
-export const hasPic = p => p.fake || !p.u.page ? false : p.u.ver >= 8 ? p.u.pic : K.faceOf(p) === undefined ? undefined : !!K.faceOf(p);
+export const hasPic = p => p.fake || !p.u.page ? false : p.u.ver >= 8 ? p.u.pic : knownPic.get(p.id) === p.u.page ? true : K.faceOf(p) === undefined ? undefined : !!K.faceOf(p);
+export const pendingPics = l => l.filter(p => hasPic(p) === undefined && (rest.get(p.id) || 0) <= Date.now()).length;
 // Old lights don't say whether there is a photo. Whoever filters by it lets the phone look, a few people at a time.
-export const lookUp = l => { for (const p of l) if (hasPic(p) === undefined) want(p); };
+export const lookUp = l => { let any = false; for (const p of l) if (hasPic(p) === undefined) { want(p); any = true; } if (any) notify(); };
 let eye = null; const seen = new WeakMap(), watch = (el, f) => { if (typeof IntersectionObserver === 'undefined') { f(); return () => { }; } eye = eye || new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting && seen.has(x.target)) { const g = seen.get(x.target); seen.delete(x.target); eye.unobserve(x.target); g(); } }, { rootMargin: '240px' }); seen.set(el, f); eye.observe(el); return () => { seen.delete(el); eye.unobserve(el); }; };
 const urls = new Map(), urlOf = (k, b) => { let u = urls.get(k); if (!u) { u = URL.createObjectURL(new Blob([b], { type: b[0] === 255 ? 'image/jpeg' : 'image/webp' })); urls.set(k, u); if (urls.size > 260) { const f = urls.keys().next().value; URL.revokeObjectURL(urls.get(f)); urls.delete(f); } } return u; };
 export const showPics = id => (K.S.set.photos || 'show') === 'show' && !K.noPics(id) || ((K.S.chats[id] || {}).state === 'open' && !K.noPics(id));

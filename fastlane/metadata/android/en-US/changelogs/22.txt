@@ -1,0 +1,2 @@
+Nek.uno 10.0.1:
+* Fixed "With a photo" filter on People: older profiles are now checked live and appear right away as photos are found instead of getting stuck on empty.

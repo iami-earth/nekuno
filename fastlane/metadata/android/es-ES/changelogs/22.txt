@@ -1,0 +1,2 @@
+Nek.uno 10.0.1:
+* Corregido el filtro «Con foto» en Gente: los perfiles anteriores se comprueban en directo y aparecen al momento en lugar de quedar vacíos.
