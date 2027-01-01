@@ -15,7 +15,7 @@ LIFE="""(()=>{const K=__K,S=K.S; for(let i=0;i<40;i++){const q=(i*7)%250; if(!S.
 FP="(()=>{const S=__K.S; return JSON.stringify([S.me.name,Object.keys(S.me.ans).sort().map(q=>[q,S.me.ans[q].a,S.me.ans[q].w,S.me.ans[q].acc]),S.me.kept,S.me.line,S.me.hidden,S.jar.map(x=>x.i),__K.myId()])})()"
 TALK="JSON.stringify(Object.values(__K.S.chats).map(c=>c.msgs.map(m=>m.x).filter(Boolean)))"
 def talk(A, B, n=3):
-    A.wait_for_function("__K.gossip().peers.size>=1 && __K.real().length>=1", timeout=45000); B.wait_for_function("__K.real().length>=1", timeout=45000); a=A.evaluate("__K.myId()"); c=B.evaluate("__K.myId()")
+    A.wait_for_function("__K.gossip().peers.size>=1 && __K.real().length>=1", timeout=45000); B.wait_for_function("__K.real().length>=1", timeout=45000); a=A.evaluate("__K.myId()"); c=B.evaluate("__K.myId()"); A.wait_for_function(f"__K.S.people.has('{c}')", timeout=45000); B.wait_for_function(f"__K.S.people.has('{a}')", timeout=45000) # each other, not somebody from the part before
     for i in range(n): A.evaluate(f"__K.send('{c}',{{t:'{'flash' if i==0 else 'msg'}',x:'letter {i} from A'}})"); B.wait_for_function(f"Object.values(__K.S.chats).some(c=>c.msgs.some(m=>m.x==='letter {i} from A'))", timeout=20000); B.evaluate(f"__K.send('{a}',{{t:'msg',x:'answer {i} from B'}})"); A.wait_for_function(f"Object.values(__K.S.chats).some(c=>c.msgs.some(m=>m.x==='answer {i} from B'))", timeout=20000)
 def noted(A, boards=1, t=40000): A.evaluate("__K.hurryUp()"); A.wait_for_function(f"__K.S.safe.boards>={boards}", timeout=t)
 def come_back(pg, lines, wait="text=There you are."):

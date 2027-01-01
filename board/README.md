@@ -19,5 +19,11 @@ Put https in front of it. With nginx:
         proxy_read_timeout 300s;
     }
 
+It can also ring browsers that are closed (Web Push, always without content). For that it makes a key pair on the first start and
+keeps it beside the notes (`notes.key.json`, `notes.bells.json`): **keep both files when you move the board**, or people have to say
+yes to notifications again. It has to be allowed to reach the push services (fcm.googleapis.com, web.push.apple.com,
+updates.push.services.mozilla.com, *.notify.windows.com). `CONTACT=https://your.address/` tells them who is ringing. `RING=0`
+switches it off.
+
 Then add `wss://your.address/board` in Nek.uno under Settings, "Your own notice boards", or put it at the top of `RELAYS` in
 `src/board.js` for everybody who opens your copy.

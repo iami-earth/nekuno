@@ -43,3 +43,9 @@ GOOD TO KNOW
 
 * Pages find each other through public notice boards run by volunteers. If those are blocked
   somewhere, people can add others under Settings.
+
+* Since 8.0 a closed page can ring when a letter arrives. That needs the notice board of this
+  project (folder "board"). If you run one: replace server.mjs, start it again, and keep the two
+  files it makes beside its notes (notes.key.json and notes.bells.json). It must be allowed to
+  reach the push services named in board/README.md. Without it everything else works, and the
+  page doesn't promise to ring.

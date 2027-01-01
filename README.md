@@ -1,14 +1,36 @@
-# Nek.uno 7.0
+# Nek.uno 8.0
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
-**[English](https://nek.uno/)** · **[Español](https://nek.uno/es/)** · **[中文](https://nek.uno/zh/)** · **[Install on Zapstore (Android)](https://zapstore.dev/apps/app.nekuno)** · **[Download `Nekuno.html` (1.5 MB) & `Nekuno.apk` (0.8 MB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Zero servers, zero trackers**
+**[English](https://nek.uno/)** · **[Español](https://nek.uno/es/)** · **[中文](https://nek.uno/zh/)** · **[Install on Zapstore (Android)](https://zapstore.dev/apps/app.nekuno)** · **[Download `Nekuno.html` (1.6 MB) & `Nekuno.apk` (0.9 MB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Nobody in the middle, zero trackers**
 
-Find people who would have answered like you. No account, no company in the middle, no backend server, no trackers, no cost. Adults (18+) only.
+Find people who would have answered like you. No account, no company in the middle, no trackers, no cost. Adults (18+) only.
 
 Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
+
+## New in 8.0: nobody comes in alone
+
+<p><img src="web/shot-13.jpg" width="31%" alt="After six questions: your creature, and three real people who answered like you"> <img src="web/shot-14.jpg" width="31%" alt="Three people for you, the first with a reason: you both wrote about rain, in two languages"> <img src="web/shot-15.jpg" width="31%" alt="Somebody came in and knows nobody yet: you are one of five who are asked to open the door"></p>
+
+* **Already here.** After the sixth question, before anybody has to give a name, the last page shows up to three real people who answered like you: how many answers you share, their city, and which ones. No names yet.
+* **Somebody opens the door.** A light says for its first week on which day it came in. Every phone does the same small sum (`src/first.js`) and finds nearly the same five people for a newcomer: here in the last days, a language in common, the same answers. Those five are asked to say welcome. No server picks them, and nobody else is bothered.
+* **Three people, with a reason.** Somebody you can talk to, who was here lately and has said something, now comes before somebody with a slightly better number. Each one comes with what you both wrote about, in any of four languages (`src/echo.js`: *Rain on a tent* finds *下雨天，一本书，一只猫*), or with the rarest thing you both said. What a third of the world says is no reason.
+* **No empty page for the one who fits nobody yet.** Somebody who looks for love in a small network, and for whom nobody there looks back, used to see nothing at all. Now they read why, how many people there would like a friend, and can look for friends too with one tap. Whoever looks for several things gets people for each of them, not only for the first.
+* **Letters ring while the page is closed.** See [the bell](#the-bell-boardservermjs-srcbelljs).
+* **An iPhone takes its light along.** An icon on the Home Screen starts with an empty memory. Now the address it remembers carries a key, and the light follows, once.
+* **An evening has an end.** After three hellos Potoo says that's plenty, and three new people wait tomorrow. And when two people have written to each other on several days, it says that this is what all of it is for, and offers to keep quiet.
+* **First visits, over and over.** `test/visitors.py` sends sixteen very different people through their first minutes, on a board with a hundred invented people, and scores what they run into. `test/essence.mjs` plays through a month of a small network and counts who gets a word from somebody.
+
+## New in 7.1 to 7.7
+
+* **Doors with a code:** whoever scans it answers six questions and is inside, where everybody sees how well each two people fit.
+* **Short links:** ten letters after the `#`.
+* **A translator on the device** for English, Spanish, Chinese and German, for pages and letters.
+* **The Android app rings at once** and updates itself, after checking hash and signature.
+* **What stays yours:** any answer can be kept to yourself, and strangers never see your internet address.
+* **Around your city:** who is near, and evenings you have in common.
 
 ## New in 7.0
 
@@ -129,6 +151,15 @@ Simulated rank correlation against the full 252-question ground truth (`node tes
 * **Bounded gossip:** Peers exchange missing lights biased toward mutual similarity plus random exploration. In a 5,000-peer simulation where each node stores only 3% of the network (`node test/scale.mjs`), nodes discover 97% of their true top-10 closest matches within 10 gossip rounds.
 * **Sealed letters:** End-to-end encrypted (`secp256k1` ECDH + `HKDF-SHA256` + `ChaCha20-Poly1305`) and queued up to 14 days on relays and peers when a recipient is offline.
 
+## The bell (`board/server.mjs`, `src/bell.js`)
+
+A closed page can't listen, so a letter used to wait until its owner looked in again. Now the notice board at nek.uno can ring, if somebody asks for it:
+
+* The browser makes up an address for this device at its own push service (Apple, Google, Mozilla or Microsoft). The phone leaves that address at the board, beside the numbers of its own letter boxes, which change every week.
+* When a letter for one of those numbers is hung up and nobody is listening, the board sends the address an **empty** push. No name, no text, no sender. The page shows "There is a letter for you" and fetches the letter itself.
+* The board learns: this browser address wants to hear about these numbers. It doesn't learn a name and can't open a letter. The push service learns that something rang, and when. Whoever doesn't want that says no; everything else works as before.
+* Only the board at nek.uno and boards that people add themselves are asked. Public ones never are. The key pair for signing is made on the first start and stays in the folder of the notes.
+
 ## Languages (`lang/`, `tools/lang.mjs`)
 
 The source stays readable English. While building, `tools/lang.mjs` finds every text a person can read and looks it up in `lang/es.txt` and `lang/zh.txt`: the English on one line, the translation on the next. What isn't translated yet stays English.
@@ -154,7 +185,7 @@ Requires Node.js 20+.
 git clone https://github.com/iami-earth/nekuno.git
 cd nekuno
 npm install
-npm test            # runs all 10 Node test suites
+npm test            # runs all Node test suites
 npm run build:web   # outputs dist/Nekuno.html (~1.5 MB) and dist/site/ with /, /es/ and /zh/
 ```
 
@@ -170,7 +201,9 @@ export APKSIG=$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar
 
 `build.sh` automatically generates a local PKCS12 signing key inside `signing/` (gitignored) if one is not present. Android only updates an installed app with a file signed by the **same** key, so releases must always be built where the release key lives. `web/.well-known/assetlinks.json` names the certificate of the released app, which lets links to nek.uno open in it.
 
-The browser tests in `test/*.py` need Python with Playwright and Chrome. They only ever talk to boards on the same machine: `test/duet.py` (first minutes, dare, reply, film), `test/found.py` (found while asleep), `test/page.py` (pages, photos, parcels, version 4 neighbours), `test/hotel.py` (the hotel and its games), `test/keep.py` (losing and finding a light), `test/talk.py` (reactions, replies, voice, keys), `test/keys.py` (iPhone screen and keyboard), `test/hostile.py`, `test/small.py` and others.
+The browser tests in `test/*.py` need Python with Playwright and Chrome. They only ever talk to boards on the same machine: `test/duet.py` (first minutes, dare, reply, film), `test/found.py` (found while asleep), `test/page.py` (pages, photos, parcels, version 4 neighbours), `test/hotel.py` (the hotel and its games), `test/keep.py` (losing and finding a light), `test/talk.py` (reactions, replies, voice, keys), `test/keys.py` (iPhone screen and keyboard), `test/hostile.py`, `test/small.py`, `test/welcome.py` (the door, the bell, the Home Screen) and others.
+
+`test/visitors.py [name of the round] [who ...]` is the loop for first impressions. Every aspect gets 0 to 100 and a line about what went wrong. Change something, run it again, compare the rounds in `/tmp/visitors/*.json`.
 
 **Compatibility invariant for contributors:** Never reorder or delete existing questions in `src/bank*.txt`, flowers in `src/flowers.txt`, or cards in `src/decks.js`, or numbers in `src/things.js` (stored by index; append only at the end). Never alter `src/phrase.txt`, `src/phrase.es.txt` or `src/phrase.zh.txt` (users keep their two recovery sentences on paper).
 
@@ -187,7 +220,9 @@ The browser tests in `test/*.py` need Python with Playwright and Chrome. They on
 * **Forward secrecy** begins once both people have version 7, and it covers letters, not doors or rooms. A letter you were sent before that keeps its old seal.
 * **iPhone.** The screen and keyboard fixes were built and tested against a simulation of how iOS behaves, not on a real iPhone. An icon that was added before 7.0 keeps the old blurred strip at the top until it is removed and added again. **Save your two sentences first: removing the icon can erase the light in it.**
 * **How it was tested.** With simulated phones (Chrome, and WebKit, which is Safari's engine), relays of three kinds on one machine, and the real Android code in a mock Android. Matching numbers come from simulated people. Whether two real people like each other, nobody can predict.
-* A closed browser tab cannot listen in the background; letters wait encrypted on peers and relays and arrive when you reopen the page. The Android app checks periodically if permitted.
+* A closed browser tab cannot listen by itself. With the bell our own board rings it; without, letters wait sealed on peers and boards until the page is opened again. The bell was tested with a stand-in for the push services, not with those of Apple and Google.
+* The five who are asked to say welcome need version 8, and each phone only knows the part of the network it has seen. In a small one that is everybody; in a large one a few more or fewer than five are asked.
+* `test/essence.mjs` is a model. How often people come back and answer is assumed there, and written down at the top of the file.
 * Browser storage can be cleared by OS cleanup. Your two sentences or saved JPEG picture restore your light anywhere.
 * A direct WebRTC connection shows your IP address to the other phone. Since 7.6 only people who write to each other (or have met) connect directly; everybody else is reached through the boards. Settings can widen or close this (`direct`: `known`, `all`, `none`).
 * Translation runs in a worker on the device (`src/translator.js`, engine in `vendor/bergamot`). The models are fetched once from nek.uno/words, by fingerprint. Texts never leave the device.

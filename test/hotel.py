@@ -11,7 +11,7 @@ def soon(pg, e, ms=12000):
         pg.wait_for_timeout(150)
     return False
 def say(pg, t): pg.fill('.talk input', t); pg.press('.talk input', 'Enter')
-def into(pg, t): pg.evaluate("while(__back());__go('hotel')"); pg.wait_for_timeout(450); pg.click('text='+t); pg.wait_for_timeout(300)
+def into(pg, t): pg.evaluate("while(__back());__go('hotel')"); pg.wait_for_timeout(450); (pg.click('text=More rooms') if not pg.locator('text='+t).count() else None); pg.click('text='+t); pg.wait_for_timeout(300) # quiet rooms are folded away
 here = "[...(__room()?__room().guests.values():[])].filter(g=>!g.me).map(g=>g.u.name).sort().join()"; heard = lambda t: f"__room().log.some(m=>m.x==={t!r})"
 try:
     with sync_playwright() as p:

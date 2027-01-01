@@ -183,3 +183,11 @@ your age
 your city
 the answers you keep open
 your line
+first.jsx: here today
+first.jsx: here yesterday
+first.jsx: here this week
+first.jsx: awake right now
+first.jsx: new here
+first.jsx: since today
+first.jsx: since yesterday
+first.jsx: for two days now

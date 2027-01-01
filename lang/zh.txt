@@ -12168,3 +12168,205 @@ Flowers go straight to the one you are talking to, and you choose which ones.
 
 If you turn 18 this year, Nek.uno asks once before you go in.
 如果你今年满18岁，进门之前Nek.uno会问你一次。
+first.jsx: here today
+今天来过
+first.jsx: here yesterday
+昨天来过
+first.jsx: here this week
+这周来过
+first.jsx: awake right now
+现在醒着
+first.jsx: new here
+刚来
+first.jsx: since today
+今天刚来
+first.jsx: since yesterday
+昨天刚来
+first.jsx: for two days now
+来了两天
+Somebody in {0}
+{0}的一个人
+Somebody out there
+某个地方的一个人
+Gave {0} of the same {1} answers as you:
+{1} 题里有 {0} 题和你答得一样：
+Then you see the name, and can say hello.
+之后就能看到名字，也能打招呼。
+This one is real:
+这一位是真人：
+These {0} are real:
+这 {0} 位是真人：
+The ten thousand are invented. {0}
+那一万个人是虚构的。{0}
+{0} of {1} like you
+{1} 题里 {0} 题像你
+Somewhere
+某个地方
+You both wrote about this:
+你们都写到了这个：
+Only {0} in 100 do.
+100 人里只有 {0} 人这么选。
+{0} in 100 do.
+100 人里有 {0} 人这么选。
+You both said “{0}”. {1}
+你们都选了“{0}”。{1}
+And these fit you too
+这几位也和你合拍
+{0} people for you
+给你的 {0} 个人
+Somebody for you
+给你的一个人
+Three hellos are out. That's plenty for one day.
+三个招呼已经送出去了。一天这样就够了。
+Most people look in once a day, so give them until tomorrow. Three new ones will be waiting for you then.
+大多数人一天来看一次，等到明天吧。那时会有三位新朋友等着你。
+Tell me when one answers
+有人回信就告诉我
+Show me more anyway
+还是想再看几位
+Somebody came in and knows nobody yet
+有人刚来，还谁都不认识
+Potoo asks the five who fit best to open the door. You are one of them.
+波图会请最合拍的五个人去开门。你是其中一个。
+Say welcome
+说声欢迎
+Not today
+今天不了
+You're new, so the five people who fit you best are asked to say hello when they look in. That can take a day.
+你刚来，所以最合拍的五个人上线时会收到提醒，请他们来跟你打招呼。可能要等一天。
+Somebody here wrote about that too:
+这里也有人写到这个：
+{0} people here wrote about that too:
+这里有 {0} 个人也写到这个：
+Then you hear it when {0} answers.
+这样 {0} 一回信你就知道。
+Then you hear it when somebody answers.
+这样有人回信你就知道。
+On an iPhone only what sits on the Home Screen may ring. It takes three taps:
+在 iPhone 上，只有主屏幕上的应用才能提醒你。只要三步：
+Tap the share button of Safari.
+点 Safari 的分享按钮。
+Choose "Add to Home Screen".
+选“添加到主屏幕”。
+Open Nek.uno from there, and say yes when it asks.
+从主屏幕打开 Nek.uno，它问你时点“允许”。
+Leave this open while you do it: the icon then brings your light along. If it ever starts empty, your two sentences bring it back.
+操作时别关掉这一页，图标会把你的光一起带过去。万一打开是空的，用你的两句话就能找回来。
+The icon starts empty. Choose "I already have a light" there and type your two sentences.
+图标第一次打开是空的。在那里选“我来过，找回我的光”，再输入你的两句话。
+Your light is still in Safari. Type your two sentences here, or start from there once more.
+你的光还在 Safari 里。在这里输入你的两句话，或者回到 Safari 再来一次。
+New here
+刚来
+Welcome in, {0}! I was new here too, not long ago. What brought you?
+欢迎你，{0}！不久前我也刚来。是什么把你带到这儿的？
+You wrote "{0}". I wrote about that too. Tell me more!
+你写了“{0}”。我也写到过这个。再多说一点吧！
+Say welcome to {0}.
+对 {0} 说声欢迎。
+Shall I tell you when somebody answers?
+有人回信时，要我告诉你吗？
+Also when Nek.uno is closed. Your browser makes up an address for that, and our notice board rings it when a letter for you hangs there. It learns no name and can read nothing.
+关掉 Nek.uno 也能收到。你的浏览器会为此生成一个地址，有信给你时，我们的公告板就敲一下这个地址。它不知道你是谁，也读不到任何内容。
+Find friends, love or company through the way you answer. With every question, the lights of those who'd say something else go dark. Who stays with you?
+用你的回答找到朋友、爱情或陪伴。每答一题，会说出别的答案的人，光就熄灭。最后谁会留在你身边？
+Free. No account, no email, no ads.
+免费。不用注册，不要邮箱，没有广告。
+One short page, and you can say hello.
+再填一小页，就能打招呼了。
+Free, no email, no phone number. You can change or delete all of it, any time.
+免费，不要邮箱，不要手机号。所有内容随时都能改，也能删除。
+I'm Potoo. I'll guess what you say.
+我是波图。我来猜你会选哪个。
+Also when Nek.uno is closed. Our notice board rings an address your browser made up. It learns no name and can read nothing.
+关掉 Nek.uno 也能收到。我们的公告板会敲一下你浏览器生成的地址。它不知道你是谁，也读不到任何内容。
+Works while this page is open somewhere. When our notice board can be reached, it also rings while Nek.uno is closed.
+只要这一页在某处开着就有效。能连上我们的公告板时，关掉 Nek.uno 也会提醒你。
+Works while this page is open somewhere, even in the background.
+只要这一页在某处开着就有效，在后台也行。
+home.jsx: Next
+下一步
+Potoo's guess
+波图猜的
+Find friends, love or company by the way you answer. Whoever would say something else goes dark. Who stays with you?
+用你的回答找到朋友、爱情或陪伴。答案不一样的人，光会熄灭。最后谁会留在你身边？
+Nobody is here yet. You are the first.
+这里还没有人。你是第一个。
+I can't reach anybody from here yet.
+从这里还连不到任何人。
+Your light stays on for whoever comes next. Until then, a friend is the best start.
+你的光会一直亮着，等下一个人来。在那之前，最好先找个朋友一起玩。
+This network lets no notice board through. Your answers are safe, and I'll keep trying. Another network often helps, and a friend's link works even without.
+这个网络连不上任何公告板。你的回答都还在，我会继续尝试。换个网络通常就好了，朋友的链接不靠公告板也能用。
+Anyone can read what you fill in here, for up to 30 days. Switch it off to show it only while you are here.
+你在这里填的内容，任何人都能看到，最多 30 天。关掉它，就只在你在线时给别人看。
+Keep any of them to yourself. It still helps you search.
+哪一个都可以只留给自己，照样能帮你找人。
+Your internet address stays hidden until you both write.
+在你们互相写信之前，你的网络地址不会让对方看到。
+Before you give a name, you see who is already here: real people who answered like you.
+还没留名字，就能看到谁已经在这儿了：和你答得很像的真人。
+Nobody comes in alone. When somebody new arrives, the five who fit best are asked to say welcome.
+没有人会独自走进来。有人刚到，波图就请最合拍的五个人去说声欢迎。
+Three people for you, each with a reason: what you both wrote about, in any language, or something rare you both said.
+给你的三个人，每位都有理由：你们都写到的事（不管用哪种语言），或者你们都选了的少见答案。
+Letters ring while Nek.uno is closed, now also in a browser and on an iPhone's Home Screen.
+关掉 Nek.uno 也会有来信提醒，现在浏览器和 iPhone 主屏幕上也行。
+When you put Nek.uno on the Home Screen of an iPhone, your light comes along.
+把 Nek.uno 添加到 iPhone 主屏幕时，你的光会跟着一起过去。
+After three hellos the day has done its work. Tomorrow three new people are waiting.
+打完三个招呼，今天就圆满了。明天还有三位新朋友等着你。
+1 Jan 2027
+2027年1月1日
+Tap the share button of the browser.
+点浏览器的分享按钮。
+Show me how
+教我怎么做
+Safari may forget you after a week without a visit. On the Home Screen it stays, and there it can ring when a letter arrives.
+一周不来，Safari 可能就把你忘了。放在主屏幕上就不会，而且有信来时还能提醒你。
+You have somebody to talk to.
+你已经有人可以说话了。
+So nobody new is suggested, and nobody new finds you. Letters arrive as always.
+所以不再给你介绍新朋友，新的人也找不到你。信还是照常送到。
+I'd like to meet people again
+我想再认识新朋友
+You and {0} have written to each other on {1} days.
+你和 {0} 已经互相写了 {1} 天的信。
+That's what all of this is for. If it is enough for now, Potoo stops introducing people and takes your light off the boards. Your letters stay.
+这一切就是为了这个。如果现在这样就够了，波图就不再给你介绍人，也会把你的光从公告板上取下来。你的信都会留着。
+Keep it quiet for a while
+先安静一阵子
+Go on as before
+跟以前一样
+I have somebody to talk to for now
+我现在有人可以说话了
+Nobody new is suggested, and nobody new finds you. Letters arrive as always.
+不再给你介绍新朋友，新的人也找不到你。信还是照常送到。
+There is no company in the middle: no account and no ads. Everything lives on your {0} and travels from phone to phone. What should be found while you sleep waits on public notice boards, most of them run by volunteers and one by us. It comes from IamI.Earth, and the code is open for anyone to read.
+中间没有公司：没有账号，也没有广告。一切都在你的{0}上，从手机传到手机。你睡着时也想被人找到的内容，会留在公开的公告板上，大多由志愿者维护，有一块是我们的。它由 IamI.Earth 制作，代码是公开的，谁都可以读。
+Letters can ring while Nek.uno is closed now
+现在关掉 Nek.uno 也能收到来信提醒
+Your browser makes up an address for that, and our notice board rings it when a letter for you hangs there. It learns no name and can read nothing.
+你的浏览器会为此生成一个地址，有信给你时，我们的公告板就敲一下这个地址。它不知道你是谁，也读不到任何内容。
+Only while it is open
+只在开着时提醒
+Safari may forget you after a week without a visit. On the Home Screen it stays.
+一周不来，Safari 可能就把你忘了。放在主屏幕上就不会。
+It takes three taps:
+只要三步：
+Open Nek.uno from there.
+从主屏幕打开 Nek.uno。
+Yes, tell me
+好，告诉我
+Nobody who looks for the same as you is here yet.
+这里还没有和你寻找同样东西的人。
+But one person here would like a friend.
+不过，这里有一个人想交朋友。
+But {0} people here would like a friend.
+不过，这里有 {0} 个人想交朋友。
+{0} If you look for friends too, you see them, and they see you.
+{0}如果你也想交朋友，就能看到他们，他们也能看到你。
+As soon as somebody comes who does, they stand right here. Until then you can look at everyone.
+一旦有这样的人来，就会出现在这里。在那之前，你可以看看所有人。
+Look for friends too
+也找朋友

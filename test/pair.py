@@ -26,7 +26,7 @@ try:
         for x in (A,B): x.evaluate("(__K.S.flags.more=1,__K.bump())"); x.wait_for_timeout(200); x.locator('[aria-label="Hold your light"]').scroll_into_view_if_needed(); bb=x.locator('[aria-label="Hold your light"]').bounding_box(); x.mouse.move(bb['x']+40,bb['y']+40); x.mouse.down()
         A.wait_for_timeout(2600); shot(A,'hold'); print('hold:', A.locator('text=Someone is holding theirs too').count(), B.locator('text=Someone is holding theirs too').count()); A.mouse.up(); B.mouse.up()
         # in sync
-        for x in (A,B): x.click('nav >> text=Play'); x.locator('text=Lights out').click()
+        for x in (A,B): x.click('nav >> text=Play'); (x.click('text=All the games') if not x.locator('text=Lights out').count() else None); x.locator('text=Lights out').click()
         A.wait_for_timeout(26000); print('lights:', A.locator('h2').inner_text(), '|', B.locator('h2').inner_text()); 
         # blocked for good
         B.evaluate("window.__back()"); B.evaluate("__K.block([...__K.S.people.values()].find(p=>!p.fake).id)"); B.wait_for_timeout(300); print('after block, B knows', B.evaluate("__K.real().length")); b.close()

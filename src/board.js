@@ -27,6 +27,7 @@ class Nostr {
       if (m[0] === 'EVENT' && m[1] === 'n' && m[2]) return this.b.told(m[2]);
       if (m[0] === 'EVENT' && m[2]) { const ev = m[2]; if (ev.kind === KIND) { if (typeof ev.content !== 'string') return; const xs = (ev.tags || []).filter(t => t[0] === 'x').map(t => t[1]); if (xs.length) { if (ev.content.length > 40) try { this.b.found(xs, unb64(ev.content)); } catch { } return; } const s = fromEvent(ev); if (s) this.b.slip(s, this, true); return; } const x = ((ev.tags || []).find(t => t[0] === 'x') || [])[1]; if (x && typeof ev.content === 'string') { try { this.b.got(x, unb64(ev.content), ev.kind === KEPT); } catch { } } }
       else if (m[0] === 'OK') { const w = this.sent.get(m[1]); this.sent.delete(m[1]); if (m[2] === false) this.refused = String(m[3]).slice(0, 80); else if (w) this.b.stored(this, w); else this.b.landed(this, m[1]); }
+      else if (m[0] === 'BELL') { const f = this.bell; this.bell = null; f && f(m); }
       else if (m[0] === 'EOSE') { if (m[1] === 'k') this.b.swept(); else if (m[1][0] === 'f') this.b.looked(this, m[1].slice(1)); }
     };
   }
@@ -42,6 +43,7 @@ class Nostr {
   keep(s) { const e = toEvent(s); this.sent.set(e.id, s); if (this.sent.size > 60) this.sent.delete(this.sent.keys().next().value); this.send(['EVENT', e]); }
   forget(D) { this.send(['EVENT', signed(D.ksk, 5, Array.from({ length: PARTS }, (_, n) => ['a', `${KIND}:${D.pid}:c${n}`]), '')]); }
   leaf(e) { this.send(['EVENT', e]); }
+  asks(m) { return new Promise(f => { if (!this.up) return f(null); const t = setTimeout(() => { this.bell = null; f(null); }, 6000); this.bell = r => { clearTimeout(t); f(r); }; this.send(m); }); }
   close() { this.dead = true; clearTimeout(this.rt); try { this.ws.close(); } catch { } }
 }
 const vint = n => { const l = []; do { let c = n % 128; n = Math.floor(n / 128); if (n) c |= 128; l.push(c); } while (n); return Uint8Array.from(l); }, str = x => { const b = te.encode(x); return cat(Uint8Array.of(b.length >> 8, b.length & 255), b); };
@@ -100,6 +102,8 @@ export class Board {
   leaf(name, ev, f) { const l = { ev, f, did: new Set() }; this.leaves.delete(name); this.leaves.set(name, l); if (this.leaves.size > 40) this.leaves.delete(this.leaves.keys().next().value); for (const r of this.r) this.hang(l, r); } hang(l, r) { if (!r.up || !r.leaf || l.did.has(r.url)) return; l.did.add(r.url); r.leaf(l.ev); }
   landed(r, id) { for (const l of this.leaves.values()) if (l.ev.id === id) return l.f && l.f(r.url); }
   pluck(name, sk, d) { this.leaves.delete(name); for (const r of this.r) if (r.up && r.leaf) r.fall({ id: 's' + name, sk, d }); }
+  // Boards that can ring a closed browser: our own, or one that somebody runs themselves. The public ones are never asked.
+  ringers() { return this.r.filter(r => r.up && r.asks && (r.url === RELAYS[0] || !RELAYS.includes(r.url))); }
   /* ----- shelves ----- */
   stand(s) { const old = this.stands.get(s.id); if (old && old.key === s.key) return; s.did = new Set(s.had); this.stands.set(s.id, s); this.place(s); }
   place(s) { for (const r of this.r) if (r.up && !s.did.has(r.url) && (!s.half || this.half(s).includes(r))) { s.did.add(r.url); setTimeout(() => { if (this.stands.get(s.id) !== s) return; if (r.up) { r.stand(s); s.told && s.told(r.url); } else s.did.delete(r.url); }, s.wait ? s.wait * (.25 + .75 * Math.random()) : 0); } }

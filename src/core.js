@@ -10,9 +10,9 @@ import { Board, RELAYS } from './board.js'; import * as Crowd from './crowd.js';
 import { Hub } from './rtc.js';
 import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import * as Brief from './brief.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
-import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
+import * as First from './first.js'; import * as Echo from './echo.js'; import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '7.7', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
+export const VERSION = 7, RELEASE = '8.0', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -22,7 +22,7 @@ const blankMe = () => ({ name: '', born: 0, gender: 0, wants: 0, seek: [], city:
 export const hosted = typeof location !== 'undefined' && location.protocol === 'http:' && location.pathname.startsWith('/app/');
 export const S = {
   rev: 0, ready: false, me: blankMe(), people: new Map(), chats: {}, set: { sound: true, motion: !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches), jump: 8, practice: true, lan: true, net: true, found: true, hideIp: false, direct: '', relays: null, notify: false, ear: null, hotelPing: false, room: '', web: '' },
-  potoo: { right: 0, total: 0, streak: 0, best: 0, log: [] }, nights: {}, skip: {}, nets: [], reads: {}, holds: [], best: null, notes: { read: 0 }, flags: {}, gift: null, peers: 0, boards: 0, awake: 0, lan: 0,
+  potoo: { right: 0, total: 0, streak: 0, best: 0, log: [] }, nights: {}, skip: {}, nets: [], reads: {}, holds: [], best: null, notes: { read: 0 }, flags: {}, gift: null, peers: 0, boards: 0, bell: false, awake: 0, lan: 0,
   passed: {}, walk: {}, doors: [], veil: {}, decks: {}, jar: [], sent: {}, hunt: {}, intro: {}, drafts: {}, duets: {}, things: { dew: 0, used: 0, n: 0, bag: [], spare: [], wear: [], knit: {}, nights: [] }, fresh: null, lamps: [], short: {}, wish: null, keys: noKeys(), memory: false, moved: null, safe: { boards: 0, friends: 0, at: 0 }, welcome: false,
 };
 let db, ent, D, dev, sk, pk, m, X, G, board, hub, lan, home, dirtyMatch = 1, lastCats = [];
@@ -77,8 +77,10 @@ const events = {}; export const on = (e, f) => { (events[e] = events[e] || new S
 export function rebuild() { X = E.person(m, S.me.ans, { kept: S.me.kept, passed: S.passed }); X.extra = S.me.extra; dirtyMatch++; oddsCache = {}; if (S.ready) rankSoon(900); }
 export const publicAns = () => { const o = {}; for (const q in S.me.ans) if (!S.me.hidden[q]) o[q] = S.me.ans[q]; return o; };
 // A light is only signed again when something in it changed, or twice a day as a sign of life. Each new one gets a higher number than the last.
+// The day somebody came in stays on their light for a week, so that others can say hello. A light that is brought to another phone isn't new.
+const since = () => S.flags.on && Date.now() - S.flags.on < First.WEEK * 864e5 && S.flags.on - (S.me.created || S.flags.on) < First.WEEK * 864e5 ? Math.floor(S.flags.on / 864e5) : 0;
 const lit = {}; export function myLight(extra = {}) {
-  const p = { ...S.me, ans: publicAns(), letter: !!S.me.letter, lesson: S.me.taste, tags: marks(), sealed: sealed(), wear: S.things.wear, page: pageOut().id, key: G.locks ? G.locks.open() : null, lamp: lampLight(), line: short(S.me.line), prompts: S.me.prompts.map(([k, t]) => [k, short(t)]), ...extra }, { hidden, created, taste, more, ...pub_ } = p, key = JSON.stringify({ ...pub_, tags: hex(p.tags) }), slot = p.sealed ? 1 : 0, o = lit[slot];
+  const p = { ...S.me, ans: publicAns(), letter: !!S.me.letter, lesson: S.me.taste, tags: marks(), sealed: sealed(), wear: S.things.wear, page: pageOut().id, key: G.locks ? G.locks.open() : null, lamp: lampLight(), line: short(S.me.line), prompts: S.me.prompts.map(([k, t]) => [k, short(t)]), since: since(), ...extra }, { hidden, created, taste, more, ...pub_ } = p, key = JSON.stringify({ ...pub_, tags: hex(p.tags) }), slot = p.sealed ? 1 : 0, o = lit[slot];
   if (o && o.key === key && Date.now() - o.at < 12 * 36e5) return o.b; const seq = Math.max(mins(), (S.flags.seq || 0) + 1); S.flags.seq = seq; persist('flags'); let b = pack(p, sk, seq); if (b.length > 1990) b = pack({ ...p, extra: {}, lesson: null }, sk, seq); lit[slot] = { key, at: Date.now(), b }; return b;
 }
 let pubTimer = null, lastPub = 0;
@@ -509,8 +511,37 @@ export const crowdOf = (P, seek) => Crowd.square(roomModel(), P, seek);
 /* ---------- reasons ---------- */
 // What two people share that is actually worth mentioning. "We both like music" is a census, not a reason.
 export function reasons(p, max = .36) { const o = [], a = S.me.ans, b = p.u.ans; for (const q in b) { const x = a[q]; if (!x || x.a !== b[q].a || S.me.hidden[q]) continue; const r = m.P[q * 4 + x.a]; if (r <= max) o.push({ q: +q, a: x.a, p: r }); } for (const i in p.u.kept || {}) if (S.me.kept[i] && m.F[i] <= max) o.push({ f: +i, p: m.F[i] }); return o.sort((x, y) => x.p - y.p); }
+/* ---------- nobody comes in alone ---------- */
+// What two people wrote about, each in their own words: [[thing, my word, their word]].
+export const echoes = (u, mine = Echo.said(S.me)) => Echo.echo(mine, Echo.said(u));
+export const echoLine = (u, w) => [u.line, ...(u.prompts || []).map(x => x[1]), ...(u.plans || []).map(x => x[1])].find(t => t && t.toLowerCase().includes(w)) || '';
+// Who else has written about what is in this text, most in common first.
+export function alike(text, max = 3) { if (!Object.keys(Echo.about(text)).length) return []; return real().map(p => ({ p, e: Echo.echo(text, Echo.said(p.u)) })).filter(x => x.e.length).sort((a, b) => Echo.strong(b.e) - Echo.strong(a.e) || b.p.u.seq - a.p.u.seq).slice(0, max); }
+export const awakeNow = id => G.peers.has(id) || !!(hub && hub.around.has(id)); export const isNew = u => First.isNew(u); export const lastHere = u => Math.max(0, (mins() - u.seq) / First.DAY);
+// base: how well they fit. Somebody to talk to, who was here lately, near and with a word about themselves, comes before a slightly better number.
+export function worth(p, base) { const d = km(S.me.city, p.u.city); return First.worth({ base, ...First.between({ langs: S.me.langs, born: S.me.born }, p.u, mins(), { near: d !== null && d <= 60, echo: Echo.strong(echoes(p.u)), awake: awakeNow(p.id), fresh: isNew(p.u) }) }); }
+// Before somebody has a name here: who of the real people answered the first six like them.
+export function already(n = 3, langs = []) {
+  const o = []; for (const p of real()) { if (p.u.sealed || p.u.gone || lastHere(p.u) > 25) continue; let s = 0, k = 0; for (const q of SIX) { const a = p.u.ans[q], b = S.me.ans[q]; if (a && b) { k++; if (a.a === b.a) s++; } } if (s < 2 || k < 5) continue; o.push({ p, s, k, v: First.worth({ base: 100 * s / 6, ...First.between({ langs }, p.u, mins()) }) }); }
+  o.sort((a, b) => b.v - a.v); const l = []; for (const x of o) if (l.length < n && (o.length < n + 3 || !l.some(y => y.p.u.city === x.p.u.city))) l.push(x); for (const x of o) if (l.length < n && !l.includes(x)) l.push(x); return l;
+}
+// Somebody came in and knows nobody. If this phone is one of the five that should open the door, it asks its owner.
+let guestMemo = { key: '', l: [] }; export function guests() {
+  if (S.flags.rest || !S.ready || !S.flags.on || !S.me.name || S.moved || sealed() || !S.set.net) return []; const key = [S.people.size, Object.keys(S.chats).length, Object.keys(S.flags.hail || {}).length, S.awake, Math.floor(Date.now() / 3e5)].join(); if (guestMemo.key === key) return guestMemo.l; const t = mins(), R = real(), hail = S.flags.hail || {}, me = { id: myId(), langs: S.me.langs, born: S.me.born, ans: publicAns(), seq: t, since: since() }, all = [me, ...R.map(p => p.u)];
+  const l = R.filter(p => isNew(p.u) && lastHere(p.u) < 3 && !hail[p.id] && !(S.chats[p.id] && S.chats[p.id].msgs.length)).sort((a, b) => b.u.since - a.u.since || b.u.seq - a.u.seq).slice(0, 60).filter(p => First.hosts(p.u, all, t).includes(me.id)).slice(0, 2); guestMemo = { key, l }; return l;
+}
+export const ownBoards = () => board ? board.ringers() : [], ownAddresses = () => (board ? board.list : RELAYS).filter(u => /^wss?:/.test(u) && (u === RELAYS[0] || !RELAYS.includes(u))).slice(0, 4), noteNow = () => { dirty = true; lastNote = 0; changed(0); }; // a fresh copy for whoever comes for it
+export const boxes = () => G.tagsAhead(24); // the numbers of my letter boxes for the next half year
+// Somebody has found a person to talk to and wants it quiet for a while. That is what this place is for. Letters still arrive.
+export function rest(v) { const r = S.flags.rest; if (!!r === !!v) return; S.flags.rest = v ? { at: Date.now(), found: S.set.found ? 1 : 0 } : 0; persist('flags'); if (v) setFound(false); else if (r.found) setFound(true); bump(); }
+// Whoever was here before me doesn't need me at the door, however new they are.
+export function arrived() { const n = nightNo(); S.flags.hail = Object.fromEntries(real().filter(p => isNew(p.u)).slice(0, 200).map(p => [p.id, n])); persist('flags'); }
+export function hailed(id) { S.flags.hail = Object.fromEntries([...Object.entries(S.flags.hail || {}).slice(-200), [id, nightNo()]]); persist('flags'); bump(); }
+// First hellos that went out today. After three, the day has done its work.
+export const helloToday = () => Object.values(S.chats).filter(({ msgs: [m] }) => m && m.me && (m.t === 'flash' || m.t === 'bunch') && nightNo(new Date(m.at)) === nightNo()).length;
 // One introduction a night, and only if there is a reason nobody could call a coincidence.
 export function tonight() {
+  if (S.flags.rest) return null;
   const n = nightNo(); if (S.intro.n === n) return S.intro.id && S.people.has(S.intro.id) ? S.people.get(S.intro.id) : null; const R = real(); if (!S.ready || !R.length || answered() < 10) return null; const seen = S.flags.intros || {}, seek = S.me.seek[0] || 'love'; let best = null;
   for (const p of R) { if (seen[p.id] || (S.chats[p.id] && S.chats[p.id].msgs.length) || (S.veil[p.id] && Object.keys(S.veil[p.id].want || {}).length)) continue; const w = reasons(p).slice(0, 3); if (!w.length) continue; const one = E.together(w.map(x => x.p)); if (R.length > 12 && one < R.length * 2) continue; const v = Math.log(one) + fit(p, seek).score / 30; if (!best || v > best.v) best = { v, p }; }
   S.intro = { n, id: best ? best.p.id : null, of: R.length }; if (best) { S.flags.intros = Object.fromEntries([...Object.entries(seen).slice(-400), [best.p.id, n]]); persist('flags'); } persist('intro'); return best ? best.p : null;

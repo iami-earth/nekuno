@@ -12130,3 +12130,203 @@ Las flores van directas a la persona con la que hablas, y tú eliges cuáles.
 
 If you turn 18 this year, Nek.uno asks once before you go in.
 Si cumples 18 este año, Nek.uno te pregunta una vez antes de entrar.
+first.jsx: here today
+hoy por aquí
+first.jsx: here yesterday
+ayer por aquí
+first.jsx: here this week
+esta semana por aquí
+first.jsx: awake right now
+ahora mismo está aquí
+first.jsx: new here
+acaba de llegar
+first.jsx: since today
+llegó hoy
+first.jsx: since yesterday
+llegó ayer
+first.jsx: for two days now
+llegó hace dos días
+Somebody in {0}
+Alguien en {0}
+Somebody out there
+Alguien ahí fuera
+Gave {0} of the same {1} answers as you:
+En {0} de {1} preguntas dijo lo mismo que tú:
+Then you see the name, and can say hello.
+Después ves su nombre y puedes saludar.
+This one is real:
+Esta persona es real:
+These {0} are real:
+Estas {0} son reales:
+The ten thousand are invented. {0}
+Las diez mil son inventadas. {0}
+{0} of {1} like you
+{0} de {1} como tú
+Somewhere
+En algún lugar
+You both wrote about this:
+Los dos habéis escrito sobre esto:
+Only {0} in 100 do.
+Solo {0} de cada 100.
+{0} in 100 do.
+{0} de cada 100.
+You both said “{0}”. {1}
+Los dos dijisteis «{0}». {1}
+And these fit you too
+Y estas personas también encajan contigo
+{0} people for you
+{0} personas para ti
+Somebody for you
+Alguien para ti
+Three hellos are out. That's plenty for one day.
+Tres saludos en camino. Es de sobra para un día.
+Most people look in once a day, so give them until tomorrow. Three new ones will be waiting for you then.
+Casi todo el mundo se asoma una vez al día, así que dales hasta mañana. Entonces te esperarán otras tres personas.
+Tell me when one answers
+Avísame cuando alguien responda
+Show me more anyway
+Enséñame más de todos modos
+Somebody came in and knows nobody yet
+Ha llegado alguien que aún no conoce a nadie
+Potoo asks the five who fit best to open the door. You are one of them.
+Potoo pide a las cinco personas que mejor encajan que abran la puerta. Eres una de ellas.
+Say welcome
+Dar la bienvenida
+Not today
+Hoy no
+You're new, so the five people who fit you best are asked to say hello when they look in. That can take a day.
+Acabas de llegar, así que a las cinco personas que mejor encajan contigo se les pide que te saluden cuando se asomen. Puede tardar un día.
+Somebody here wrote about that too:
+Alguien aquí también ha escrito sobre eso:
+{0} people here wrote about that too:
+{0} personas aquí también han escrito sobre eso:
+Then you hear it when {0} answers.
+Así te enteras cuando {0} responda.
+Then you hear it when somebody answers.
+Así te enteras cuando alguien responda.
+On an iPhone only what sits on the Home Screen may ring. It takes three taps:
+En un iPhone solo puede avisar lo que está en la pantalla de inicio. Son tres toques:
+Tap the share button of Safari.
+Toca el botón de compartir de Safari.
+Choose "Add to Home Screen".
+Elige "Añadir a pantalla de inicio".
+Open Nek.uno from there, and say yes when it asks.
+Abre Nek.uno desde ahí y di que sí cuando pregunte.
+Leave this open while you do it: the icon then brings your light along. If it ever starts empty, your two sentences bring it back.
+Deja esto abierto mientras lo haces: así el icono se lleva tu luz. Si alguna vez empieza vacío, tus dos frases la traen de vuelta.
+The icon starts empty. Choose "I already have a light" there and type your two sentences.
+El icono empieza vacío. Elige allí "Ya tengo una luz" y escribe tus dos frases.
+Your light is still in Safari. Type your two sentences here, or start from there once more.
+Tu luz sigue en Safari. Escribe aquí tus dos frases, o empieza otra vez desde allí.
+New here
+Acaba de llegar
+Welcome in, {0}! I was new here too, not long ago. What brought you?
+¡Hola, {0}, qué bien que hayas venido! Yo también acababa de llegar hace nada. ¿Qué te ha traído aquí?
+You wrote "{0}". I wrote about that too. Tell me more!
+Has escrito "{0}". Yo también he escrito sobre eso. ¡Cuéntame más!
+Say welcome to {0}.
+Dale la bienvenida a {0}.
+Shall I tell you when somebody answers?
+¿Te aviso cuando alguien responda?
+Also when Nek.uno is closed. Your browser makes up an address for that, and our notice board rings it when a letter for you hangs there. It learns no name and can read nothing.
+También con Nek.uno cerrado. Tu navegador inventa una dirección para eso, y nuestro tablón la llama cuando hay una carta para ti. No sabe ningún nombre y no puede leer nada.
+Find friends, love or company through the way you answer. With every question, the lights of those who'd say something else go dark. Who stays with you?
+Encuentra amigos, amor o compañía por tu forma de responder. Con cada pregunta se apagan las luces de quienes dirían otra cosa. ¿Quién se queda contigo?
+Free. No account, no email, no ads.
+Gratis. Sin cuenta, sin correo, sin anuncios.
+One short page, and you can say hello.
+Una página corta y ya puedes saludar.
+Free, no email, no phone number. You can change or delete all of it, any time.
+Gratis, sin correo ni teléfono. Puedes cambiar todo o borrarlo cuando quieras.
+I'm Potoo. I'll guess what you say.
+Soy Potoo. Voy a adivinar qué dices.
+Also when Nek.uno is closed. Our notice board rings an address your browser made up. It learns no name and can read nothing.
+También con Nek.uno cerrado. Nuestro tablón llama a una dirección que inventó tu navegador. No sabe ningún nombre y no puede leer nada.
+Works while this page is open somewhere. When our notice board can be reached, it also rings while Nek.uno is closed.
+Funciona mientras esta página esté abierta en algún sitio. Cuando se puede llegar a nuestro tablón, también avisa con Nek.uno cerrado.
+Works while this page is open somewhere, even in the background.
+Funciona mientras esta página esté abierta en algún sitio, también en segundo plano.
+Potoo's guess
+según Potoo
+Find friends, love or company by the way you answer. Whoever would say something else goes dark. Who stays with you?
+Encuentra amigos, amor o compañía por tu forma de responder. Quien diría otra cosa se apaga. ¿Quién se queda contigo?
+Nobody is here yet. You are the first.
+Aún no hay nadie. Tú llegas primero.
+I can't reach anybody from here yet.
+Desde aquí aún no puedo llegar a nadie.
+Your light stays on for whoever comes next. Until then, a friend is the best start.
+Tu luz se queda encendida para quien llegue después. Mientras tanto, lo mejor es empezar con un amigo.
+This network lets no notice board through. Your answers are safe, and I'll keep trying. Another network often helps, and a friend's link works even without.
+Esta red no deja pasar ningún tablón. Tus respuestas están a salvo y seguiré probando. Otra red suele ayudar, y el enlace de un amigo funciona incluso sin ella.
+Anyone can read what you fill in here, for up to 30 days. Switch it off to show it only while you are here.
+Cualquiera puede leer lo que pongas aquí, durante 30 días como mucho. Apágalo para mostrarlo solo mientras estés aquí.
+Keep any of them to yourself. It still helps you search.
+Guárdate la que quieras. Te sigue ayudando a buscar.
+Your internet address stays hidden until you both write.
+Tu dirección de internet queda oculta hasta que os escribáis los dos.
+Before you give a name, you see who is already here: real people who answered like you.
+Antes de dar un nombre ves quién está ya aquí: personas reales que respondieron como tú.
+Nobody comes in alone. When somebody new arrives, the five who fit best are asked to say welcome.
+Nadie entra a solas. Cuando llega alguien, se pide a las cinco personas que mejor encajan que le den la bienvenida.
+Three people for you, each with a reason: what you both wrote about, in any language, or something rare you both said.
+Tres personas para ti, cada una con su porqué: algo sobre lo que habéis escrito los dos, en cualquier idioma, o algo poco común que dijisteis ambos.
+Letters ring while Nek.uno is closed, now also in a browser and on an iPhone's Home Screen.
+Las cartas avisan con Nek.uno cerrado, ahora también en el navegador y en la pantalla de inicio del iPhone.
+When you put Nek.uno on the Home Screen of an iPhone, your light comes along.
+Si pones Nek.uno en la pantalla de inicio de un iPhone, tu luz se va contigo.
+After three hellos the day has done its work. Tomorrow three new people are waiting.
+Después de tres saludos, el día ya ha cumplido. Mañana te esperan otras tres personas.
+1 Jan 2027
+1 ene 2027
+Tap the share button of the browser.
+Toca el botón de compartir del navegador.
+Show me how
+Enséñame cómo
+Safari may forget you after a week without a visit. On the Home Screen it stays, and there it can ring when a letter arrives.
+Safari puede olvidarte tras una semana sin visitas. En la pantalla de inicio todo se queda, y allí puede avisarte cuando llega una carta.
+You have somebody to talk to.
+Tienes con quién hablar.
+So nobody new is suggested, and nobody new finds you. Letters arrive as always.
+Así que no se te presenta a nadie nuevo y nadie nuevo te encuentra. Las cartas llegan como siempre.
+I'd like to meet people again
+Quiero volver a conocer gente
+You and {0} have written to each other on {1} days.
+Tú y {0} os habéis escrito en {1} días distintos.
+That's what all of this is for. If it is enough for now, Potoo stops introducing people and takes your light off the boards. Your letters stay.
+Para eso existe todo esto. Si por ahora te basta, Potoo deja de presentarte gente y retira tu luz de los tablones. Tus cartas se quedan.
+Keep it quiet for a while
+Un tiempo de calma
+Go on as before
+Seguir como hasta ahora
+I have somebody to talk to for now
+Por ahora tengo con quién hablar
+Nobody new is suggested, and nobody new finds you. Letters arrive as always.
+No se te presenta a nadie nuevo y nadie nuevo te encuentra. Las cartas llegan como siempre.
+There is no company in the middle: no account and no ads. Everything lives on your {0} and travels from phone to phone. What should be found while you sleep waits on public notice boards, most of them run by volunteers and one by us. It comes from IamI.Earth, and the code is open for anyone to read.
+No hay ninguna empresa en medio: ni cuenta ni anuncios. Todo vive en tu {0} y viaja de móvil a móvil. Lo que deba encontrarse mientras duermes espera en tablones públicos, casi todos de personas voluntarias y uno nuestro. Lo hace IamI.Earth, y el código está abierto para que lo lea cualquiera.
+Letters can ring while Nek.uno is closed now
+Ahora las cartas avisan con Nek.uno cerrado
+Your browser makes up an address for that, and our notice board rings it when a letter for you hangs there. It learns no name and can read nothing.
+Tu navegador inventa una dirección para eso, y nuestro tablón la llama cuando hay una carta para ti. No sabe ningún nombre y no puede leer nada.
+Only while it is open
+Solo mientras esté abierto
+Safari may forget you after a week without a visit. On the Home Screen it stays.
+Safari puede olvidarte tras una semana sin visitas. En la pantalla de inicio todo se queda.
+It takes three taps:
+Son tres toques:
+Open Nek.uno from there.
+Abre Nek.uno desde ahí.
+Yes, tell me
+Sí, avísame
+Nobody who looks for the same as you is here yet.
+Todavía no hay nadie que busque lo mismo que tú.
+But one person here would like a friend.
+Pero hay una persona a quien le gustaría tener una amistad.
+But {0} people here would like a friend.
+Pero hay {0} personas a quienes les gustaría tener una amistad.
+{0} If you look for friends too, you see them, and they see you.
+{0} Si tú también buscas amistad, las ves, y te ven.
+As soon as somebody comes who does, they stand right here. Until then you can look at everyone.
+En cuanto venga alguien que sí, aparece justo aquí. Hasta entonces puedes mirar a todo el mundo.
+Look for friends too
+Buscar también amistad

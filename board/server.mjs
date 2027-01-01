@@ -1,8 +1,10 @@
 // A notice board anybody can run: a small Nostr relay that only knows the four kinds of note Nek.uno puts up.
 // It sees sealed noise. It writes down no addresses, keeps notes until their date, and throws the oldest away when it is full.
-//   node board/server.mjs        PORT=3127 HOST=127.0.0.1 STORE=./notes.jsonl MAXMB=80
+// It can also ring a phone whose browser is closed: the browser makes up an address for that, the phone leaves it here beside the numbers of its own
+// letter boxes, and when a letter for one of them is hung up, the address gets an empty push. No name, no text, and nobody here knows who it is.
+//   node board/server.mjs        PORT=3127 HOST=127.0.0.1 STORE=./notes.jsonl MAXMB=80 RING=1 CONTACT=https://nek.uno/
 // Put a web server with https in front of it (see README.md in this folder) and add wss://your.address/board in Settings, Your own notice boards.
-import http from 'node:http'; import fs from 'node:fs'; import { WebSocketServer } from 'ws'; import { schnorr } from '@noble/curves/secp256k1.js'; import { sha256 } from '@noble/hashes/sha2.js';
+import http from 'node:http'; import fs from 'node:fs'; import crypto from 'node:crypto'; import path from 'node:path'; import { WebSocketServer } from 'ws'; import { schnorr } from '@noble/curves/secp256k1.js'; import { sha256 } from '@noble/hashes/sha2.js';
 const env = process.env, PORT = +env.PORT || 3127, HOST = env.HOST || '127.0.0.1', STORE = env.STORE || './notes.jsonl', MAX = (+env.MAXMB || 80) * 1e6;
 const LIVE = 21077, KEPT = 4277, SHELF = 30078, GONE = 5, DAY = 86400, LONGEST = 400 * DAY, BIG = 128 * 1024;
 const now = () => Math.floor(Date.now() / 1000), hx = (s, n) => typeof s === 'string' && s.length === n && /^[0-9a-f]+$/.test(s), unhex = s => Uint8Array.from(Buffer.from(s, 'hex')), tag = (e, k) => (e.tags.find(t => t[0] === k) || [])[1], xs = e => e.tags.filter(t => t[0] === 'x').map(t => t[1]);
@@ -24,6 +26,29 @@ const write = e => { lines++; if (out) out.write(JSON.stringify(e) + '\n'); };
 function tidy() { const t = now(); for (const e of [...notes.values()]) if (e.till <= t) drop(e); if (lines > notes.size * 2 + 500) { const f = STORE + '.new'; fs.writeFileSync(f, [...notes.values()].map(e => JSON.stringify(e) + '\n').join(''), { mode: 0o600 }); fs.renameSync(f, STORE); if (out) out.end(); out = fs.createWriteStream(STORE, { flags: 'a', mode: 0o600 }); lines = notes.size; } }
 if (fs.existsSync(STORE)) for (const l of fs.readFileSync(STORE, 'utf8').split('\n')) if (l) try { take(JSON.parse(l), false); lines++; } catch { }
 out = fs.createWriteStream(STORE, { flags: 'a', mode: 0o600 }); tidy(); setInterval(tidy, 600000);
+
+/* ----- the bell ----- */
+// Web Push (RFC 8030, 8292) without a payload. The key pair is made on the first start and stays in the folder of the notes.
+const PUSH = /^https:\/\/(fcm\.googleapis\.com|jmt17\.google\.com|updates\.push\.services\.mozilla\.com|[\w-]+\.push\.apple\.com|[\w.-]+\.notify\.windows\.com)\//, TEST = env.PUSHTEST || '', BELLS = path.join(path.dirname(STORE), path.basename(STORE, '.jsonl') + '.bells.json'), KEYS = path.join(path.dirname(STORE), path.basename(STORE, '.jsonl') + '.key.json');
+const u64 = b => Buffer.from(b).toString('base64url'), rings = env.RING !== '0', bells = new Map(), atBox = new Map(); let pushKey = null, pushPub = '', bellT = null; const passes = new Map();
+if (rings) { try { pushKey = crypto.createPrivateKey({ key: JSON.parse(fs.readFileSync(KEYS, 'utf8')), format: 'jwk' }); } catch { const k = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); pushKey = k.privateKey; fs.writeFileSync(KEYS, JSON.stringify(pushKey.export({ format: 'jwk' })), { mode: 0o600 }); } const j = pushKey.export({ format: 'jwk' }); pushPub = u64(Buffer.concat([Buffer.of(4), Buffer.from(j.x, 'base64url'), Buffer.from(j.y, 'base64url')])); try { for (const b of JSON.parse(fs.readFileSync(BELLS, 'utf8'))) hangBell(b); } catch { } }
+function hangBell(b) { cutBell(b.e); if (!b.x.length || b.till <= now()) return; bells.set(b.e, b); for (const x of b.x) into(atBox, x, b); }
+function cutBell(e) { const b = bells.get(e); if (!b) return; bells.delete(e); for (const x of b.x) from(atBox, x, b); }
+function keepBells() { clearTimeout(bellT); bellT = setTimeout(() => { for (const b of [...bells.values()]) if (b.till <= now()) cutBell(b.e); fs.writeFile(BELLS + '.new', JSON.stringify([...bells.values()].map(({ e, x, till }) => ({ e, x, till }))), { mode: 0o600 }, err => { if (!err) fs.rename(BELLS + '.new', BELLS, () => { }); }); }, 1500); }
+// Whoever is asked to carry the push wants to know who sends it: a signature that is good for twelve hours.
+function pass(aud) { const p = passes.get(aud); if (p && p.till > now() + 3600) return p.t; const till = now() + 12 * 3600, h = u64(JSON.stringify({ typ: 'JWT', alg: 'ES256' })) + '.' + u64(JSON.stringify({ aud, exp: till, sub: env.CONTACT || 'https://nek.uno/' })), t = h + '.' + u64(crypto.sign('sha256', Buffer.from(h), { key: pushKey, dsaEncoding: 'ieee-p1363' })); passes.set(aud, { t, till }); return t; }
+// A letter for somebody whose page is closed. Once a minute at most, and forty times a day. Three rings that nobody follows are enough: then once a day, until the page is opened again.
+async function ringFor(e) {
+  for (const x of xs(e)) for (const b of atBox.get(x) || []) {
+    if ([...(bell.get('x' + x) || [])].some(s => !s.slow)) continue; const t = Date.now(), d = Math.floor(t / 864e5); if (b.day !== d) { b.day = d; b.n = 0; } if (t - (b.last || 0) < (TEST ? 300 : 60000) || b.n >= 40 || (b.miss >= 3 && t - b.last < (TEST ? 1500 : 20 * 36e5))) continue; b.last = t; b.n++; b.miss = (b.miss || 0) + 1;
+    try { const r = await fetch(b.e, { method: 'POST', headers: { TTL: String(3 * DAY), Urgency: 'high', Topic: 'letter', Authorization: `vapid t=${pass(new URL(b.e).origin)}, k=${pushPub}` }, signal: AbortSignal.timeout(15000), redirect: 'error' }); if (r.status === 404 || r.status === 410) { cutBell(b.e); keepBells(); } } catch { }
+  }
+}
+// ['BELL'] asks for the key, ['BELL', key, { e: address, x: my letter boxes }] hangs one up or, with no boxes, takes it down.
+function bellFor(s, m) {
+  if (!rings) return say(s, ['BELL', '']); const o = m[2]; if (!o) return say(s, ['BELL', pushPub]); const e = o.e, ok = m[1] === pushPub && typeof e === 'string' && e.length < 1200 && (PUSH.test(e) || (TEST && e.startsWith(TEST))) && Array.isArray(o.x) && o.x.length <= 60 && o.x.every(x => hx(x, x && x.length) && x.length >= 16 && x.length <= 64); if (!ok) return say(s, ['BELL', pushPub, false]);
+  if (!o.x.length) cutBell(e); else { if (!bells.has(e) && bells.size >= 50000) return say(s, ['BELL', pushPub, false]); const had = bells.get(e); hangBell({ e, x: [...new Set(o.x)], till: now() + 200 * DAY, last: had && had.last, n: had && had.n, day: had && had.day }); } keepBells(); say(s, ['BELL', pushPub, true]);
+}
 
 /* ----- who is listening ----- */
 const bell = new Map(); // x -> everybody who asked about it
@@ -47,9 +72,9 @@ wss.on('connection', (s, q) => {
   s.on('pong', () => { s.awake = true; }); s.on('error', () => { }); s.on('close', () => { for (const id of [...s.asks.keys()]) hush(s, id); const k = homes.get(home) - 1; k > 0 ? homes.set(home, k) : homes.delete(home); });
   s.on('message', d => {
     s.awake = true; let m; try { m = JSON.parse(d); } catch { return; } if (!Array.isArray(m)) return;
-    if (m[0] === 'EVENT') { const e = m[1], id = e && e.id; if (!cost(1 + d.length / 16384)) return say(s, ['OK', id, false, 'rate-limited: slow down']); const no = check(e); if (no) return say(s, ['OK', id, false, no]); const note = strip(e), had = notes.has(id), why = e.kind === LIVE ? '' : take(note); say(s, ['OK', id, !why, why && 'duplicate: ' + why]); if (!why && !had && e.kind !== GONE) spread(note); }
-    else if (m[0] === 'REQ') { const id = m[1], q = m.slice(2, 14); if (typeof id !== 'string' || id.length > 64) return; if (!cost(2)) return say(s, ['CLOSED', id, 'rate-limited: slow down']); if (!q.length || !q.every(good)) return say(s, ['CLOSED', id, 'invalid: ask for something by name']); hush(s, id); if (s.asks.size > 40) return say(s, ['CLOSED', id, 'error: too many questions']); s.asks.set(id, q); for (const x of names(q)) into(bell, x, s); const seen = new Set(); for (const f of q) for (const e of found(f)) if (!seen.has(e.id)) { seen.add(e.id); say(s, ['EVENT', id, strip(e)]); } say(s, ['EOSE', id]); }
-    else if (m[0] === 'CLOSE' && typeof m[1] === 'string') hush(s, m[1]);
+    if (m[0] === 'EVENT') { const e = m[1], id = e && e.id; if (!cost(1 + d.length / 16384)) return say(s, ['OK', id, false, 'rate-limited: slow down']); const no = check(e); if (no) return say(s, ['OK', id, false, no]); const note = strip(e), had = notes.has(id), why = e.kind === LIVE ? '' : take(note); say(s, ['OK', id, !why, why && 'duplicate: ' + why]); if (!why && !had && e.kind !== GONE) { spread(note); if (rings && e.kind === KEPT && tag(e, 's') !== '1') ringFor(note); } }
+    else if (m[0] === 'REQ') { const id = m[1], q = m.slice(2, 14); if (typeof id !== 'string' || id.length > 64) return; if (!cost(2)) return say(s, ['CLOSED', id, 'rate-limited: slow down']); if (!q.length || !q.every(good)) return say(s, ['CLOSED', id, 'invalid: ask for something by name']); hush(s, id); if (s.asks.size > 40) return say(s, ['CLOSED', id, 'error: too many questions']); s.asks.set(id, q); for (const x of names(q)) { into(bell, x, s); if (x[0] === 'x') for (const b of atBox.get(x.slice(1)) || []) b.miss = 0; } const seen = new Set(); for (const f of q) for (const e of found(f)) if (!seen.has(e.id)) { seen.add(e.id); say(s, ['EVENT', id, strip(e)]); } say(s, ['EOSE', id]); }
+    else if (m[0] === 'CLOSE' && typeof m[1] === 'string') hush(s, m[1]); else if (m[0] === 'BELL' && cost(3)) bellFor(s, m);
   });
 });
 setInterval(() => { for (const s of wss.clients) { if (s.slow && ++s.tick % 8) continue; if (!s.awake) { s.terminate(); continue; } s.awake = false; s.ping(); } }, 30000);
