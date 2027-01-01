@@ -12370,3 +12370,7 @@ As soon as somebody comes who does, they stand right here. Until then you can lo
 一旦有这样的人来，就会出现在这里。在那之前，你可以看看所有人。
 Look for friends too
 也找朋友
+City or country
+城市或国家
+Search a city or country
+搜索城市或国家

@@ -12330,3 +12330,7 @@ As soon as somebody comes who does, they stand right here. Until then you can lo
 En cuanto venga alguien que sí, aparece justo aquí. Hasta entonces puedes mirar a todo el mundo.
 Look for friends too
 Buscar también amistad
+City or country
+Ciudad o país
+Search a city or country
+Buscar una ciudad o un país
