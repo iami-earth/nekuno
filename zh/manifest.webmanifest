@@ -80,6 +80,12 @@
  ],
  "screenshots": [
   {
+   "src": "../shot-16.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
    "src": "../shot-1.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
@@ -117,12 +123,6 @@
   },
   {
    "src": "../shot-6.jpg",
-   "sizes": "780x1688",
-   "type": "image/jpeg",
-   "form_factor": "narrow"
-  },
-  {
-   "src": "../shot-2.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow"
