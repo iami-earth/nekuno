@@ -1,0 +1,1 @@
+- Carousel and Four Corners answers now save automatically for future matching by default (with a one-tap "Saved for matches" undo chip if you want to skip a round).

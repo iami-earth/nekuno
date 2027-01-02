@@ -12,7 +12,7 @@ import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import * as Brief from './brief.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as First from './first.js'; import * as Here from './here.js'; import * as Echo from './echo.js'; import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '10.0.3', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
+export const VERSION = 7, RELEASE = '10.0.4', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -220,6 +220,9 @@ export function setMe(p) { Object.assign(S.me, p); persist('me'); publish(); bum
 
 export function answer(q, a, w = 1, acc = null) {
   const had = S.me.ans[q]; S.me.ans[q] = { a, acc: acc == null ? E.defaultAccept(m, q, a) : acc | 0, w, t: had && (had.a === a || Date.now() - had.t < 6e5) ? had.t : Date.now() }; if (!had) dew(1); if (!had && E.Q[q].priv) S.me.hidden[q] = 1; delete S.skip[q]; lastCats = [E.Q[q].cat, ...lastCats].slice(0, 3); rebuild(); persist('me', 'skip'); publish(); bump();
+}
+export function unanswer(q) {
+  if (!(q in S.me.ans)) return; delete S.me.ans[q]; delete S.me.hidden[q]; rebuild(); persist('me'); publish(); bump();
 }
 export function answerExtra(h, a, w = 1, acc = null) { S.me.extra[h] = { a, acc: acc == null ? 1 << a : acc, w }; X.extra = S.me.extra; dirtyMatch++; G.endorse(h); const q = G.questions.get(h); if (q) db.put('questions', h, { ...q, ok: true }).catch(() => { }); persist('me'); publish(); bump(); }
 export function skip(q) { S.skip[q] = Date.now(); persist('skip'); bump(); }

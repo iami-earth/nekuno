@@ -1,0 +1,1 @@
+- Las respuestas en el carrusel y en Cuatro esquinas ahora se guardan automáticamente para tus afinidades por defecto (con un botón «Guardado para afinidades» para deshacerlo con un toque).

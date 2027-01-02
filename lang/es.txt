@@ -3883,6 +3883,10 @@ Now it counts for your matches too.
 Ahora también cuenta para tus afinidades.
 Keep as my answer
 Guardar como mi respuesta
+Saved for matches
+Guardado para afinidades
+Not saved for your matches.
+No se guardó para tus afinidades.
 Touch an answer or a corner. Your bug runs there.
 Toca una respuesta o una esquina. Tu luciérnaga correrá allí.
 You can still change your mind.

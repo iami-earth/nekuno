@@ -3889,6 +3889,10 @@ Now it counts for your matches too.
 现在它也会影响你的匹配了。
 Keep as my answer
 留作我的答案
+Saved for matches
+已计入匹配
+Not saved for your matches.
+未计入你的匹配。
 Touch an answer or a corner. Your bug runs there.
 点一个答案或角落，你的小虫就会跑过去。
 You can still change your mind.
