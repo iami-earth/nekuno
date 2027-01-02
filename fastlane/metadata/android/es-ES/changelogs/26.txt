@@ -1,0 +1,1 @@
+- Botón directo arriba en cada perfil (en «Vosotros dos» y «Sobre») para responder con un toque las preguntas que la otra persona contestó y tú aún no, más «Enviar 5 preguntas» si ya respondiste todas las suyas, y corrección visual del engranaje.

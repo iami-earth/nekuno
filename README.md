@@ -1,4 +1,4 @@
-# Nek.uno 10.0.4
+# Nek.uno 10.0.5
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
@@ -9,6 +9,11 @@ Find people who would have answered like you. No account, no company in the midd
 Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
+
+## New in 10.0.5
+
+* **One-tap answering right on every profile.** Promoted answering another person's unanswered questions straight to the top of both the *You two* score card and the *About* summary (plus a live progress pill inside the question flow, multi-batch continuation, and a direct *"Send 5 questions"* button when you have already answered all of theirs).
+* **Fixed gear overlap.** Clipped the *See how you mesh* gear animation cleanly inside its frame so it never overlaps the score card above it.
 
 ## New in 10.0.4
 

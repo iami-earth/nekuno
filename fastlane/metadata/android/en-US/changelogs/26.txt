@@ -1,0 +1,1 @@
+- One-tap answering right at the top of every profile (both "You two" and "About") for questions they answered that you haven't, plus a direct "Send 5 questions" button when you've answered all of theirs, live progress pill, and clipped gear animation.

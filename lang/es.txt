@@ -13032,3 +13032,26 @@ Checking who has a photo…
 Comprobando quién tiene foto…
 Older profiles are checked as they arrive.
 Los perfiles anteriores se comprueban al llegar.
+
+{0} answered {1} you haven't. See why.
+{0} respondió {1} que tú aún no. Mira por qué.
+Answer {0}'s questions ({1})
+Responder las preguntas de {0} ({1})
+1 more answer unlocks how well you fit.
+1 respuesta más y veréis cuánto encajáis.
+{0} more answers unlock how well you fit.
+{0} respuestas más y veréis cuánto encajáis.
+{0} answered {1} you haven't. Once you both answered twelve, a number says how well you two fit.
+{0} respondió {1} que tú aún no. Cuando los dos hayáis respondido doce, un número dirá cuánto encajáis.
+You've answered all of {0}'s questions. Send five of yours to unlock your fit.
+Ya respondiste todas las preguntas de {0}. Envíale cinco de las tuyas para ver cuánto encajáis.
+Answer {0} more {1} answered
+Responder {0} más que respondió {1}
+Send {0} 5 questions
+Enviar 5 preguntas a {0}
+Answer more questions
+Responder más preguntas
+You and {0} share {1} of 12 answers.
+Tú y {0} compartís {1} de 12 respuestas.
+Answer {0} more
+Responder {0} más

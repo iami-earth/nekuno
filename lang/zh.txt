@@ -13072,3 +13072,26 @@ Checking who has a photo…
 正在查看谁有照片…
 Older profiles are checked as they arrive.
 较早的资料会在收到时陆续检查。
+
+{0} answered {1} you haven't. See why.
+{0}答了{1}道你还没答的题。看看原因。
+Answer {0}'s questions ({1})
+回答{0}答过的题（{1}）
+1 more answer unlocks how well you fit.
+再答 1 题就能看到你们有多合拍。
+{0} more answers unlock how well you fit.
+再答 {0} 题就能看到你们有多合拍。
+{0} answered {1} you haven't. Once you both answered twelve, a number says how well you two fit.
+{0}答了{1}道你还没答的题。等你们共同答满十二道，就会出现一个数字来说明你们有多合拍。
+You've answered all of {0}'s questions. Send five of yours to unlock your fit.
+你已经答完{0}答过的所有题了。发五道你的题给对方，解锁你们的契合度吧。
+Answer {0} more {1} answered
+再答 {0} 道{1}答过的题
+Send {0} 5 questions
+发 5 道题给{0}
+Answer more questions
+继续答题
+You and {0} share {1} of 12 answers.
+你和{0}已共同回答了 {1} / 12 道题。
+Answer {0} more
+再答 {0} 道
