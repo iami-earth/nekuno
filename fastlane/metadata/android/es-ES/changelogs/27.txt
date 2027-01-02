@@ -1,0 +1,1 @@
+- Limpieza de perfiles de prueba automatizados filtrados en el descubrimiento y bloqueo para que navegadores automatizados no se conecten nunca a tablones públicos en vivo sin un tablón de prueba explícito.

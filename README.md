@@ -1,4 +1,4 @@
-# Nek.uno 10.0.5
+# Nek.uno 10.0.6
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
@@ -9,6 +9,10 @@ Find people who would have answered like you. No account, no company in the midd
 Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
+
+## New in 10.0.6
+
+* **Cleaned up leaked automated test profiles.** Removed 24 automated test profiles (`Luna` and `TestFirefly`) from the notice board and client discovery list, and guarded automated browser sessions (`navigator.webdriver`) from connecting to live public boards unless an explicit test relay is passed.
 
 ## New in 10.0.5
 

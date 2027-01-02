@@ -1,0 +1,1 @@
+- Cleaned up leaked automated test profiles from discovery and prevented automated browsers from ever connecting to live public boards without an explicit test relay.
