@@ -13398,3 +13398,54 @@ Answer more together to open the dark part of the ring.
 
 Likely {0}% to {1}% as you answer more.
 答更多题后大致会落在 {0}% 到 {1}% 之间。
+
+Save your key picture
+保存你的密钥图片
+
+No email or password here. This picture is the only way to open your account on another device or recover it.
+这里没有邮箱和密码。这张图片是在其他设备打开或找回账号的唯一方式。
+
+Save key picture
+保存密钥图片
+
+Your key picture & two sentences
+你的密钥图片与两句话
+
+Nek.uno has no email or password. This picture (or your two sentences) is the only way to open your account on another {0} or recover it.
+Nek.uno 没有邮箱和密码。这张图片（或你的两句话）是在另一台{0}打开或找回账号的唯一方式。
+
+Your two sentences
+你的两句话
+
+Keep these private. Together with your key picture, they are the only way to open your account on another device or recover it.
+请私密保管。它们和你的密钥图片一样，是在其他设备打开或找回账号的唯一方式。
+
+Copy sentences
+复制两句话
+
+Your key picture is saved in your gallery.
+你的密钥图片已保存到相册。
+
+Your key picture was saved on this device.
+你的密钥图片已保存到这台设备。
+
+Save your key picture now.
+现在就保存你的密钥图片。
+
+Keep "Nek.uno my light.jpg" private and safe. Nek.uno has no email or password, so this picture (or your two sentences) is the only way to open your account on another device or recover it.
+请私密妥善保管“Nek.uno my light.jpg”。Nek.uno 没有邮箱和密码，这张图片（或你的两句话）是在其他设备打开或找回账号的唯一方式。
+
+Nek.uno has no email or password. This picture (or your two sentences) is the only way to open your account on another device or recover it. Keep it private.
+Nek.uno 没有邮箱和密码。这张图片（或你的两句话）是在其他设备打开或找回账号的唯一方式，请私密保管。
+
+Saving...
+正在保存…
+
+Download again
+再次下载
+
+Save my key picture
+保存我的密钥图片
+
+Two sentences
+两句话

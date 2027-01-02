@@ -85,13 +85,23 @@ try:
         pg.locator('[data-m="name"] input').fill('NadiaTest')
         pg.locator('[data-m="born"] input').fill('1994')
         pg.locator('[data-m="seek"] .chip').first.click()
-        pg.locator('button:has-text("Finish and go in")').click()
+        with pg.expect_download(timeout=15000) as dl_info:
+            pg.locator('button:has-text("Finish and go in")').click()
+        dl = dl_info.value
+        dl_path = os.path.join(OUT, 'auto_key_picture.jpg')
+        dl.save_as(dl_path)
+        jpg_bytes = open(dl_path, 'rb').read()
+        print('AUTO_DOWNLOAD_OK:', dl.suggested_filename, len(jpg_bytes), 'bytes')
+        assert dl.suggested_filename == 'Nek.uno my light.jpg', f'Unexpected filename: {dl.suggested_filename}'
+        assert len(jpg_bytes) > 15000 and jpg_bytes[:2] == b'\xff\xd8', 'Downloaded key picture invalid JPEG!'
 
-        # 2. Verify Post-Join Bridge!
+        # 2. Verify Post-Join Bridge + Key Picture Recovery Explanation!
         pg.wait_for_selector('[data-testid="post-join-bridge"]', timeout=10000)
+        pg.wait_for_selector('[data-testid="key-picture-card"]:has-text("saved on this device")', timeout=10000)
         time.sleep(0.5)
         t_bridge = snap(pg, 'S1_bridge')
         assert '77%' in t_bridge and '86%' in t_bridge, f'Bridge missing 77%/86% cap copy: {t_bridge[:300]}'
+        assert 'only way to open your account' in t_bridge, f'Bridge missing recovery explanation: {t_bridge[:300]}'
         pg.locator('[data-testid="bridge-home"]').click()
 
         # 3. Verify Home above-the-fold AnswerDoor!

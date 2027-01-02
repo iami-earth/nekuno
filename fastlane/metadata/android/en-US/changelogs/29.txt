@@ -1,0 +1,1 @@
+- Automatically saves your private recovery key picture ("Nek.uno my light.jpg") to your phone when you create a profile, with a clear explanation that this picture (or your two sentences) is the only way to open your account on another device or recover it.

@@ -13358,3 +13358,54 @@ Responde más en común para abrir la parte oscura del anillo.
 
 Likely {0}% to {1}% as you answer more.
 Probablemente entre {0}% y {1}% al responder más.
+
+Save your key picture
+Guarda tu imagen llave
+
+No email or password here. This picture is the only way to open your account on another device or recover it.
+Aquí no hay correo ni contraseña. Esta imagen es la única forma de abrir tu cuenta en otro dispositivo o recuperarla.
+
+Save key picture
+Guardar imagen llave
+
+Your key picture & two sentences
+Tu imagen llave y dos frases
+
+Nek.uno has no email or password. This picture (or your two sentences) is the only way to open your account on another {0} or recover it.
+Nek.uno no tiene correo ni contraseña. Esta imagen (o tus dos frases) es la única forma de abrir tu cuenta en otro {0} o recuperarla.
+
+Your two sentences
+Tus dos frases
+
+Keep these private. Together with your key picture, they are the only way to open your account on another device or recover it.
+Guárdalas en privado. Junto con tu imagen llave, son la única forma de abrir tu cuenta en otro dispositivo o recuperarla.
+
+Copy sentences
+Copiar frases
+
+Your key picture is saved in your gallery.
+Tu imagen llave ya está guardada en tu galería.
+
+Your key picture was saved on this device.
+Tu imagen llave se guardó en este dispositivo.
+
+Save your key picture now.
+Guarda tu imagen llave ahora.
+
+Keep "Nek.uno my light.jpg" private and safe. Nek.uno has no email or password, so this picture (or your two sentences) is the only way to open your account on another device or recover it.
+Guarda "Nek.uno my light.jpg" en privado y a salvo. Nek.uno no tiene correo ni contraseña, así que esta imagen (o tus dos frases) es la única forma de abrir tu cuenta en otro dispositivo o recuperarla.
+
+Nek.uno has no email or password. This picture (or your two sentences) is the only way to open your account on another device or recover it. Keep it private.
+Nek.uno no tiene correo ni contraseña. Esta imagen (o tus dos frases) es la única forma de abrir tu cuenta en otro dispositivo o recuperarla. Guárdala en privado.
+
+Saving...
+Guardando...
+
+Download again
+Descargar de nuevo
+
+Save my key picture
+Guardar mi imagen llave
+
+Two sentences
+Dos frases

@@ -1,4 +1,4 @@
-# Nek.uno 10.1.0
+# Nek.uno 10.1.1
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
@@ -9,6 +9,10 @@ Find people who would have answered like you. No account, no company in the midd
 Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
+
+## New in 10.1.1
+
+* **Automatic profile key-picture download on signup + clear recovery explanation.** Creating a profile now automatically saves `Nek.uno my light.jpg` (containing your full encrypted light, QR code, and two recovery sentences) to your phone/gallery on Android and desktop browsers (with a prominent one-tap save button on iOS Safari), and clearly explains right on the post-join screen that because Nek.uno has no email or password, this picture or your two sentences is the only way to open your account elsewhere or recover it.
 
 ## New in 10.1.0
 

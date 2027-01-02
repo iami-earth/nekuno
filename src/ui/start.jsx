@@ -1,5 +1,5 @@
 import * as L10 from '../lang.js'; import { LANG } from '../lang.js'; import { nf, useS, useState, useEffect, useRef, useMemo, go, back, Potoo, Bug, Chips, Icon, Toggle, Text, snd, buzz, toast, sheet, closeSheet, useGuard, device } from './kit.jsx';
-import * as K from '../core.js'; import { Tongues } from './tongue.jsx'; import { species } from '../art.js'; import { Ten, tenFilm } from './ten.jsx'; import { picture } from './stage.jsx'; import { Duet, dare } from './duet.jsx'; import { Half } from './two.jsx'; import { when } from './lamps.jsx'; import { toMs } from '../light.js'; import { SEEK, SEEK_KEYS } from '../facets.js'; import { CITIES, LANGS, cityName } from '../cities.js'; import { GENDERS, PROMPTS } from '../light.js'; import { LIMIT } from '../album.js'; import { AppLine, Inside } from './web.jsx'; import { ExtLinks } from './marks.jsx'; import { native } from './kit.jsx'; import { Arch } from './doors.jsx'; import { Folk, Alikes } from './first.jsx'; import { CompatRing } from './compat.jsx';
+import * as K from '../core.js'; import { Tongues } from './tongue.jsx'; import { species } from '../art.js'; import { Ten, tenFilm } from './ten.jsx'; import { picture } from './stage.jsx'; import { Duet, dare } from './duet.jsx'; import { Half } from './two.jsx'; import { when } from './lamps.jsx'; import { toMs } from '../light.js'; import { SEEK, SEEK_KEYS } from '../facets.js'; import { CITIES, LANGS, cityName } from '../cities.js'; import { GENDERS, PROMPTS } from '../light.js'; import { LIMIT } from '../album.js'; import { AppLine, Inside } from './web.jsx'; import { ExtLinks } from './marks.jsx'; import { native } from './kit.jsx'; import { Arch } from './doors.jsx'; import { Folk, Alikes } from './first.jsx'; import { CompatRing } from './compat.jsx'; import { savePicture, Lines } from './keep.jsx';
 
 // The clock knows the time zone, and most time zones carry the name of a city. A guess, made here, that anybody can change.
 const home = () => { try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replace(/_/g, ' ').toLowerCase(), c = CITIES.find(c => c.name.toLowerCase() === z); return c ? c.id : null; } catch { return null; } }, tongue = () => { try { return [...new Set([LANG, ...navigator.languages.map(l => l.slice(0, 2).toLowerCase())])].filter(l => LANGS[l]).slice(0, 3); } catch { return []; } };
@@ -34,14 +34,23 @@ export function Start({ done }) {
   if (step === 'bridge') return <Bridge done={done} />;
   return <Join key={o ? o.k : ''} o={o} me={me} keep={setMe} prize={prize} minor={() => { S.flags.minor = 1; K.persist('flags'); setStep('minor'); }} done={x => { if (!x && !prize && !K.S.gift && K.answered() < 12) setStep('bridge'); else done(x); }} />;
 }
-// Optional 6-question bridge right after creating a profile: shows the compatibility circle ceiling and dew unlock calmly before Home.
+// Optional 6-question bridge right after creating a profile: confirms the downloaded key picture (only way to recover/open elsewhere) and shows the compatibility circle ceiling before Home.
 function Bridge({ done }) {
-  const S = useS(), v = K.self().post.mu, n = K.answered(), cap6 = K.E.ceiling(n), cap12 = K.E.ceiling(12), coc = K.cocoons();
-  return <div class="page full" data-testid="post-join-bridge"><div class="col mid" style="gap:18px;padding-top:9vh;max-width:360px;margin:0 auto">
-    <div class="row gap12" style="align-items:center"><Bug v={v} id={K.myId()} n={n} size={108} live /><CompatRing n={n} hero capOnly /></div>
+  const S = useS(), [busy, setBusy] = useState(false), v = K.self().post.mu, n = K.answered(), cap6 = K.E.ceiling(n), cap12 = K.E.ceiling(12), gotPic = !!S.flags.pic;
+  const saveNow = async () => { if (busy) return; setBusy(true); await savePicture(); setBusy(false); };
+  const showLines = () => sheet(() => <div class="col gap12"><h2>Your two sentences</h2><p class="dim small">Keep these private. Together with your key picture, they are the only way to open your account on another device or recover it.</p><Lines /><button class="btn soft wide" onClick={() => { navigator.clipboard && navigator.clipboard.writeText(K.mySentences().join(' ')).then(() => toast('Copied.', 2200)).catch(() => {}); }}>Copy sentences</button></div>);
+  return <div class="page full" data-testid="post-join-bridge"><div class="col mid" style="gap:15px;padding-top:5vh;max-width:360px;margin:0 auto">
+    <div class="row gap12" style="align-items:center"><Bug v={v} id={K.myId()} n={n} size={98} live /><CompatRing n={n} hero capOnly /></div>
     <h1>{`You're in, ${S.me.name}.`}</h1>
-    <p class="dim">{`With ${n} answers, your match circles cap at ${cap6}%. Six more questions open them to ${cap12}% and earn dew for bug clothes and room furniture.`}</p>
-    {coc > 0 && <div class="panel lit" style="width:100%;padding:12px 14px"><p class="small"><b>Your first cocoon is already ready.</b> Open it any time from Home for clothes or room furniture.</p></div>}
+    <div class="panel lit" style="width:100%;padding:13px 15px;text-align:left" data-testid="key-picture-card">
+      <b style="font:700 18px/1.2 'Sansita';display:block;color:var(--glow)">{gotPic ? (native ? 'Your key picture is saved in your gallery.' : 'Your key picture was saved on this device.') : 'Save your key picture now.'}</b>
+      <p class="small" style="margin-top:5px;line-height:1.35">{gotPic ? 'Keep "Nek.uno my light.jpg" private and safe. Nek.uno has no email or password, so this picture (or your two sentences) is the only way to open your account on another device or recover it.' : 'Nek.uno has no email or password. This picture (or your two sentences) is the only way to open your account on another device or recover it. Keep it private.'}</p>
+      <div class="row gap8 wrap" style="margin-top:10px">
+        <button class={'btn sm ' + (gotPic ? 'soft' : 'grow')} disabled={busy} onClick={saveNow}>{busy ? 'Saving...' : gotPic ? 'Download again' : 'Save my key picture'}</button>
+        <button class="btn ghost sm" onClick={showLines}>Two sentences</button>
+      </div>
+    </div>
+    <p class="dim small">{`With ${n} answers, your match circles cap at ${cap6}%. Six more questions open them to ${cap12}% and earn dew for bug clothes and room furniture.`}</p>
     <button class="btn wide" data-testid="bridge-more" onClick={() => { snd.tap(); done('__deck'); }}>Answer 6 more</button>
     <button class="btn ghost wide" data-testid="bridge-home" onClick={() => { snd.tap(); done(null); }}>Go to Home</button>
   </div></div>;
@@ -77,6 +86,7 @@ function Join({ o, me: m0, keep, prize, minor, done }) {
     if (age === 18 && sure !== true) return sheet(() => <div class="col"><h2>Have you turned 18 yet?</h2><p class="dim">Nek.uno is for adults, and the year alone doesn't tell.</p><div class="row" style="margin-top:6px"><button class="btn ghost grow" onClick={() => { closeSheet(); minor(); }}>Not yet</button><button class="btn grow" onClick={() => { closeSheet(); enter(true); }}>Yes, I'm 18</button></div></div>);
     const { cityGuess, ...p } = me; p.prompts = (p.prompts || []).map(([k, t]) => [k, t.trim()]).filter(x => x[1]); const name = me.name.trim(); S.set.found = true; S.flags.on = Date.now(); K.arrived(); K.draft('year', ''); let d = null;
     if (o) { Object.assign(S.me, p, { ans: S.me.ans, name, born, sealed: !out }); if (!more1(S.gift)) S.gift = null; K.persist('flags', 'set', 'me'); d = K.joinDoor(o); snd.open(); } else { K.persist('flags', 'set'); K.setMe({ ...S.me, ...p, ans: S.me.ans, name, born }); K.publish(true); snd.grow(); }
+    if (!S.flags.pic) savePicture({ auto: true });
     buzz([20, 40, 60]); done(d && !S.gift ? d.k : null); if (!prize && (o || S.gift || K.answered() >= 12)) toast(`You're in, ${name}. Your light is on.`, 3200);
   };
   const next = e => { if (e.key !== 'Enter' || e.target.type !== 'text') return; const l = [...box.current.querySelectorAll('input[type=text]')], n = l[l.indexOf(e.target) + 1]; n ? n.focus() : e.target.blur(); }, shut = K.SIX.filter(q => S.me.ans[q] && S.me.hidden[q]).length, seen = L10.list(['your name', 'your age', me.city != null && 'your city', !!mine1(me).trim() && 'your line', 'what you hope to find', 'the answers you keep open'].filter(Boolean));
