@@ -12,7 +12,7 @@ import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import * as Brief from './brief.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as First from './first.js'; import * as Here from './here.js'; import * as Echo from './echo.js'; import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '10.0.2', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
+export const VERSION = 7, RELEASE = '10.0.3', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -49,6 +49,7 @@ let shed = ''; const lived = (n, set) => { try { const k = 'nekuno-lit' + (n ? '
 export async function start({ dbName, relays, net = true } = {}) {
   shed = dbName; db = await openDb(dbName); if (db.stuck && lived(dbName)) throw new Error('drawer'); /* there is a light here, so don't pretend to be new */ S.memory = !!db.memory; ent = await db.get('kv', 'ent'); if (!ent && native) await comeback(); if (!ent) { ent = rand(12); await save('ent', ent); } D = P.derive(ent); S.moved = (await db.get('kv', 'moved')) || null; S.fresh = (await db.get('kv', 'fresh')) || null; if (S.fresh && !later(S.fresh.v, RELEASE)) S.fresh = null; sk = S.moved ? newSecret() : D.sk; pk = pub(sk); const box = call('device'); dev = box ? digest('dev' + box) : await db.get('kv', 'dev'); if (!dev) { dev = hex(rand(8)); await save('dev', dev); } woke = Date.now();
   for (const k of SAVED) { const v = await db.get('kv', k); if (v !== undefined && v !== null && Array.isArray(v) === Array.isArray(S[k])) S[k] = Array.isArray(v) ? v : { ...S[k], ...v }; }
+  if (!S.flags.rest && !S.set.found) { S.set.found = true; persist('set'); }
   if (!S.flags.on) S.flags.l0 = 1; else if (!S.memory) lived(dbName, 1); m = E.newModel(); rebuild();
   G = new Gossip({ sk, pk, version: VERSION, hooks: { accept: u => grown(u) && !TESTS.has(u.id.slice(0, 12)), wary: Shelf.wary(), vecOf: u => Object.keys(u.ans).length ? Array.from(E.infer(m, u.ans, picks(u)).mu) : new Array(K).fill(0) } }); G.setDoors(keys());
   for (const [id] of Object.entries(S.chats)) G.pinned.add(id); for (const id of S.flags.blocked || []) G.blocked.add(id);
@@ -576,7 +577,7 @@ let guestMemo = { key: '', l: [] }; export function guests() {
 export const ownBoards = () => board ? board.ringers() : [], ownAddresses = () => (board ? board.list : RELAYS).filter(u => /^wss?:/.test(u) && (u === RELAYS[0] || !RELAYS.includes(u))).slice(0, 4), noteNow = () => { dirty = true; lastNote = 0; changed(0); }; // a fresh copy for whoever comes for it
 export const boxes = () => G.tagsAhead(24); // the numbers of my letter boxes for the next half year
 // Somebody has found a person to talk to and wants it quiet for a while. That is what this place is for. Letters still arrive.
-export function rest(v) { const r = S.flags.rest; if (!!r === !!v) return; S.flags.rest = v ? { at: Date.now(), found: S.set.found ? 1 : 0 } : 0; persist('flags'); if (v) setFound(false); else if (r.found) setFound(true); bump(); }
+export function rest(v) { const r = S.flags.rest; if (!!r === !!v) return; S.flags.rest = v ? { at: Date.now(), found: 1 } : 0; persist('flags'); setFound(!v); bump(); }
 // Whoever was here before me doesn't need me at the door, however new they are.
 export function arrived() { const n = nightNo(); S.flags.hail = Object.fromEntries(real().filter(p => isNew(p.u)).slice(0, 200).map(p => [p.id, n])); persist('flags'); }
 export function hailed(id) { S.flags.hail = Object.fromEntries([...Object.entries(S.flags.hail || {}).slice(-200), [id, nightNo()]]); persist('flags'); bump(); }

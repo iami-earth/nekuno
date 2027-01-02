@@ -1,0 +1,1 @@
+- Removed the online-only visibility toggle on onboarding and Settings so everyone stays discoverable for 30 days by default (you can still hide individual answers, stay behind private Doors, or pause discovery in Settings).

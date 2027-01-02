@@ -1,0 +1,1 @@
+- Se ha quitado la opción de visibilidad solo en línea al entrar y en Ajustes para que todo el mundo sea encontrable durante 30 días por defecto (sigues pudiendo ocultar respuestas, quedarte tras Puertas privadas o pausar en Ajustes).
