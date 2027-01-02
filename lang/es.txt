@@ -13055,3 +13055,306 @@ You and {0} share {1} of 12 answers.
 Tú y {0} compartís {1} de 12 respuestas.
 Answer {0} more
 Responder {0} más
+
+A gentle nudge.
+Un empujón suave.
+
+Counts clearly in your fit.
+Cuenta claramente en tu afinidad.
+
+Weighs heavily in your fit.
+Pesa mucho en tu afinidad.
+
+Not much
+No mucho
+
+How much does this matter in a friend or partner?
+¿Cuánto te importa esto en alguien cercano?
+
+Your answer rests now.
+Tu respuesta descansa ahora.
+
+Hide acceptable answers
+Ocultar respuestas que te encajan
+
+Potoo guessed which answers fit you · Change
+Potoo adivinó cuáles te encajan · Cambiar
+
+Every answer opens your match circles further and adds 1 drop of dew for clothes and room furniture.
+Cada respuesta abre más tus círculos de afinidad y suma 1 gota de rocío para ropa y muebles.
+
+Cocoon ready
+Capullo listo
+
+{0} of {1} drops of dew
+{0} de {1} gotas de rocío
+
+{0}/{1} dew
+{0}/{1} rocío
+
+Twelve answered. Match circles open to {0}%.
+Doce respondidas. Los círculos ahora se abren hasta el {0}%.
+
+Your circle with {0} opened.
+Tu círculo con {0} se abrió.
+
+Your circle with {0} got clearer.
+Tu círculo con {0} está más claro.
+
+Match circles now open up to {0}%.
+Los círculos ahora se abren hasta el {0}%.
+
+{0}% to {1}% (max {2}% with {3} shared).
+De {0}% a {1}% (máx. {2}% con {3} en común).
+
+{0} is at {1} (max {2}% with {3} shared).
+{0} está en {1} (máx. {2}% con {3} en común).
+
+{0} of {1} questions answered.
+{0} de {1} preguntas respondidas.
+
+A cocoon is ready to open for bug clothes or room furniture.
+Hay un capullo listo con ropa para tu bicho o muebles para tu habitación.
+
+answer
+respuesta
+
+{0} more {1} to hatch clothes or room furniture.
+{0} {1} más para abrir ropa o muebles para tu habitación.
+
+Open cocoon
+Abrir capullo
+
+max {0}%
+máx {0}%
+
+full
+100%
+
+open
+abrir
+
+Open your compatibility circle
+Abre tu círculo de compatibilidad
+
+{0}% fit, max {1}% with {2} shared answers
+{0}% de afinidad, máx. {1}% con {2} en común
+
+{0} of {1} questions · max {2}%
+{0} de {1} preguntas · máx. {2}%
+
+Cocoon ready: open clothes or room furniture.
+Capullo listo: abre ropa o muebles para tu habitación.
+
+{0} more {1} to unlock clothes or room furniture.
+{0} {1} más para desbloquear ropa o muebles.
+
+{0} of {1} questions answered
+{0} de {1} preguntas respondidas
+
+A cocoon is ready to open
+Tienes un capullo listo
+
+Unlock matches, clothes & furniture
+Desbloquea afinidad, ropa y muebles
+
+Your match circles cap at {0}% right now. Open your cocoon or keep answering for more.
+Tus círculos llegan al {0}% por ahora. Abre tu capullo o sigue respondiendo.
+
+Raises your match circles past {0}% and gives dew for bug clothes and room furniture ({1} of {2} to next cocoon).
+Sube tus círculos más allá del {0}% y da rocío para ropa y muebles ({1} de {2} para el próximo capullo).
+
+Answer {0} questions
+Responder {0} preguntas
+
+Open cocoons ({0})
+Abrir capullos ({0})
+
+Match circles cap at {0}%
+Los círculos llegan al {0}%
+
+max
+máx
+
+{0} of {1} questions
+{0} de {1} preguntas
+
+A cocoon is ready for you
+Tienes un capullo listo
+
+Open your match circles
+Abre tus círculos de afinidad
+
+Open it for clothes or room furniture, or answer more to lift match circles past {0}%.
+Ábrelo para ropa o muebles, o responde más para subir los círculos más allá del {0}%.
+
+answer unlocks
+respuesta desbloquea
+
+answers unlock
+respuestas desbloquean
+
+Your match circles cap at {0}% so far. {1} more {2} clothes or room furniture.
+Tus círculos llegan al {0}% por ahora. {1} {2} ropa o muebles para tu habitación.
+
+Answer together to open your circle.
+Responde en común para abrir tu círculo.
+
+{0}% fit so far. Max {1}% at {2} shared.
+{0}% por ahora. Máx. {1}% con {2} en común.
+
+{0}% fit across {1} shared answers.
+{0}% de afinidad en {1} respuestas compartidas.
+
+{0} answered {1} you haven't. Tap to open the rest.
+{0} respondió {1} que aún no respondiste. Toca para abrir el resto.
+
+See why, and open more.
+Mira por qué y abre más.
+
+Answer {0}'s questions ({1}) · opens circle + dew
+Responder a {0} ({1}) · abre círculo + rocío
+
+Answer more of the {0} questions · clothes & furniture
+Responder más de las {0} preguntas · ropa y muebles
+
+No circle yet.
+Aún sin círculo.
+
+{0}% fit so far. Max {1}% until you both answer more.
+{0}% por ahora. Máx. {1}% hasta que respondáis más.
+
+{0}% fit. Full circle unlocked.
+{0}% de afinidad. Círculo completo abierto.
+
+You share {0} answers so far. Answer more together to open your circle.
+Compartís {0} respuestas por ahora. Responde más en común para abrir el círculo.
+
+Likely {0}% to {1}%.
+Probablemente entre {0}% y {1}%.
+
+Every answer also gives dew for bug clothes and room furniture.
+Cada respuesta también da rocío para ropa y muebles.
+
+{0} shared answers. {1}{2}
+{0} respuestas en común. {1}{2}
+
+Answer more ({0}/{1})
+Responder más ({0}/{1})
+
+What is behind this circle?
+¿Qué hay detrás de este círculo?
+
+You're in, {0}.
+Ya estás dentro, {0}.
+
+With {0} answers, your match circles cap at {1}%. Six more questions open them to {2}% and earn dew for bug clothes and room furniture.
+Con {0} respuestas, tus círculos llegan al {1}%. Seis preguntas más los abren al {2}% y te dan rocío para ropa y muebles.
+
+<0>Your first cocoon is already ready.</0> Open it any time from Home for clothes or room furniture.
+<0>Tu primer capullo ya está listo.</0> Ábrelo cuando quieras desde Inicio para ropa o muebles.
+
+Answer 6 more
+Responder 6 más
+
+Go to Home
+Ir al inicio
+
+The bright arc is your fit so far. The pale ring is the highest it can reach until you both answer more questions.
+El arco brillante es tu afinidad actual. El anillo claro es el máximo alcanzable hasta responder más preguntas.
+
+Which compliment would actually reach you?
+¿Qué cumplido te llegaría de verdad?
+
+What does your ideal circle of friends look like?
+¿Cómo sería tu círculo ideal de amistades?
+
+You sit next to strangers on a train. What happens?
+Te sientas junto a desconocidos en un tren. ¿Qué pasa?
+
+A big decision lands on you. How do you make it?
+Te toca tomar una gran decisión. ¿Cómo decides?
+
+Someone close hurts you and says sorry. What happens?
+Alguien cercano te hiere y pide perdón. ¿Qué pasa por dentro?
+
+A colleague takes credit for your idea. What do you do?
+Un compañero se atribuye tu idea. ¿Qué haces?
+
+The dinner bill arrives. How do you prefer to split it?
+Llega la cuenta de la cena. ¿Cómo prefieres dividirla?
+
+How do you feel about wearing second-hand clothes?
+¿Qué te parece llevar ropa de segunda mano?
+
+You can stop working forever on a small income. What now?
+Puedes dejar de trabajar para siempre con un ingreso modesto. ¿Qué haces?
+
+Nice watches, cars, labels. How do they land with you?
+Relojes caros, coches, marcas. ¿Qué te producen?
+
+When do the dirty dishes get washed at home?
+¿Cuándo se lavan los platos sucios en casa?
+
+What is your relationship with cooking at home?
+¿Cómo es tu relación con cocinar en casa?
+
+What does a great Sunday feel like to you?
+¿Cómo se siente un gran domingo para ti?
+
+Answer {0} more
+Responder {0} más
+
+answers
+respuestas
+
+{0}/{1} questions · max {2}%
+{0}/{1} preguntas · máx. {2}%
+
+Cocoon ready: clothes or room furniture.
+Capullo listo: ropa o muebles.
+
+{0} more {1} for clothes or furniture.
+{0} {1} más para ropa o muebles.
+
+Cocoon
+Capullo
+
+{0}/{1} · max {2}%
+{0}/{1} · máx. {2}%
+
+With {0}: {1}% to {2}% (max {3}% with {4} shared).
+Con {0}: de {1}% a {2}% (máx. {3}% con {4} en común).
+
+Answers you accept from others · Edit
+Respuestas que aceptas de otros · Editar
+
+max cap
+tope máx
+
+A cocoon is ready for clothes or room furniture.
+Hay un capullo listo con ropa o muebles.
+
+{0} more {1} clothes or furniture.
+{0} {1} ropa o muebles.
+
+cocoon ready now
+capullo listo ya
+
+{0} to next cocoon
+{0} para el próximo capullo
+
+Raises match circles past {0}% and unlocks bug clothes and room furniture ({1}).
+Sube los círculos más allá del {0}% y desbloquea ropa y muebles ({1}).
+
+Your circles cap at {0}% right now. Answer more to unlock higher matches, bug clothes and room furniture.
+Tus círculos llegan al {0}% ahora. Responde más para subir afinidad y desbloquear ropa y muebles.
+
+Answer more together to open the dark part of the ring.
+Responde más en común para abrir la parte oscura del anillo.
+
+{0} shared answers. {1}
+{0} respuestas en común. {1}
+
+Likely {0}% to {1}% as you answer more.
+Probablemente entre {0}% y {1}% al responder más.

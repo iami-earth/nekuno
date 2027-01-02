@@ -12,7 +12,7 @@ import { Lan, Home, call, native, on as onNative } from './native.js';
 import { WEB } from './web.js'; import * as Brief from './brief.js'; import { packDuet, readDuet, bitsOn } from './duet.js'; import { packOmen, readOmen } from './omen.js';
 import * as First from './first.js'; import * as Here from './here.js'; import * as Echo from './echo.js'; import * as A from './album.js'; import { THING, isThing, hatch, cost } from './things.js'; import { palette } from './art.js'; import { Keys, blank as noKeys } from './ratchet.js';
 
-export const VERSION = 7, RELEASE = '10.0.6', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
+export const VERSION = 7, RELEASE = '10.1.0', MAKERS = '1b83870af4f166f8ecc7ad57ad41e1a63a89d16089990e19c31748368b9b4e26'; // the key the makers sign releases with, on Zapstore too
 const listeners = new Set(); let queued = false;
 export const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
 export const bump = () => { S.rev++; if (!queued) { queued = true; setTimeout(() => { queued = false; for (const f of listeners) f(); }, 30); } };
@@ -22,7 +22,7 @@ const blankMe = () => ({ name: '', born: 0, gender: 0, wants: 0, seek: [], city:
 // A page handed out by somebody's phone over Wi-Fi: it talks back to that phone directly.
 export const hosted = typeof location !== 'undefined' && location.protocol === 'http:' && location.pathname.startsWith('/app/');
 export const S = {
-  rev: 0, lit: 0, ready: false, me: blankMe(), people: new Map(), chats: {}, set: { sound: true, motion: !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches), jump: 8, practice: true, lan: true, net: true, found: true, hideIp: false, direct: '', relays: null, notify: false, ear: null, hotelPing: false, room: '', web: '' },
+  rev: 0, lit: 0, ready: false, me: blankMe(), people: new Map(), chats: {}, set: { sound: true, motion: !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches), jump: 0, practice: true, lan: true, net: true, found: true, hideIp: false, direct: '', relays: null, notify: false, ear: null, hotelPing: false, room: '', web: '' },
   potoo: { right: 0, total: 0, streak: 0, best: 0, log: [] }, nights: {}, skip: {}, nets: [], reads: {}, holds: [], best: null, notes: { read: 0 }, flags: {}, gift: null, peers: 0, boards: 0, bell: false, awake: 0, lan: 0,
   passed: {}, walk: {}, doors: [], veil: {}, decks: {}, jar: [], sent: {}, hunt: {}, intro: {}, drafts: {}, duets: {}, things: { dew: 0, used: 0, n: 0, bag: [], spare: [], wear: [], knit: {}, nights: [] }, fresh: null, face: null, lamps: [], short: {}, wish: null, keys: noKeys(), memory: false, full: false, skew: 0, moved: null, safe: { boards: 0, friends: 0, at: 0 }, welcome: false,
 };
@@ -236,7 +236,30 @@ export function judge(q, g, a) { const P = S.potoo, hit = g.a === a; P.total++; 
 export const potooKnows = () => S.potoo.log.length >= 5;
 export const readable = () => { const l = S.potoo.log; return l.length ? Math.round(100 * l.reduce((a, b) => a + b, 0) / l.length) : 0; };
 let demand = null; const reserved = () => { const o = {}; for (let i = 0; i < 10; i++) for (const q of nightly(nightNo() + i)) o[q] = 1; return o; };
-export function next(count = 1, { free = false } = {}) { const sk = free ? {} : { ...reserved() }; for (const q in S.skip) sk[q] = 1; let l = E.nextQuestions(m, S.me.ans, X, { count, skip: sk, lastCats, demand }); if (!l.length) l = E.nextQuestions(m, S.me.ans, X, { count, skip: {}, lastCats, demand }); return l; }
+function overlapDemand() {
+  const r = real(); if (!r.length || answered() >= 45) return demand;
+  const top = promising(r, S.me.seek[0] || 'friend', 15); if (!top.length) return demand;
+  const base = demand ? Float64Array.from(demand) : Float64Array.from(E.Q, (_, q) => Math.sqrt(m.I[q]));
+  const hits = new Float64Array(E.NQ);
+  for (const p of top) for (const q in p.u.ans) if (+q < E.NQ && !E.Q[q].priv) hits[+q]++;
+  for (let q = 0; q < E.NQ; q++) if (hits[q]) base[q] *= 1 + 1.8 * (hits[q] / top.length);
+  return base;
+}
+export function next(count = 1, { free = false } = {}) {
+  const out = [], sk = free ? {} : { ...reserved() }; for (const q in S.skip) sk[q] = 1;
+  // Universal Next Six (Q7 to Q12): guarantees shared overlap across newcomers and existing profiles.
+  for (const q of NEXT_SIX) if (out.length < count && !(q in S.me.ans) && !(q in S.skip)) out.push(q);
+  if (out.length >= count) return out;
+  for (const q of out) sk[q] = 1;
+  const d = overlapDemand();
+  let l = E.nextQuestions(m, S.me.ans, X, { count: count - out.length, skip: sk, lastCats, demand: d });
+  if (out.length + l.length < count) l = E.nextQuestions(m, S.me.ans, X, { count: count - out.length, skip: Object.fromEntries(out.map(q => [q, 1])), lastCats, demand: d });
+  return [...out, ...l];
+}
+export function topFocus(n = 10) {
+  const r = real(), seek = S.me.seek[0] || 'friend'; if (!r.length) return [];
+  return promising(r, seek, n).map(p => { const f = fit(p, aim(p)), c = both(p)[1], rg = E.ringOf(f, c); return { id: p.id, name: p.u.name, cur: rg.cur, cap: rg.cap, n: c, f, p }; });
+}
 export const share = (q, a) => m.P[q * E.M + a];
 
 /* ---------- tonight's five: the same for everyone on Earth, chosen by the date alone ---------- */
@@ -329,7 +352,7 @@ const entropy = q => { let h = 0; for (let j = 0; j < 4; j++) { const p = m.P[q 
 
 /* ---------- duets: two people, the same six questions, one short link ---------- */
 // The first six are the same for everybody, so any two people who ever meet already have something to compare.
-export const SIX = [6, 48, 0, 74, 62, 22];
+export const SIX = [6, 48, 0, 74, 62, 22], NEXT_SIX = [36, 90, 106, 200, 231, 238];
 export const myDials = () => Array.from(E.infer(m, publicAns(), picks(S.me)).mu);
 export const duetReady = () => Object.keys(publicAns()).length >= 6;
 // Questions worth daring somebody with: the ones where I said something few people say, from different corners of life.

@@ -71,7 +71,7 @@ Your eight-year-old self meets you today.
 27 "Why are you always tired?" | sto.4 dri.3
 15 They'd be a bit scared | drk.7 ris.3
 
-Decisions.
+A big decision lands on you. How do you make it?
 23 Gut, in four seconds | ord-.6 ris.5 mys.3
 27 List, two columns, maybe a chart | ord.9 abs.3
 31 I ask five people and ignore them all | crw.4 fig.2 sil.2
@@ -156,7 +156,7 @@ A promise you now regret.
 13 I bend it until it breaks | blu-.5 roo-.4 drk.2
 13 I should stop promising things | ord-.4 sil.3 mer-.2
 
-Forgiveness.
+Someone close hurts you and says sorry. What happens?
 24 I forgive, and I really do forget | sto-.6 ten.5 tru.4
 47 I forgive. I remember | tru-.2 abs.1
 18 Slowly, with paperwork | ord.4 fig.4 sil.3
@@ -174,7 +174,7 @@ What do children owe their parents?
 26 A phone call and some patience | nes.2 sil.1
 13 Nothing. Nobody asks to be born | roo-.9 mer-.4 drk.2
 
-A colleague quietly takes credit for your idea.
+A colleague takes credit for your idea. What do you do?
 29 I correct it in the room | fig.9 blu.7 lea.4
 33 I say something in private | blu.2 fig.1 ord.2
 24 I say nothing and never forget | fig-.8 sto.5
@@ -223,7 +223,7 @@ Ten thousand dollars, a gift, no strings.
 22 Debts, at last | ord.4 spe.1 sto.2
 18 Half of it to someone who needs it more | ten.7 cau.7
 
-The bill arrives.
+The dinner bill arrives. How do you prefer to split it?
 33 Split it equally, let's go | spe.2 sto-.4
 17 To the cent, please | spe-.8 ord.6
 27 I've already paid it, in secret | spe.9 lea.4 ten.3
@@ -265,13 +265,13 @@ Where would you happily overspend?
 19 My home | nes.8 spe.1
 18 Gifts | ten.7 spe.7
 
-Second-hand clothes.
+How do you feel about wearing second-hand clothes?
 40 A treasure hunt | wan.4 spe-.4 cau.3
 27 Fine, if I must | spe.1
 14 No. Someone died in that | drk.4 spe.6 sto.2
 19 My whole wardrobe is older than me | roo-.2 cau.5 spe-.5 abs.2
 
-You could stop working forever, on a small income.
+You can stop working forever on a small income. What now?
 45 Goodbye | dri-.9
 18 I'd be bored by Thursday | dri1
 23 I'd finally make the thing | abs.5 dri.4 ris.2
@@ -283,14 +283,14 @@ A friend asks to borrow a lot of money.
 27 No. Money eats friendships | tru-.6 spe-.6 blu.3
 18 No, and I'd worry about them for a month | sto.6 ten.5 spe-.3
 
-Status symbols.
+Nice watches, cars, labels. How do they land with you?
 12 Yes. Beautiful ones | spe.7 dri.6 sen.4
 41 I don't understand them | cau.4 abs.3 dri-.5
 27 My status symbol is sleep | dri-.6 sil.3 owl-.3
 20 Books in the background of a video call | abs.8 scr.2
 
 # home
-The dishes.
+When do the dirty dishes get washed at home?
 36 Done before the food is cold | ord1
 23 Tomorrow is also a day | ord-.7 sto-.3
 18 They're "soaking" | ord-.8 sil.4
@@ -308,7 +308,7 @@ Someone rings the doorbell unannounced.
 22 I open, visibly confused | sil.4 tru.2
 13 I check the camera | scr.7 tru-.5
 
-Cooking.
+What is your relationship with cooking at home?
 25 To the gram | ord.9
 33 By smell, by feeling, by luck | ord-.6 sen.7
 23 For people. Never just for me | nes.6 ten.5 crw.3
@@ -326,7 +326,7 @@ A pet?
 11 Something with too many legs | drk.8 wan.4
 25 None. I'm enough work | nes-.5 mer-.3 dri.1
 
-Sunday.
+What does a great Sunday feel like to you?
 26 A long table, people arriving | crw.7 nes.7 roo.4
 33 Bed, until it's embarrassing | dri-.6 sen.6 owl.4
 23 Mud, wind, a hill | wil.9 owl-.4

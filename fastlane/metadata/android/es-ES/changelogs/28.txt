@@ -1,0 +1,3 @@
+- Círculo de compatibilidad sencillo en cada persona con tu afinidad actual y el máximo alcanzable hasta responder más preguntas.
+- Botón visible en Inicio, Personas, Jugar y perfiles para responder las 252 preguntas y desbloquear mayor compatibilidad, ropa y muebles para tu habitación.
+- Seis siguientes preguntas compartidas (7 a 12), pantalla de preguntas sin cuenta atrás por defecto y momentos de enfoque cada 5 respuestas.

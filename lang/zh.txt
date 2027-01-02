@@ -13095,3 +13095,306 @@ You and {0} share {1} of 12 answers.
 你和{0}已共同回答了 {1} / 12 道题。
 Answer {0} more
 再答 {0} 道
+
+A gentle nudge.
+轻轻影响匹配。
+
+Counts clearly in your fit.
+会明显计入契合度。
+
+Weighs heavily in your fit.
+在契合度里占比很重。
+
+Not much
+不太在意
+
+How much does this matter in a friend or partner?
+在朋友或伴侣身上，这点对你有多重要？
+
+Your answer rests now.
+你的回答已暂时锁定。
+
+Hide acceptable answers
+收起你能接受的回答
+
+Potoo guessed which answers fit you · Change
+林鸱替你选了合拍的回答 · 修改
+
+Every answer opens your match circles further and adds 1 drop of dew for clothes and room furniture.
+每答一题都会进一步打开契合度圆环，并获得 1 滴露水来解锁服饰与房间家具。
+
+Cocoon ready
+茧已就绪
+
+{0} of {1} drops of dew
+已收集 {0}/{1} 滴露水
+
+{0}/{1} dew
+{0}/{1} 露水
+
+Twelve answered. Match circles open to {0}%.
+已答 12 题。契合度圆环上限已打开至 {0}%。
+
+Your circle with {0} opened.
+你和{0}的契合度圆环打开了。
+
+Your circle with {0} got clearer.
+你和{0}的契合度圆环更清晰了。
+
+Match circles now open up to {0}%.
+契合度圆环上限现已打开至 {0}%。
+
+{0}% to {1}% (max {2}% with {3} shared).
+从 {0}% 变为 {1}%（共同 {3} 题，上限 {2}%）。
+
+{0} is at {1} (max {2}% with {3} shared).
+{0} 目前为 {1}（共同 {3} 题，上限 {2}%）。
+
+{0} of {1} questions answered.
+已答 {0} / {1} 题。
+
+A cocoon is ready to open for bug clothes or room furniture.
+有一个露水茧已就绪，可开出虫子服饰或房间家具。
+
+answer
+题
+
+{0} more {1} to hatch clothes or room furniture.
+再答 {0} {1}即可孵化服饰或房间家具。
+
+Open cocoon
+打开露水茧
+
+max {0}%
+上限 {0}%
+
+full
+完整
+
+open
+待开启
+
+Open your compatibility circle
+打开你们的契合度圆环
+
+{0}% fit, max {1}% with {2} shared answers
+当前契合 {0}%，共同 {2} 题上限 {1}%
+
+{0} of {1} questions · max {2}%
+已答 {0}/{1} 题 · 上限 {2}%
+
+Cocoon ready: open clothes or room furniture.
+露水茧已就绪：可开启服饰或房间家具。
+
+{0} more {1} to unlock clothes or room furniture.
+再答 {0} {1}解锁虫子服饰或房间家具。
+
+{0} of {1} questions answered
+已答 {0} / {1} 题
+
+A cocoon is ready to open
+有一个露水茧可以打开
+
+Unlock matches, clothes & furniture
+解锁更高契合度、服饰与家具
+
+Your match circles cap at {0}% right now. Open your cocoon or keep answering for more.
+你的契合度圆环目前上限为 {0}%。打开露水茧或继续答题解锁更多。
+
+Raises your match circles past {0}% and gives dew for bug clothes and room furniture ({1} of {2} to next cocoon).
+将契合度圆环上限提升至 {0}% 以上，并赚取露水解锁虫子服饰与房间家具（距下个茧 {1}/{2}）。
+
+Answer {0} questions
+再答 {0} 题
+
+Open cocoons ({0})
+打开露水茧 ({0})
+
+Match circles cap at {0}%
+契合度圆环上限 {0}%
+
+max
+上限
+
+{0} of {1} questions
+已答 {0}/{1} 题
+
+A cocoon is ready for you
+你的露水茧已就绪
+
+Open your match circles
+打开你的契合度圆环
+
+Open it for clothes or room furniture, or answer more to lift match circles past {0}%.
+立即打开获取服饰或房间家具，或继续答题让契合度上限突破 {0}%。
+
+answer unlocks
+题即可解锁
+
+answers unlock
+题即可解锁
+
+Your match circles cap at {0}% so far. {1} more {2} clothes or room furniture.
+你的契合度圆环目前上限 {0}%。再答 {1} {2}虫子服饰或房间家具。
+
+Answer together to open your circle.
+共同作答以开启你们的契合度圆环。
+
+{0}% fit so far. Max {1}% at {2} shared.
+目前契合 {0}%。共同 {2} 题上限 {1}%。
+
+{0}% fit across {1} shared answers.
+共同 {1} 题，契合度 {0}%。
+
+{0} answered {1} you haven't. Tap to open the rest.
+{0} 答了 {1} 道你还没答的题，点此打开剩余圆环。
+
+See why, and open more.
+查看原因，并打开更多。
+
+Answer {0}'s questions ({1}) · opens circle + dew
+回答{0}的题目 ({1}) · 开圆环得露水
+
+Answer more of the {0} questions · clothes & furniture
+继续回答 {0} 题 · 解锁服饰与家具
+
+No circle yet.
+圆环尚未开启。
+
+{0}% fit so far. Max {1}% until you both answer more.
+目前契合 {0}%。在你们答更多题前，最高可达 {1}%。
+
+{0}% fit. Full circle unlocked.
+契合度 {0}%。完整圆环已解锁。
+
+You share {0} answers so far. Answer more together to open your circle.
+目前有 {0} 道共同回答。继续答题以开启契合度圆环。
+
+Likely {0}% to {1}%.
+大致在 {0}% 到 {1}% 之间。
+
+Every answer also gives dew for bug clothes and room furniture.
+每答一题也会送露水，用来解锁虫子服饰和房间家具。
+
+{0} shared answers. {1}{2}
+共同回答 {0} 题。{1}{2}
+
+Answer more ({0}/{1})
+继续答题 ({0}/{1})
+
+What is behind this circle?
+这个圆环背后是什么？
+
+You're in, {0}.
+欢迎进来，{0}。
+
+With {0} answers, your match circles cap at {1}%. Six more questions open them to {2}% and earn dew for bug clothes and room furniture.
+目前答了 {0} 题，契合度圆环上限为 {1}%。再答 6 题即可打开至 {2}%，并赚取露水解锁服饰与房间家具。
+
+<0>Your first cocoon is already ready.</0> Open it any time from Home for clothes or room furniture.
+<0>你的第一个露水茧已经准备好了。</0>随时可在首页打开获取服饰或房间家具。
+
+Answer 6 more
+再答 6 题
+
+Go to Home
+进入首页
+
+The bright arc is your fit so far. The pale ring is the highest it can reach until you both answer more questions.
+亮弧是你们目前的契合度，浅环是在答更多题前能达到的最高上限。
+
+Which compliment would actually reach you?
+哪句夸奖能真正打动你？
+
+What does your ideal circle of friends look like?
+你理想中的朋友圈是什么样的？
+
+You sit next to strangers on a train. What happens?
+火车上坐在陌生人旁边，通常会发生什么？
+
+A big decision lands on you. How do you make it?
+面临重大决定时，你通常怎么选？
+
+Someone close hurts you and says sorry. What happens?
+亲近的人伤了你又道了歉，你心里会怎样？
+
+A colleague takes credit for your idea. What do you do?
+同事悄悄把你的点子算在自己头上，你会怎么做？
+
+The dinner bill arrives. How do you prefer to split it?
+饭后账单来了，你更习惯怎么分？
+
+How do you feel about wearing second-hand clothes?
+你怎么看待穿二手衣服？
+
+You can stop working forever on a small income. What now?
+如果有一笔小收入让你永远不用工作，你会做什么？
+
+Nice watches, cars, labels. How do they land with you?
+名表、豪车、大牌标签，在你眼里是什么感觉？
+
+When do the dirty dishes get washed at home?
+家里的脏碗碟通常什么时候洗？
+
+What is your relationship with cooking at home?
+你和在家做饭是什么关系？
+
+What does a great Sunday feel like to you?
+对你来说，一个很棒的周日是什么样的？
+
+Answer {0} more
+再答 {0} 题
+
+answers
+题
+
+{0}/{1} questions · max {2}%
+{0}/{1} 题 · 上限 {2}%
+
+Cocoon ready: clothes or room furniture.
+露水茧就绪：服饰或家具。
+
+{0} more {1} for clothes or furniture.
+再答 {0} {1}解锁服饰或家具。
+
+Cocoon
+露水茧
+
+{0}/{1} · max {2}%
+{0}/{1} · 上限 {2}%
+
+With {0}: {1}% to {2}% (max {3}% with {4} shared).
+与{0}：从 {1}% 变为 {2}%（共同 {4} 题，上限 {3}%）。
+
+Answers you accept from others · Edit
+你能接受对方选哪些 · 修改
+
+max cap
+当前上限
+
+A cocoon is ready for clothes or room furniture.
+露水茧已就绪，可开出服饰或房间家具。
+
+{0} more {1} clothes or furniture.
+再答 {0} {1}服饰或房间家具。
+
+cocoon ready now
+露水茧已就绪
+
+{0} to next cocoon
+距下个茧还差 {0} 题
+
+Raises match circles past {0}% and unlocks bug clothes and room furniture ({1}).
+将契合度圆环上限提升至 {0}% 以上，并解锁虫子服饰与房间家具（{1}）。
+
+Your circles cap at {0}% right now. Answer more to unlock higher matches, bug clothes and room furniture.
+你的契合度圆环目前上限 {0}%。继续答题可解锁更高契合度、虫子服饰与房间家具。
+
+Answer more together to open the dark part of the ring.
+共同答更多题，打开圆环剩下的暗色部分。
+
+{0} shared answers. {1}
+共同回答 {0} 题。{1}
+
+Likely {0}% to {1}% as you answer more.
+答更多题后大致会落在 {0}% 到 {1}% 之间。

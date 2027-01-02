@@ -1,0 +1,3 @@
+- Simple compatibility circle on every person showing your current fit and the max % reachable until you both answer more questions.
+- Always-visible 252-questions card on Home, People, Play, and profiles showing match circle cap and dew progress for bug clothes and room furniture.
+- Curated Next Six questions (Q7-Q12) so every newcomer unlocks real overlap fast, calmer Ask screen with no default countdown, staged importance, collapsed ticks, and Focus Moments every 5 answers.

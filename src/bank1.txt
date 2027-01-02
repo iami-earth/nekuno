@@ -216,7 +216,7 @@ You like them. How fast do you text back?
 23 In my head: at once. In reality: Thursday | ord-.7 scr-.3 sil.3
 17 I'd rather call | scr-.5 crw.4 roo.3
 
-The compliment that would actually reach you:
+Which compliment would actually reach you?
 25 "You're so funny" | sil.8 crw.2
 23 "You think about things differently" | abs.9
 36 "I feel safe with you" | ten.7 mer.4 nes.2
@@ -277,7 +277,7 @@ Your friend's new partner is awful.
 22 Not my business | mer-.6 blu-.2 cau-.2
 16 I befriend the awful one, for science | sil.5 abs.4 crw.4
 
-Friends, ideally:
+What does your ideal circle of friends look like?
 44 Three, for life | crw-.7 roo.4 mer.3
 21 A big loud table | crw1
 23 Different ones for different moods | wan.4 mer-.4 abs.2
@@ -319,7 +319,7 @@ A friend owes you $100 and has forgotten.
 27 It's gone. Fine | spe.8 sto-.4
 14 I make jokes about it for ten years | sil.8 blu.2
 
-Strangers on a train.
+You sit next to strangers on a train. What happens?
 19 By the next stop we're friends | crw.9 tru.7
 47 Headphones are a boundary | crw-.7 scr.3
 20 I invent their whole lives in my head | abs.6 crw-.3 mys.2

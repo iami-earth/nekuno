@@ -1,4 +1,4 @@
-# Nek.uno 10.0.6
+# Nek.uno 10.1.0
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
@@ -9,6 +9,12 @@ Find people who would have answered like you. No account, no company in the midd
 Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
+
+## New in 10.1.0
+
+* **Simple Compatibility Circle.** Every person card and profile now displays an OkCupid-inspired compatibility ring showing both your current fit (`%`) and the maximum `%` reachable with your shared answers so far (derived directly from our 24-dial engine's twin ceiling). As you answer more questions together, the locked portion of the circle opens cleanly toward 100%.
+* **Omnipresent 252-questions + clothes & furniture unlock door.** Answering questions is now front and center on Home, People, Play, and every profile, showing your current match circle ceiling alongside live Dew progress toward hatching bug clothes and Hotel Potoo room furniture.
+* **Curated Next Six (Q7–Q12), calmer Ask screen, & Focus Moments.** Everyone shares the same warm Next Six questions right after the Intro Six so newcomers unlock real overlap immediately; removed the default 8-second countdown, staged importance at Q7 with human labels, collapsed acceptable-answer ticks at Q13+, and added Focus Moments every 5 answers showing real circles opening.
 
 ## New in 10.0.6
 

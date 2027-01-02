@@ -158,6 +158,20 @@ export function match(m, X, Y, seek = 'love', taste = null) {
   // score = "fits better than this many strangers out of 100"; it can only get extreme once there is evidence.
   return { score: 100 * phi(z), lo: 100 * phi(z - sd / SPREAD), hi: 100 * phi(z + sd / SPREAD), z, t, a: 100 * a, b: 100 * b, similar: 100 * phi(zs / 1.5), zs, odd: 100 * phi(zo / 1.35), zo, veto, common };
 }
+// Maximum compatibility our 24-dial model reaches for a perfect-agreement twin at N shared answers (monotone empirical envelope).
+const CEIL = [[0, 0], [1, 59], [2, 62], [3, 69], [4, 72], [5, 75], [6, 77], [8, 79], [10, 81], [12, 86], [15, 90], [20, 95], [25, 97], [30, 98], [40, 99], [100, 99], [252, 100]];
+export function ceiling(n) {
+  if (!n || n <= 0) return 0; if (n >= 252) return 100;
+  for (let i = 1; i < CEIL.length; i++) if (n <= CEIL[i][0]) { const [x0, y0] = CEIL[i - 1], [x1, y1] = CEIL[i]; return Math.round(y0 + (y1 - y0) * (n - x0) / (x1 - x0)); }
+  return 100;
+}
+export function ringOf(f, common) {
+  const n = common == null ? (f && f.common) || 0 : common;
+  if (n < 3 || !f) return { cur: null, cap: 0, n };
+  const cur = Math.max(0, Math.min(100, Math.round(f.score)));
+  const cap = Math.min(100, Math.max(cur, ceiling(n)));
+  return { cur, cap, n };
+}
 export const MID = .533, SPREAD = .1; // full-information scores of random pairs in simulation
 const meets = (X, Y, o) => { for (let j = 0; j < M; j++) if (X.C[o + j] && Y.A[o + j]) return true; return false; };
 export function person(m, ans, fl = null) { const X = profile(m, ans, infer(m, ans, fl)); X.fl = fl && fl.kept && Object.keys(fl.kept).length ? fl.kept : null; X.db = {}; for (const q in ans) if (ans[q].w === 4) X.db[q] = 1; X.ans = ans; return X; }

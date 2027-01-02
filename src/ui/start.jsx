@@ -1,5 +1,5 @@
 import * as L10 from '../lang.js'; import { LANG } from '../lang.js'; import { nf, useS, useState, useEffect, useRef, useMemo, go, back, Potoo, Bug, Chips, Icon, Toggle, Text, snd, buzz, toast, sheet, closeSheet, useGuard, device } from './kit.jsx';
-import * as K from '../core.js'; import { Tongues } from './tongue.jsx'; import { species } from '../art.js'; import { Ten, tenFilm } from './ten.jsx'; import { picture } from './stage.jsx'; import { Duet, dare } from './duet.jsx'; import { Half } from './two.jsx'; import { when } from './lamps.jsx'; import { toMs } from '../light.js'; import { SEEK, SEEK_KEYS } from '../facets.js'; import { CITIES, LANGS, cityName } from '../cities.js'; import { GENDERS, PROMPTS } from '../light.js'; import { LIMIT } from '../album.js'; import { AppLine, Inside } from './web.jsx'; import { ExtLinks } from './marks.jsx'; import { native } from './kit.jsx'; import { Arch } from './doors.jsx'; import { Folk, Alikes } from './first.jsx';
+import * as K from '../core.js'; import { Tongues } from './tongue.jsx'; import { species } from '../art.js'; import { Ten, tenFilm } from './ten.jsx'; import { picture } from './stage.jsx'; import { Duet, dare } from './duet.jsx'; import { Half } from './two.jsx'; import { when } from './lamps.jsx'; import { toMs } from '../light.js'; import { SEEK, SEEK_KEYS } from '../facets.js'; import { CITIES, LANGS, cityName } from '../cities.js'; import { GENDERS, PROMPTS } from '../light.js'; import { LIMIT } from '../album.js'; import { AppLine, Inside } from './web.jsx'; import { ExtLinks } from './marks.jsx'; import { native } from './kit.jsx'; import { Arch } from './doors.jsx'; import { Folk, Alikes } from './first.jsx'; import { CompatRing } from './compat.jsx';
 
 // The clock knows the time zone, and most time zones carry the name of a city. A guess, made here, that anybody can change.
 const home = () => { try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replace(/_/g, ' ').toLowerCase(), c = CITIES.find(c => c.name.toLowerCase() === z); return c ? c.id : null; } catch { return null; } }, tongue = () => { try { return [...new Set([LANG, ...navigator.languages.map(l => l.slice(0, 2).toLowerCase())])].filter(l => LANGS[l]).slice(0, 3); } catch { return []; } };
@@ -31,7 +31,20 @@ export function Start({ done }) {
   if (step === 'ten') return <Ten first intro={intro} foot={foot} onEnd={r => { setRes(r); buzz([20, 40, 60]); setStep('left'); }} />;
   const prize = lamp ? 'See the lantern' : g ? sealed ? `Open what ${g.name} sealed` : `Open what ${g.name} sent` : o ? `Go into ${o.n}` : null;
   if (step === 'left') return <Reveal r={res} say={o ? `One short page, and you're in ${o.n}.` : g ? `One short page, and you can open what ${g.name} sent.` : 'One short page, and you can say hello.'} on={() => setStep('who')} langs={me.langs} />;
-  return <Join key={o ? o.k : ''} o={o} me={me} keep={setMe} prize={prize} minor={() => { S.flags.minor = 1; K.persist('flags'); setStep('minor'); }} done={done} />;
+  if (step === 'bridge') return <Bridge done={done} />;
+  return <Join key={o ? o.k : ''} o={o} me={me} keep={setMe} prize={prize} minor={() => { S.flags.minor = 1; K.persist('flags'); setStep('minor'); }} done={x => { if (!x && !prize && !K.S.gift && K.answered() < 12) setStep('bridge'); else done(x); }} />;
+}
+// Optional 6-question bridge right after creating a profile: shows the compatibility circle ceiling and dew unlock calmly before Home.
+function Bridge({ done }) {
+  const S = useS(), v = K.self().post.mu, n = K.answered(), cap6 = K.E.ceiling(n), cap12 = K.E.ceiling(12), coc = K.cocoons();
+  return <div class="page full" data-testid="post-join-bridge"><div class="col mid" style="gap:18px;padding-top:9vh;max-width:360px;margin:0 auto">
+    <div class="row gap12" style="align-items:center"><Bug v={v} id={K.myId()} n={n} size={108} live /><CompatRing n={n} hero capOnly /></div>
+    <h1>{`You're in, ${S.me.name}.`}</h1>
+    <p class="dim">{`With ${n} answers, your match circles cap at ${cap6}%. Six more questions open them to ${cap12}% and earn dew for bug clothes and room furniture.`}</p>
+    {coc > 0 && <div class="panel lit" style="width:100%;padding:12px 14px"><p class="small"><b>Your first cocoon is already ready.</b> Open it any time from Home for clothes or room furniture.</p></div>}
+    <button class="btn wide" data-testid="bridge-more" onClick={() => { snd.tap(); done('__deck'); }}>Answer 6 more</button>
+    <button class="btn ghost wide" data-testid="bridge-home" onClick={() => { snd.tap(); done(null); }}>Go to Home</button>
+  </div></div>;
 }
 // The moment after the sixth answer: the creature that grew out of them, and the lights that stayed, circling it.
 const RINGS = [[33, 26], [41, 38], [49, 52]]; // how far out, in hundredths of the picture, and how many seconds for one round
@@ -64,7 +77,7 @@ function Join({ o, me: m0, keep, prize, minor, done }) {
     if (age === 18 && sure !== true) return sheet(() => <div class="col"><h2>Have you turned 18 yet?</h2><p class="dim">Nek.uno is for adults, and the year alone doesn't tell.</p><div class="row" style="margin-top:6px"><button class="btn ghost grow" onClick={() => { closeSheet(); minor(); }}>Not yet</button><button class="btn grow" onClick={() => { closeSheet(); enter(true); }}>Yes, I'm 18</button></div></div>);
     const { cityGuess, ...p } = me; p.prompts = (p.prompts || []).map(([k, t]) => [k, t.trim()]).filter(x => x[1]); const name = me.name.trim(); S.set.found = true; S.flags.on = Date.now(); K.arrived(); K.draft('year', ''); let d = null;
     if (o) { Object.assign(S.me, p, { ans: S.me.ans, name, born, sealed: !out }); if (!more1(S.gift)) S.gift = null; K.persist('flags', 'set', 'me'); d = K.joinDoor(o); snd.open(); } else { K.persist('flags', 'set'); K.setMe({ ...S.me, ...p, ans: S.me.ans, name, born }); K.publish(true); snd.grow(); }
-    buzz([20, 40, 60]); done(d && !S.gift ? d.k : null); if (!prize) toast(`You're in, ${name}. Your light is on.`, 3200);
+    buzz([20, 40, 60]); done(d && !S.gift ? d.k : null); if (!prize && (o || S.gift || K.answered() >= 12)) toast(`You're in, ${name}. Your light is on.`, 3200);
   };
   const next = e => { if (e.key !== 'Enter' || e.target.type !== 'text') return; const l = [...box.current.querySelectorAll('input[type=text]')], n = l[l.indexOf(e.target) + 1]; n ? n.focus() : e.target.blur(); }, shut = K.SIX.filter(q => S.me.ans[q] && S.me.hidden[q]).length, seen = L10.list(['your name', 'your age', me.city != null && 'your city', !!mine1(me).trim() && 'your line', 'what you hope to find', 'the answers you keep open'].filter(Boolean));
   return <><div class="page join" ref={box} onKeyDown={next}><div class="col" style="gap:20px"><Steps />
