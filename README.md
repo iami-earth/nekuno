@@ -1,14 +1,20 @@
-# Nek.uno 10.0
+# Nek.uno 10.0.2
 
 [![10,000 people. Six questions. Who stays lit with you?](web/nekuno.jpg)](https://nek.uno/)
 
-**[English](https://nek.uno/)** · **[Español](https://nek.uno/es/)** · **[中文](https://nek.uno/zh/)** · **[Install on Zapstore (Android)](https://zapstore.dev/apps/app.nekuno)** · **[Download `Nekuno.html` (1.6 MB) & `Nekuno.apk` (0.9 MB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Nobody in the middle, zero trackers**
+**[English](https://nek.uno/)** · **[Español](https://nek.uno/es/)** · **[中文](https://nek.uno/zh/)** · **[Door Host Kit (EN / SV / ES)](https://nek.uno/hosts/)** · **[Install on Zapstore (Android)](https://zapstore.dev/apps/app.nekuno)** · **[Download `Nekuno.html` (1.7 MB) & `Nekuno.apk` (0.9 MB)](https://github.com/iami-earth/nekuno/releases/latest)** · **MIT License** · **Nobody in the middle, zero trackers**
 
 Find people who would have answered like you. No account, no company in the middle, no trackers, no cost. Adults (18+) only.
 
 Fireflies find their own kind in the dark by answering each other's flash. Nek.uno does the same with questions.
 
 <p><img src="web/shot-1.jpg" width="31%" alt="The first page: ten thousand lights and the first question"> <img src="web/shot-2.jpg" width="31%" alt="Two creatures after their duet, with a number and a name for the pair"> <img src="web/shot-3.jpg" width="31%" alt="A group of friends as a constellation"></p>
+
+## New in 10.0.2
+
+* **Hardened for strict privacy browsers.** Potoo's file in the Me tab, 8-second films, keepsakes, share cards, and Door QR posters now render cleanly even when a browser blocks webfonts or Web Audio (Firefox strict, LibreWolf, Tor, Brave) or decodes SVGs asynchronously.
+* **Printable Door Host Kit.** Small-group organizers (dinners, book clubs, run clubs, workshops, community nights) can open [nek.uno/hosts/](https://nek.uno/hosts/) in English, Swedish, or Spanish to print a 1-page zero-server Door and table-seating sheet in 60 seconds.
+* **Live photo discovery fix (10.0.1).** The *With a photo* filter on People now catches older profiles whose photos arrive after initial discovery.
 
 ## New in 10.0: somebody is here
 
@@ -204,6 +210,25 @@ NEK=zh python3 test/small.py     # every page in Chinese on two small phones: no
 To add a language: a new `lang/xx.txt`, its code in `LANGS` (`tools/lang.mjs`), its name in `src/lang.js`, its entry page in `SAY` (`tools/web.mjs`) and its two-sentence words (`src/phrase.xx.txt`, five lists of 256).
 
 The website has one page per language: `/` follows the browser, `/es/` and `/zh/` open in their language and show the right preview in a chat. All three share the same light, because they share an address.
+
+## Self-host in five steps
+
+Anybody can host their own full copy of Nek.uno in five minutes with zero database and zero user accounts:
+
+1. **Build the static site** (requires Node.js 20+):
+   ```bash
+   git clone https://github.com/iami-earth/nekuno.git && cd nekuno
+   npm install && npm test && npm run build:web
+   ```
+   This outputs the self-contained single file `dist/Nekuno.html` and the installable PWA folder `dist/site/` with English (`/`), Spanish (`/es/`), and Chinese (`/zh/`).
+2. **Upload `dist/site/` to any static HTTPS host** (GitHub Pages, Nginx, Caddy, Cloudflare Pages, or a simple VPS folder). Include `.nojekyll` and `.well-known/`; enable gzip or brotli compression and ensure any custom Content-Security-Policy allows `connect-src wss:`. Place `Nekuno.apk` beside `index.html` if you want Android visitors offered the native app.
+3. **Optional: run your own zero-log notice board** (`board/server.mjs`, full instructions in [`board/README.md`](board/README.md)) so closed browser tabs can receive empty Web Push bells and local phones stay connected even if public relays are blocked:
+   ```bash
+   PORT=3127 STORE=/var/lib/nekuno-board/notes.jsonl CONTACT=https://your.domain/ node board/server.mjs
+   ```
+   Reverse-proxy `/board` over `wss://` with `access_log off;` and keep `notes.key.json` and `notes.bells.json` next to the store file.
+4. **Verify on two devices.** Open your HTTPS URL on two phones, answer six questions on each, and confirm they discover each other under *People* within a minute.
+5. **Keep your address and update safely.** To ship a newer build later, simply overwrite the static files in `dist/site/`. Every person's key stays safely in their own browser storage (and moves across domains via their two recovery sentences or JPEG backup picture).
 
 ## Quick start (build & test locally)
 
