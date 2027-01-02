@@ -1,0 +1,2 @@
+Nek.uno 10.0.2:
+- Potoo's file, films, and shareable pictures now render cleanly even on browsers that block web fonts or Web Audio, and wait properly for SVG images to decode.

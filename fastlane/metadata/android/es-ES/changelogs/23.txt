@@ -1,0 +1,2 @@
+Nek.uno 10.0.2:
+- El expediente de Potoo, los vídeos y las imágenes para compartir ya se muestran siempre con claridad, incluso en navegadores que bloquean fuentes web o Web Audio.
